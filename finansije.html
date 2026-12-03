@@ -1,3938 +1,4053 @@
 <!DOCTYPE html>
 <html lang="sr">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>KK Tempo — Finansije</title>
-
-<!-- jsPDF -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-
-<!-- html2canvas -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-
-<!-- EmailJS -->
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<title>KK Tempo — Portal</title>
 
 <style>
-
-*{
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
+.status-krug {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+    animation: treperi 1.2s infinite;
 }
 
+.status-placeno {
+    background: #16c934;
+    box-shadow: 0 0 8px #16c934;
+}
+
+.status-neplaceno {
+    background: #e60000;
+    box-shadow: 0 0 8px #e60000;
+}
+
+@keyframes treperi {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.25;
+    }
+}
+*{box-sizing:border-box;margin:0;padding:0}
 body{
-    font-family:Arial, Helvetica, sans-serif;
+    font-family:Arial,Helvetica,sans-serif;
     background:#f4f6f8;
-    color:#222;
+    color:#111827;
 }
+button,input,select{font:inherit}
+button{cursor:pointer}
 
-/* =========================
-   HEADER
-========================= */
-
-.header{
+header{
     background:#111827;
-    color:white;
+    color:#fff;
     padding:28px 20px;
-    text-align:center;
-    box-shadow:0 4px 15px rgba(0,0,0,.15);
 }
-
-.header h1{
-    font-size:30px;
-    font-weight:900;
-}
-
-.header p{
-    margin-top:5px;
-    font-size:14px;
-    opacity:.9;
-}
-
-/* =========================
-   KONTEJNER
-========================= */
-
-.container{
-    width:92%;
-    max-width:1400px;
-    margin:25px auto 50px;
-}
-
-/* =========================
-   PANEL
-========================= */
-
-.panel{
-    background:#fff;
-    border-radius:15px;
-    padding:22px;
-    box-shadow:0 5px 20px rgba(15,23,42,.06);
-    margin-bottom:20px;
-}
-
-.panel-title{
-    font-size:21px;
-    font-weight:900;
-    margin-bottom:5px;
-}
-
-.panel-subtitle{
-    color:#777;
-    font-size:13px;
-    margin-bottom:18px;
-}
-
-/* =========================
-   IZBOR MESECA
-========================= */
-
-.month-control{
+.header-inner{
+    width:94%;
+    max-width:1200px;
+    margin:auto;
     display:flex;
-    align-items:end;
-    gap:15px;
-    flex-wrap:wrap;
-    margin-bottom:20px;
-}
-
-.month-control-box{
-    flex:1;
-    min-width:220px;
-}
-
-.month-control-box label{
-    display:block;
-    font-size:11px;
-    font-weight:900;
-    color:#777;
-    margin-bottom:7px;
-}
-
-.month-control-box select{
-    width:100%;
-    height:46px;
-    border:1px solid #d5d9df;
-    border-radius:9px;
-    padding:0 12px;
-    font-size:15px;
-    background:white;
-}
-
-.button-row{
-    display:flex;
-    gap:10px;
-    flex-wrap:wrap;
-}
-
-.btn{
-    border:none;
-    border-radius:9px;
-    min-height:44px;
-    padding:0 16px;
-    font-size:13px;
-    font-weight:900;
-    cursor:pointer;
-    transition:.15s;
-}
-
-.btn:hover{
-    transform:translateY(-1px);
-}
-
-.btn-primary{
-    background:#c8102e;
-    color:white;
-}
-
-.btn-dark{
-    background:#111827;
-    color:white;
-}
-
-.btn-green{
-    background:#15803d;
-    color:white;
-}
-
-.btn-gray{
-    background:#e5e7eb;
-    color:#222;
-}
-
-.btn-small{
-    min-height:36px;
-    padding:0 12px;
-    font-size:11px;
-}
-
-/* =========================
-   SEARCH
-========================= */
-
-.search{
-    position:relative;
-}
-
-.search input{
-    width:100%;
-    height:48px;
-    border:1px solid #d5d9df;
-    border-radius:9px;
-    padding:0 15px;
-    font-size:16px;
-    outline:none;
-}
-
-.search input:focus{
-    border-color:#c8102e;
-    box-shadow:0 0 0 3px rgba(200,16,46,.08);
-}
-
-/* =========================
-   REZULTATI
-========================= */
-
-.results{
-    margin-top:10px;
-}
-
-.result{
-    background:#f8fafc;
-    border:1px solid #e3e7ec;
-    border-radius:9px;
-    padding:13px 15px;
-    margin-top:7px;
-    cursor:pointer;
-    transition:.15s;
-}
-
-.result:hover{
-    border-color:#c8102e;
-    background:#fff;
-    transform:translateY(-1px);
-}
-
-.result-name{
-    font-weight:900;
-    font-size:15px;
-}
-
-.result-info{
-    color:#777;
-    font-size:12px;
-    margin-top:4px;
-}
-
-/* =========================
-   BULK KARTICE
-========================= */
-
-.cards-panel{
-    background:#fff;
-    border-radius:15px;
-    padding:22px;
-    box-shadow:0 5px 20px rgba(15,23,42,.06);
-    margin-bottom:20px;
-}
-
-.cards-title{
-    font-size:20px;
-    font-weight:900;
-}
-
-.cards-subtitle{
-    color:#777;
-    font-size:13px;
-    margin-top:5px;
-    margin-bottom:18px;
-}
-
-.cards-info{
-    background:#f8fafc;
-    border:1px solid #e3e7ec;
-    border-radius:10px;
-    padding:14px;
-    margin-bottom:18px;
-    font-size:13px;
-    color:#555;
-}
-
-.cards-actions{
-    display:flex;
-    gap:10px;
-    flex-wrap:wrap;
-}
-
-/* =========================
-   LISTA ČLANOVA
-========================= */
-
-.finance-list{
-    margin-top:20px;
-}
-
-.finance-row{
-    display:grid;
-    grid-template-columns:1.7fr 1fr 1fr 1fr auto;
-    gap:12px;
+    justify-content:space-between;
     align-items:center;
-    padding:14px 10px;
-    border-bottom:1px solid #e8ebef;
+    gap:20px;
 }
+header h1{font-size:28px}
+header p{margin-top:6px;color:#cbd5e1;font-size:14px}
 
-.finance-row:last-child{
-    border-bottom:none;
+main{
+    width:94%;
+    max-width:1200px;
+    margin:25px auto 60px;
 }
-
-.finance-head{
-    font-size:11px;
-    color:#777;
-    font-weight:900;
-}
-
-.finance-name{
-    font-weight:900;
-}
-
-.finance-info{
-    color:#777;
-    font-size:11px;
-    margin-top:4px;
-}
-
-.status-paid{
-    color:#15803d;
-    font-weight:900;
-}
-
-.status-unpaid{
-    color:#c8102e;
-    font-weight:900;
-}
-
-.status-pause{
-    color:#a16207;
-    font-weight:900;
-}
-
-.row-actions{
-    display:flex;
-    gap:6px;
-    flex-wrap:wrap;
-}
-
-/* =========================
-   ANALITIKA
-========================= */
-
-.analytics{
-    display:none;
-}
-
-.analytics.active{
-    display:block;
-}
-
-.member-card{
-    background:#fff;
-    border-radius:15px;
-    padding:22px;
-    box-shadow:0 5px 20px rgba(15,23,42,.06);
-    margin-bottom:20px;
-}
-
-.member-top{
-    display:flex;
-    align-items:center;
-    gap:15px;
-}
-
-.avatar{
-    width:56px;
-    height:56px;
-    border-radius:50%;
-    background:#c8102e;
-    color:white;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-weight:900;
-    font-size:17px;
-}
-
-.member-name{
-    font-size:24px;
-    font-weight:900;
-}
-
-.member-info{
-    margin-top:5px;
-    color:#777;
-    font-size:13px;
-}
-
-/* =========================
-   STATISTIKA
-========================= */
 
 .stats{
     display:grid;
-    grid-template-columns:repeat(4,1fr);
+    grid-template-columns:repeat(3,1fr);
     gap:15px;
     margin-bottom:20px;
 }
-
 .stat{
-    background:white;
-    border-radius:15px;
+    background:#fff;
+    border-radius:14px;
     padding:20px;
     box-shadow:0 5px 20px rgba(15,23,42,.06);
 }
-
 .stat-label{
-    font-size:11px;
-    font-weight:900;
-    color:#777;
+    font-size:12px;
+    font-weight:800;
+    color:#7b8491;
     text-transform:uppercase;
 }
-
 .stat-value{
-    margin-top:9px;
+    margin-top:8px;
+    font-size:27px;
+    font-weight:900;
+}
+
+.panel{
+    background:#fff;
+    border-radius:18px;
+    padding:22px;
+    box-shadow:0 5px 20px rgba(15,23,42,.06);
+}
+.controls{
+    display:grid;
+    grid-template-columns:1fr 180px 180px auto;
+    gap:10px;
+    align-items:center;
+    margin-bottom:22px;
+}
+.search input,
+.month-select,
+.filter-select{
+    width:100%;
+    height:46px;
+    border:1px solid #d7dce3;
+    border-radius:10px;
+    padding:0 13px;
+    outline:none;
+    background:#fff;
+}
+.search input:focus,
+.month-select:focus,
+.filter-select:focus{
+    border-color:#c8102e;
+}
+
+.btn-dodaj-clana{
+    height:46px;
+    padding:0 18px;
+    background:#c8102e;
+    color:#fff;
+    border:0;
+    border-radius:10px;
+    font-weight:900;
+    white-space:nowrap;
+}
+.btn-dodaj-clana:hover{background:#a60d26}
+
+.table-title{
+    margin-bottom:12px;
+}
+.table-title h2{font-size:22px}
+.table-title p{color:#7b8491;font-size:13px;margin-top:4px}
+
+.table-wrapper{width:100%;overflow-x:auto}
+.members-table{
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0 8px;
+}
+.members-table th{
+    text-align:left;
+    padding:10px 16px;
+    font-size:12px;
+    color:#7b8491;
+    text-transform:uppercase;
+}
+.members-table td{
+    padding:15px 16px;
+    background:#f8fafc;
+}
+.members-table tbody tr.member-row{
+    cursor:pointer;
+    transition:.15s;
+}
+.members-table tbody tr.member-row:hover td{
+    background:#eef2f7;
+}
+.members-table td:first-child{border-radius:12px 0 0 12px}
+.members-table td:last-child{border-radius:0 12px 12px 0}
+
+.member{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+.avatar{
+    width:44px;
+    height:44px;
+    min-width:44px;
+    border-radius:50%;
+    background:#c8102e;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:900;
+}
+.member-name{
+    font-size:16px;
+    font-weight:900;
+}
+
+.member-debt{
+    margin-top:4px;
+    font-size:11px;
+    font-weight:700;
+    color:#c8102e;
+}
+.member-code{
+    margin-top:4px;
+    font-size:12px;
+    color:#8a93a0;
+}
+.member-program{
+    font-size:15px;
+    font-weight:800;
+    color:#374151;
+}
+
+.empty{
+    text-align:center;
+    padding:55px 15px;
+    color:#7b8491;
+}
+.empty-icon{font-size:40px;margin-bottom:10px}
+
+.modal-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(15,23,42,.68);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+    z-index:1000;
+}
+.modal-overlay.active{display:flex}
+
+.modal{
+    width:100%;
+    max-width:520px;
+    max-height:92vh;
+    overflow:auto;
+    background:#fff;
+    border-radius:18px;
+    box-shadow:0 30px 80px rgba(0,0,0,.28);
+}
+.modal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 22px;
+    border-bottom:1px solid #e5e7eb;
+}
+.modal-header h2{font-size:20px}
+.close{
+    width:36px;
+    height:36px;
+    border:0;
+    border-radius:50%;
+    background:#f1f3f5;
+    font-size:22px;
+}
+.modal-body{padding:22px}
+
+.new-member-form{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+.field{
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+}
+.field.full{grid-column:1/-1}
+.field label{
+    font-size:12px;
+    font-weight:900;
+    color:#374151;
+}
+.field input{
+    width:100%;
+    height:44px;
+    border:1px solid #d7dce3;
+    border-radius:9px;
+    padding:0 12px;
+    outline:none;
+}
+.field input:focus{border-color:#c8102e}
+.form-buttons{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    margin-top:20px;
+}
+.btn{
+    min-height:46px;
+    border:0;
+    border-radius:10px;
+    font-weight:900;
+    padding:10px 12px;
+}
+.btn-cancel{background:#eef0f2;color:#374151}
+.btn-save,.btn-pay{background:#15803d;color:#fff}
+.btn-pause{background:#d89b00;color:#fff}
+.btn-history{background:#111827;color:#fff}
+.btn-danger{background:#c8102e;color:#fff}
+
+.details-top{
+    padding-bottom:18px;
+    border-bottom:1px solid #e5e7eb;
+    margin-bottom:18px;
+}
+.details-name{
     font-size:24px;
     font-weight:900;
 }
-
-.green{
-    color:#15803d;
+.details-code{
+    margin-top:5px;
+    color:#8a93a0;
+    font-size:13px;
+}
+.details-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-bottom:16px;
+}
+.detail-card{
+    background:#f8fafc;
+    border:1px solid #e5e7eb;
+    border-radius:12px;
+    padding:15px;
+}
+.detail-label{
+    color:#8a93a0;
+    font-size:11px;
+    font-weight:900;
+    text-transform:uppercase;
+}
+.detail-value{
+    margin-top:6px;
+    font-size:19px;
+    font-weight:900;
+}
+.debt{color:#c8102e}
+.status-box{
+    padding:13px 15px;
+    border-radius:10px;
+    margin-bottom:14px;
+    font-size:13px;
+    font-weight:900;
+}
+.status-paid{background:#dcfce7;color:#15803d}
+.status-unpaid{background:#fee2e2;color:#b91c1c}
+.status-pause{background:#fef3c7;color:#92400e}
+.details-actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+.details-actions .btn-history{
+    grid-column:1/-1;
 }
 
-.red{
-    color:#c8102e;
+.history-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    padding:13px 14px;
+    border:1px solid #e5e7eb;
+    border-radius:10px;
+    margin-bottom:9px;
+}
+.history-month{font-weight:900}
+.history-status{font-size:11px;font-weight:900}
+.history-status.paid{color:#15803d}
+.history-status.pause{color:#a16207}
+.history-status.unpaid{color:#c8102e}
+
+@media(max-width:850px){
+    .controls{grid-template-columns:1fr 1fr}
+    .controls .search{grid-column:1/-1}
+    .btn-dodaj-clana{width:100%}
+}
+@media(max-width:600px){
+    header h1{font-size:23px}
+    main{width:96%}
+    .stats{grid-template-columns:1fr}
+    .panel{padding:14px}
+    .controls{grid-template-columns:1fr}
+    .controls .search{grid-column:auto}
+    .members-table th,
+    .members-table td{padding:11px 10px}
+    .avatar{width:38px;height:38px;min-width:38px}
+    .member-name{font-size:14px}
+    .member-program{font-size:13px}
+    .details-grid{grid-template-columns:1fr}
+    .details-actions{grid-template-columns:1fr}
+    .details-actions .btn-history{grid-column:auto}
+    .new-member-form{grid-template-columns:1fr}
+    .field.full{grid-column:auto}
+    .form-buttons{grid-template-columns:1fr}
 }
 
 /* =========================
-   MESEČNI PREGLED
+   GRAFIKONI STATISTIKE
 ========================= */
 
-.month-card{
+.grafikoni-sekcija{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    margin-top:25px;
+}
+
+.grafikon-box{
     background:#fff;
-    border-radius:15px;
+    border-radius:18px;
     padding:22px;
     box-shadow:0 5px 20px rgba(15,23,42,.06);
 }
 
-.month-card h2{
+.grafikon-box h3{
     font-size:20px;
-    margin-bottom:4px;
-}
-
-.month-card p{
-    color:#777;
-    font-size:13px;
-    margin-bottom:18px;
-}
-
-.month-row{
-    display:grid;
-    grid-template-columns:1.5fr 1fr 1fr 1fr;
-    gap:10px;
-    align-items:center;
-    padding:14px 10px;
-    border-bottom:1px solid #e8ebef;
-}
-
-.month-row:last-child{
-    border-bottom:none;
-}
-
-.month-head{
-    font-size:11px;
-    color:#777;
-    font-weight:900;
-}
-
-.month-name{
-    font-weight:900;
-}
-
-.amount{
-    font-weight:800;
-}
-
-.paid{
-    color:#15803d;
-}
-
-.unpaid{
-    color:#c8102e;
-}
-
-.pause{
-    color:#a16207;
-}
-
-/* =========================
-   PRAZNO
-========================= */
-
-.empty{
-    background:#fff;
-    border-radius:15px;
-    padding:55px 20px;
-    text-align:center;
-    color:#777;
-    box-shadow:0 5px 20px rgba(15,23,42,.06);
-}
-
-.empty-icon{
-    font-size:40px;
-    margin-bottom:12px;
-}
-
-.no-results{
-    padding:15px;
-    color:#777;
-    text-align:center;
-}
-
-/* =========================
-   INFO
-========================= */
-
-.info-box{
-    background:#fff;
-    border-radius:15px;
-    padding:18px 22px;
-    margin-top:20px;
-    box-shadow:0 5px 20px rgba(15,23,42,.06);
-    color:#666;
-    font-size:13px;
-    line-height:1.6;
-}
-
-/* =========================
-   SKRIVENI PDF
-========================= */
-
-#pdfTemplate{
-    position:absolute;
-    left:-99999px;
-    top:0;
-    width:794px;
-    background:white;
-    color:#111;
-    padding:45px;
-    font-family:Arial, Helvetica, sans-serif;
-}
-
-.pdf-header{
-    text-align:center;
-    border-bottom:3px solid #111827;
-    padding-bottom:20px;
-    margin-bottom:25px;
-}
-
-.pdf-header h1{
-    font-size:25px;
     margin-bottom:5px;
 }
 
-.pdf-header h2{
-    font-size:18px;
-    font-weight:700;
+.grafikon-opis{
+    color:#7b8491;
+    font-size:13px;
+    margin-bottom:20px;
 }
 
-.pdf-member{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:12px;
-    margin-bottom:25px;
-}
-
-.pdf-info-box{
-    border:1px solid #ddd;
-    padding:12px;
-    border-radius:5px;
-}
-
-.pdf-info-label{
-    font-size:10px;
-    color:#777;
-    font-weight:bold;
-    margin-bottom:4px;
-}
-
-.pdf-info-value{
-    font-size:14px;
-    font-weight:bold;
-}
-
-.pdf-table{
+.grafikon{
+    position:relative;
     width:100%;
-    border-collapse:collapse;
-    margin-top:15px;
+    height:280px;
 }
 
-.pdf-table th{
-    background:#111827;
-    color:white;
-    padding:9px;
-    font-size:11px;
-    text-align:left;
+.grafikon canvas{
+    width:100% !important;
+    height:100% !important;
 }
 
-.pdf-table td{
-    border-bottom:1px solid #ddd;
-    padding:9px;
-    font-size:11px;
-}
-
-.pdf-paid{
-    color:#15803d;
-    font-weight:bold;
-}
-
-.pdf-unpaid{
-    color:#c8102e;
-    font-weight:bold;
-}
-
-.pdf-pause{
-    color:#a16207;
-    font-weight:bold;
-}
-
-.pdf-summary{
-    margin-top:25px;
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:10px;
-}
-
-.pdf-summary-box{
-    border:1px solid #ddd;
-    padding:13px;
-    border-radius:5px;
-    text-align:center;
-}
-
-.pdf-summary-label{
-    font-size:9px;
-    color:#777;
-    font-weight:bold;
-}
-
-.pdf-summary-value{
-    margin-top:5px;
-    font-size:15px;
-    font-weight:bold;
-}
-
-.pdf-footer{
-    margin-top:35px;
-    font-size:10px;
-    color:#777;
-    text-align:center;
+@media(max-width:850px){
+    .grafikoni-sekcija{
+        grid-template-columns:1fr;
+    }
 }
 
 /* =========================
-   LOADING
+   PORTAL SEKCIJE
 ========================= */
 
-.loading-overlay{
-    position:fixed;
-    inset:0;
-    background:rgba(17,24,39,.65);
+.portal-dugmad{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin:20px 0;
+}
+
+.portal-dugme{
+    min-height:64px;
+    border:0;
+    border-radius:14px;
+    background:#fff;
+    color:#111827;
+    box-shadow:0 5px 20px rgba(15,23,42,.06);
+    font-size:15px;
+    font-weight:900;
+    transition:.2s ease;
+}
+
+.portal-dugme:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 24px rgba(15,23,42,.12);
+}
+
+.portal-dugme.aktivno{
+    background:#c8102e;
+    color:#fff;
+}
+
+.portal-sekcija{
     display:none;
-    align-items:center;
-    justify-content:center;
-    z-index:9999;
+    margin-top:20px;
 }
 
-.loading-box{
-    background:white;
-    border-radius:15px;
-    padding:30px;
-    width:90%;
-    max-width:420px;
-    text-align:center;
+.portal-sekcija.aktivna{
+    display:block;
 }
 
-.loading-title{
-    font-size:19px;
+.payment-table{
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0 8px;
+}
+
+.payment-table th{
+    text-align:left;
+    padding:10px 14px;
+    font-size:12px;
+    color:#7b8491;
+    text-transform:uppercase;
+}
+
+.payment-table td{
+    padding:14px;
+    background:#f8fafc;
+    font-size:14px;
+}
+
+.payment-table td:first-child{
+    border-radius:10px 0 0 10px;
+}
+
+.payment-table td:last-child{
+    border-radius:0 10px 10px 0;
+}
+
+.payment-ime{
     font-weight:900;
 }
 
-.loading-text{
-    margin-top:10px;
-    color:#777;
-    font-size:13px;
-    line-height:1.5;
+.payment-month{
+    color:#7b8491;
+    font-size:12px;
+    font-weight:700;
+    margin-top:3px;
+}
+
+.payment-iznos{
+    color:#15803d;
+    font-weight:900;
+    white-space:nowrap;
+}
+
+@media(max-width:700px){
+    .portal-dugmad{
+        grid-template-columns:1fr;
+    }
+
+    .portal-dugme{
+        min-height:56px;
+    }
+
+    .payment-table th,
+    .payment-table td{
+        padding:10px 8px;
+    }
+
+    .payment-table th:nth-child(3),
+    .payment-table td:nth-child(3){
+        display:none;
+    }
 }
 
 /* =========================
-   MOBILNI
+   OBAVEŠTENJA O DUGOVANJU
 ========================= */
 
-@media(max-width:850px){
+.dugovanja-obavestenja{
+    margin-top:14px;
+    width:100%;
+}
 
-    .stats{
-        grid-template-columns:1fr 1fr;
+.dugovanje-naslov{
+    background:#fff1f2;
+    color:#b91c1c;
+    border:1px solid #fecaca;
+    border-radius:10px;
+    padding:10px 12px;
+    font-size:12px;
+    font-weight:900;
+    margin-bottom:8px;
+}
+
+.dugovanje-clan{
+    background:#fff7f7;
+    border:1px solid #fecaca;
+    border-radius:10px;
+    padding:10px 12px;
+    margin-top:7px;
+}
+
+.dugovanje-ime{
+    font-size:13px;
+    font-weight:900;
+    color:#991b1b;
+}
+
+.dugovanje-detalji{
+    font-size:11px;
+    line-height:1.5;
+    color:#7f1d1d;
+    margin-top:4px;
+}
+
+.dugovanje-meseci{
+    font-size:11px;
+    color:#991b1b;
+    margin-top:4px;
+}
+
+.dugovanja-nema{
+    background:#f0fdf4;
+    color:#15803d;
+    border:1px solid #bbf7d0;
+    border-radius:10px;
+    padding:9px 10px;
+    font-size:11px;
+    font-weight:800;
+    margin-top:10px;
+}
+
+/* =========================
+   PROFESIONALNI GLAVNI MENI
+========================= */
+
+.glavni-meni {
+    position: fixed;
+    top: 20px;
+    right: 25px;
+    z-index: 9999;
+}
+
+/* Dugme - kvadratić */
+.glavni-meni-dugme {
+    width: 46px;
+    height: 46px;
+    border: none;
+    border-radius: 10px;
+    background: #ffffff;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.18);
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: 0.2s ease;
+}
+
+/* Tri linije */
+.glavni-meni-dugme span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: #222;
+    margin: 4px 0;
+    border-radius: 2px;
+    transition: 0.2s ease;
+}
+
+.glavni-meni-dugme:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+}
+
+/* Otvoren meni */
+.glavni-meni-lista {
+    position: absolute;
+    top: 56px;
+    right: 0;
+
+    width: 220px;
+    background: white;
+
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.20);
+
+    padding: 8px;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+
+    transition: 0.2s ease;
+}
+
+/* Kada je otvoren */
+.glavni-meni.otvoren .glavni-meni-lista {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Stavke menija */
+.glavni-meni-stavka {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    padding: 13px 14px;
+
+    border: none;
+    background: transparent;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 800;
+    color: #222;
+
+    text-align: left;
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.glavni-meni-stavka:hover {
+    background: #f3f3f3;
+    color: #c8102e;
+}
+
+/* Aktivna stavka */
+.glavni-meni-stavka.aktivna {
+    background: #c8102e;
+    color: white;
+}
+
+/* Razmak između stavki */
+.glavni-meni-stavka + .glavni-meni-stavka {
+    margin-top: 3px;
+}
+
+/* Mobilni prikaz */
+@media (max-width: 600px) {
+
+    .glavni-meni {
+        top: 12px;
+        right: 12px;
     }
 
-    .finance-row{
-        grid-template-columns:1.4fr 1fr 1fr;
+    .glavni-meni-lista {
+        width: 200px;
     }
+}
 
-    .finance-row .finance-status{
-        display:none;
-    }
+/* =========================
+   TAMNI REŽIM
+========================= */
 
-    .finance-row .row-actions{
-        grid-column:1 / -1;
-    }
+.dark-toggle{
+    position:fixed;
+    top:20px;
+    right:82px;
+    z-index:10000;
+    width:46px;
+    height:46px;
+    border:0;
+    border-radius:10px;
+    background:#ffffff;
+    color:#111827;
+    box-shadow:0 4px 15px rgba(0,0,0,.18);
+    font-size:20px;
+    cursor:pointer;
+    transition:.2s ease;
+}
 
-    .month-row{
-        grid-template-columns:1.2fr 1fr 1fr 1fr;
-        font-size:13px;
-    }
+.dark-toggle:hover{
+    transform:translateY(-2px);
+    box-shadow:0 6px 20px rgba(0,0,0,.22);
+}
 
+body.dark-mode{
+    background:#0f172a;
+    color:#f1f5f9;
+}
+
+body.dark-mode header{
+    background:#020617;
+}
+
+body.dark-mode .stat,
+body.dark-mode .panel,
+body.dark-mode .grafikon-box,
+body.dark-mode .portal-dugme{
+    background:#1e293b;
+    color:#f1f5f9;
+    box-shadow:0 5px 20px rgba(0,0,0,.25);
+}
+
+body.dark-mode .stat-label,
+body.dark-mode .table-title p,
+body.dark-mode .grafikon-opis,
+body.dark-mode .members-table th,
+body.dark-mode .payment-table th{
+    color:#94a3b8;
+}
+
+body.dark-mode .portal-dugme{
+    color:#f1f5f9;
+}
+
+body.dark-mode .portal-dugme.aktivno{
+    background:#c8102e;
+    color:#fff;
+}
+
+body.dark-mode .search input,
+body.dark-mode .month-select,
+body.dark-mode .filter-select,
+body.dark-mode .field input{
+    background:#0f172a;
+    color:#f1f5f9;
+    border-color:#475569;
+}
+
+body.dark-mode .members-table td,
+body.dark-mode .payment-table td{
+    background:#172033;
+    color:#f1f5f9;
+}
+
+body.dark-mode .members-table tbody tr.member-row:hover td{
+    background:#263449;
+}
+
+body.dark-mode .member-program{
+    color:#e2e8f0;
+}
+
+body.dark-mode .member-code,
+body.dark-mode .details-code{
+    color:#94a3b8;
+}
+
+body.dark-mode .modal{
+    background:#1e293b;
+    color:#f1f5f9;
+}
+
+body.dark-mode .modal-header{
+    border-bottom-color:#334155;
+}
+
+body.dark-mode .close{
+    background:#334155;
+    color:#f1f5f9;
+}
+
+body.dark-mode .field label{
+    color:#e2e8f0;
+}
+
+body.dark-mode .detail-card{
+    background:#172033;
+    border-color:#334155;
+}
+
+body.dark-mode .detail-label{
+    color:#94a3b8;
+}
+
+body.dark-mode .history-row{
+    border-color:#334155;
+    background:#172033;
+}
+
+body.dark-mode .btn-cancel{
+    background:#334155;
+    color:#f1f5f9;
+}
+
+body.dark-mode .glavni-meni-dugme,
+body.dark-mode .glavni-meni-lista{
+    background:#1e293b;
+}
+
+body.dark-mode .glavni-meni-dugme span{
+    background:#f1f5f9;
+}
+
+body.dark-mode .glavni-meni-stavka{
+    color:#f1f5f9;
+}
+
+body.dark-mode .glavni-meni-stavka:hover{
+    background:#334155;
+    color:#f87171;
+}
+
+body.dark-mode .glavni-meni-stavka.aktivna{
+    background:#c8102e;
+    color:#fff;
+}
+
+body.dark-mode .dugovanje-naslov{
+    background:#3b1218;
+    color:#fca5a5;
+    border-color:#7f1d1d;
+}
+
+body.dark-mode .dugovanje-clan{
+    background:#2a1519;
+    border-color:#7f1d1d;
+}
+
+body.dark-mode .dugovanje-ime{
+    color:#fca5a5;
+}
+
+body.dark-mode .dugovanje-detalji,
+body.dark-mode .dugovanje-meseci{
+    color:#fecaca;
+}
+
+body.dark-mode .dugovanja-nema{
+    background:#052e16;
+    color:#86efac;
+    border-color:#166534;
 }
 
 @media(max-width:600px){
-
-    .container{
-        width:94%;
+    .dark-toggle{
+        top:12px;
+        right:64px;
+        width:42px;
+        height:42px;
     }
-
-    .header h1{
-        font-size:24px;
-    }
-
-    .stats{
-        grid-template-columns:1fr;
-    }
-
-    .member-name{
-        font-size:20px;
-    }
-
-    .month-head{
-        display:none;
-    }
-
-    .month-row{
-        grid-template-columns:1fr;
-        gap:5px;
-        padding:15px 10px;
-    }
-
-    .month-row > div:nth-child(1)::before{
-        content:"MESEC";
-        display:block;
-        color:#777;
-        font-size:10px;
-        font-weight:900;
-        margin-bottom:2px;
-    }
-
-    .month-row > div:nth-child(2)::before{
-        content:"ZADUŽENJE";
-        display:block;
-        color:#777;
-        font-size:10px;
-        font-weight:900;
-        margin-bottom:2px;
-    }
-
-    .month-row > div:nth-child(3)::before{
-        content:"UPLATA";
-        display:block;
-        color:#777;
-        font-size:10px;
-        font-weight:900;
-        margin-bottom:2px;
-    }
-
-    .month-row > div:nth-child(4)::before{
-        content:"STATUS";
-        display:block;
-        color:#777;
-        font-size:10px;
-        font-weight:900;
-        margin-bottom:2px;
-    }
-
-    .pdf-member{
-        grid-template-columns:1fr;
-    }
-
-    .pdf-summary{
-        grid-template-columns:1fr;
-    }
-
 }
 
+</style>
+
+<style id="dark-mode-styles">
+/* =========================================================
+   TAMNI REŽIM — FINANSIJE KLUBA
+========================================================= */
+
+.dark-toggle{
+    position:fixed;
+    top:14px;
+    right:14px;
+    z-index:1000000;
+    width:44px;
+    height:44px;
+    border:none;
+    border-radius:50%;
+    background:#071d49;
+    color:#fff;
+    font-size:21px;
+    cursor:pointer;
+    box-shadow:0 5px 16px rgba(0,0,0,.22);
+}
+
+body.dark-mode{
+    background:#0b1220 !important;
+    color:#e5e7eb !important;
+}
+
+body.dark-mode header{
+    background:#111827 !important;
+    border-bottom-color:#c8102e !important;
+}
+
+body.dark-mode .header-subtitle{
+    color:#dbe4f0 !important;
+}
+
+body.dark-mode .header-description{
+    color:#94a3b8 !important;
+}
+
+body.dark-mode .section{
+    background:#111827 !important;
+    color:#e5e7eb !important;
+    box-shadow:0 8px 25px rgba(0,0,0,.30);
+}
+
+body.dark-mode .section-title,
+body.dark-mode .form-group label,
+body.dark-mode .month-name{
+    color:#f1f5f9 !important;
+}
+
+body.dark-mode .section-subtitle{
+    color:#94a3b8 !important;
+}
+
+body.dark-mode .form-group input,
+body.dark-mode .form-group select,
+body.dark-mode .form-group textarea,
+body.dark-mode .filters input,
+body.dark-mode .filters select{
+    background:#1f2937 !important;
+    color:#f8fafc !important;
+    border-color:#475569 !important;
+}
+
+body.dark-mode .form-group input::placeholder,
+body.dark-mode .form-group textarea::placeholder,
+body.dark-mode .filters input::placeholder{
+    color:#94a3b8 !important;
+}
+
+body.dark-mode .form-group input:focus,
+body.dark-mode .form-group select:focus,
+body.dark-mode .form-group textarea:focus,
+body.dark-mode .filters input:focus,
+body.dark-mode .filters select:focus{
+    background:#273449 !important;
+    border-color:#c8102e !important;
+}
+
+body.dark-mode option{
+    background:#1f2937;
+    color:#f8fafc;
+}
+
+body.dark-mode .back-button{
+    background:#1e3a5f;
+}
+
+body.dark-mode .print-button{
+    background:#374151;
+}
+
+body.dark-mode tbody tr:hover{
+    background:#1c2638 !important;
+}
+
+body.dark-mode td{
+    border-bottom-color:#334155 !important;
+    color:#e5e7eb !important;
+}
+
+body.dark-mode .category{
+    background:#273449 !important;
+    color:#e2e8f0 !important;
+}
+
+body.dark-mode .month-card{
+    background:#1a2434 !important;
+    border-color:#334155 !important;
+}
+
+body.dark-mode .month-row{
+    color:#cbd5e1;
+}
+
+body.dark-mode .month-balance{
+    color:#f1f5f9 !important;
+}
+
+body.dark-mode .chart{
+    border-bottom-color:#334155 !important;
+}
+
+body.dark-mode .chart-month{
+    color:#94a3b8 !important;
+}
+
+body.dark-mode .empty{
+    color:#94a3b8 !important;
+}
+
+body.dark-mode .modal{
+    background:rgba(0,0,0,.78) !important;
+}
+
+body.dark-mode .modal-content{
+    background:#111827 !important;
+    color:#e5e7eb !important;
+}
+
+body.dark-mode .modal-content p{
+    color:#cbd5e1 !important;
+}
+
+body.dark-mode .modal-cancel{
+    background:#374151 !important;
+    color:#f8fafc !important;
+}
+
+body.dark-mode footer{
+    color:#94a3b8 !important;
+}
+
+body.dark-mode .dark-toggle{
+    background:#f8fafc;
+    color:#111827;
+}
+
+@media print{
+    body.dark-mode,
+    body.dark-mode header,
+    body.dark-mode .section,
+    body.dark-mode .modal-content{
+        background:white !important;
+        color:black !important;
+    }
+}
 </style>
 
 </head>
 
 <body>
 
-<header class="header">
-
-    <h1>ANALITIČKE KARTICE ČLANOVA</h1>
-
-    <p>
-        Finansije • Mesečni pregled • PDF kartice
-    </p>
-
-</header>
-
-
-<main class="container">
+<button
+    id="darkModeToggle"
+    class="dark-toggle"
+    type="button"
+    onclick="toggleDarkMode()"
+    title="Tamni režim"
+    aria-label="Uključi ili isključi tamni režim"
+>🌙</button>
 
 
-    <!-- =========================================
-         FINANSIJSKE KARTICE
-    ========================================== -->
+<button class="dark-toggle" id="darkModeButton" type="button" aria-label="Tamni režim" title="Tamni režim">🌙</button>
 
-    <section class="cards-panel">
+<div class="glavni-meni" id="glavniMeni">
 
-        <div class="cards-title">
-            FINANSIJSKE KARTICE
-        </div>
-
-        <div class="cards-subtitle">
-
-            Na kraju svakog meseca izaberite mesec,
-            generišite finansijske kartice i pošaljite
-            ih roditeljima.
-
-        </div>
-
-
-        <div class="month-control">
-
-            <div class="month-control-box">
-
-                <label>
-                    MESEC ZA KOJI SE GENERIŠU KARTICE
-                </label>
-
-                <select id="cardMonth"></select>
-
-            </div>
-
-
-            <div class="button-row">
-
-                <button
-                    class="btn btn-dark"
-                    onclick="renderFinanceList()"
-                >
-                    PRIKAŽI KARTICE
-                </button>
-
-
-                <button
-                    class="btn btn-primary"
-                    onclick="generateAllPDFs()"
-                >
-                    GENERIŠI SVE PDF KARTICE
-                </button>
-
-
-                <button
-                    class="btn btn-green"
-                    onclick="sendAllCards()"
-                >
-                    POŠALJI SVIMA NA MAIL
-                </button>
-
-            </div>
-
-        </div>
-
-
-        <div class="cards-info">
-
-            <strong>VAŽNO:</strong>
-            PDF se pravi posebno za svakog člana.
-            U njemu se prikazuje finansijska istorija
-            od prvog evidentiranog meseca do izabranog meseca.
-
-        </div>
-
-   <!-- =========================================
-         PRETRAGA
-    ========================================== -->
-
-    <section class="panel">
-
-        <div class="panel-title">
-            FINANSIJE
-        </div>
-
-        <div class="panel-subtitle">
-
-            Pretražite člana i otvorite njegovu
-            finansijsku analitiku.
-
-        </div>
-
-
-        <div class="search">
-
-            <input
-                type="text"
-                id="searchMember"
-                placeholder="Pretraži po imenu, prezimenu ili šifri člana..."
-                autocomplete="off"
-            >
-
-        </div>
-
-
-        <div
-            class="results"
-            id="results"
-        ></div>
-
-    </section>
-
-
-        <div
-            class="finance-list"
-            id="financeList"
-        ></div>
-
-    </section>
-
-
-    <!-- =========================================
-         ANALITIKA
-    ========================================== -->
-
-    <section
-        class="analytics"
-        id="analytics"
+    <button
+        class="glavni-meni-dugme"
+        id="glavniMeniDugme"
+        aria-label="Glavni meni"
+        type="button"
     >
-
-        <div
-            class="member-card"
-            id="memberCard"
-        ></div>
-
-
-        <div
-            class="stats"
-            id="stats"
-        ></div>
-
-
-        <div class="month-card">
-
-            <h2>
-                Mesečni pregled
-            </h2>
-
-            <p>
-                Zaduženja se računaju po mesečnoj članarini,
-                a uplate se preuzimaju iz evidencije članarina.
-            </p>
-
-
-            <div id="months"></div>
-
-        </div>
-
-    </section>
-
-
-    <!-- =========================================
-         PRAZNO
-    ========================================== -->
-
-    <section
-        class="empty"
-        id="empty"
-    >
-
-        <div class="empty-icon">
-            💳
-        </div>
-
         <div>
-            Unesite ime ili šifru člana
-            da otvorite finansijsku karticu.
+            <span></span>
+            <span></span>
+            <span></span>
         </div>
+    </button>
 
-    </section>
+<div class="glavni-meni-lista">
 
+    <button
+        class="glavni-meni-stavka aktivna"
+        data-sekcija="finansije"
+        type="button"
+    >
+        FINANSIJE
+    </button>
 
-    <div class="info-box">
+    <button
+        class="glavni-meni-stavka"
+        data-sekcija="evidencija"
+        type="button"
+    >
+        EVIDENCIJA
+    </button>
 
-        <strong>
-            POVEZANO SA EVIDENCIJOM ČLANARINA
-        </strong>
+    <button
+        class="glavni-meni-stavka"
+        data-sekcija="kontakt"
+        type="button"
+    >
+        KONTAKT PODACI
+    </button>
 
-        <br>
-
-        Ova stranica koristi iste podatke kao
-        početna stranica za članarine.
-
-        Kada na početnoj stranici evidentirate uplatu
-        za određeni mesec, ta uplata se automatski
-        prikazuje i ovde nakon osvežavanja podataka.
-
-    </div>
-
-</main>
-
-
-<!-- =========================================
-     SKRIVENI HTML ZA PDF
-========================================== -->
-
-<div id="pdfTemplate"></div>
-
-
-<!-- =========================================
-     LOADING
-========================================== -->
-
-<div
-    class="loading-overlay"
-    id="loadingOverlay"
->
-
-    <div class="loading-box">
-
-        <div
-            class="loading-title"
-            id="loadingTitle"
-        >
-            Molimo sačekajte...
-        </div>
-
-        <div
-            class="loading-text"
-            id="loadingText"
-        >
-            Priprema se dokument.
-        </div>
-
-    </div>
+    <button
+        class="glavni-meni-stavka"
+        data-sekcija="ai"
+        type="button"
+    >
+        AI SISTEM
+    </button>
 
 </div>
 
+</div>
+<header>
+    <div class="header-inner">
+        <div>
+            <h1>KK TEMPO — PORTAL</h1>
+        </div>
+    </div>
+</header>
 
+<main>
+
+    <!-- =========================
+         POČETNE STATISTIKE
+    ========================== -->
+
+    <section class="stats">
+        <div class="stat">
+            <div class="stat-label">Ukupno članova</div>
+            <div class="stat-value" id="statMembers">0</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-label">Naplaćeno ovog meseca</div>
+            <div class="stat-value" id="statPaid">0 KM</div>
+        </div>
+
+        <div class="stat">
+            <div class="stat-label">Ukupan dug</div>
+            <div class="stat-value" id="statDebt">0 KM</div>
+            <div id="dugovanjaObavestenja" class="dugovanja-obavestenja"></div>
+        </div>
+    </section>
+
+    <!-- =========================
+         GLAVNA DUGMAD PORTALA
+    ========================== -->
+
+    <div class="portal-dugmad">
+        <button class="portal-dugme aktivno" id="portalMembersButton" type="button">
+            👥 ČLANOVI
+        </button>
+
+        <button class="portal-dugme" id="portalPaymentsButton" type="button">
+            💳 POSLEDNJE UPLATE
+        </button>
+
+        <button class="portal-dugme" id="portalStatsButton" type="button">
+            📊 STATISTIKA
+        </button>
+    </div>
+
+    <!-- =========================
+         ČLANOVI
+    ========================== -->
+
+    <section class="portal-sekcija aktivna" id="portalMembersSection">
+        <div class="panel">
+
+            <div class="controls">
+
+                <div class="search">
+                    <input id="search"
+                           type="text"
+                           placeholder="Pretraži člana po imenu ili šifri...">
+                </div>
+
+                <select id="monthSelect" class="month-select"></select>
+
+                <select id="filterSelect" class="filter-select">
+                    <option value="all">Svi članovi</option>
+                    <option value="paid">Plaćeno</option>
+                    <option value="unpaid">Nije plaćeno</option>
+                    <option value="pause">Pauza</option>
+                </select>
+
+                <button class="btn-dodaj-clana" id="addMemberButton">
+                    ＋ DODAJ NOVOG ČLANA
+                </button>
+
+            </div>
+
+            <div class="table-title">
+                <h2>Spisak članova</h2>
+                <p>Klikni na člana da otvoriš detalje</p>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="members-table">
+                    <thead>
+                        <tr>
+                            <th>IME I PREZIME</th>
+                            <th>GRUPA</th>
+                        </tr>
+                    </thead>
+                    <tbody id="memberTable"></tbody>
+                </table>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =========================
+         POSLEDNJE UPLATE
+    ========================== -->
+
+    <section class="portal-sekcija" id="portalPaymentsSection">
+        <div class="panel">
+            <div class="table-title">
+                <h2>Poslednjih 10 uplata</h2>
+                <p>Najnovije evidentirane uplate članova</p>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="payment-table">
+                    <thead>
+                        <tr>
+                            <th>ČLAN</th>
+                            <th>MESEC</th>
+                            <th>DATUM I VREME</th>
+                            <th>IZNOS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="paymentHistoryList"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================
+         STATISTIKA
+    ========================== -->
+
+    <section class="portal-sekcija" id="portalStatsSection">
+        <section class="grafikoni-sekcija">
+
+            <div class="grafikon-box">
+                <h3>Naplata ovog meseca</h3>
+                <div class="grafikon-opis">
+                    Pregled plaćenih, neplaćenih i članova na pauzi
+                </div>
+                <div class="grafikon">
+                    <canvas id="grafikonOvajMesec"></canvas>
+                </div>
+            </div>
+
+            <div class="grafikon-box">
+                <h3>Pregled naplate po mesecima</h3>
+                <div class="grafikon-opis">
+                    Ukupno naplaćeno po mesecima
+                </div>
+                <div class="grafikon">
+                    <canvas id="grafikonPoMesecima"></canvas>
+                </div>
+            </div>
+
+        </section>
+    </section>
+
+</main>
+
+<!-- NOVI ČLAN -->
+<div class="modal-overlay" id="newMemberModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h2 id="newMemberModalTitle">Dodaj novog člana</h2>
+            <button class="close" id="closeNewMember">×</button>
+        </div>
+
+        <div class="modal-body">
+            <div class="new-member-form">
+
+                <div class="field full">
+                    <label for="newMemberName">Ime i prezime *</label>
+                    <input id="newMemberName" type="text" placeholder="Npr. Marko Marković">
+                </div>
+
+<div class="field">
+    <label for="newMemberCode">Šifra člana</label>
+    <input id="newMemberCode" type="text" readonly>
+</div>
+
+                <div class="field">
+                    <label for="newMemberProgram">Grupa *</label>
+                    <input id="newMemberProgram" type="text" placeholder="Npr. Juniori">
+                </div>
+
+                <div class="field">
+                    <label for="newMemberPrice">Cena članarine *</label>
+                    <input id="newMemberPrice" type="number" min="0" placeholder="Npr. 2500">
+                </div>
+
+                <div class="field">
+                    <label for="newMemberEmail">Email</label>
+                    <input id="newMemberEmail" type="email" placeholder="ime@email.com">
+                </div>
+
+            </div>
+
+            <div class="form-buttons">
+                <button class="btn btn-cancel" id="cancelNewMember">OTKAŽI</button>
+                <button class="btn btn-save" id="saveNewMember">SAČUVAJ ČLANA</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- DETALJI ČLANA -->
+<div class="modal-overlay" id="memberDetailsModal">
+    <div class="modal">
+
+        <div class="modal-header">
+            <h2>Detalji člana</h2>
+            <button class="close" id="closeDetails">×</button>
+        </div>
+
+        <div class="modal-body">
+
+            <div class="details-top">
+                <div class="details-name" id="detailsName"></div>
+                <div class="details-code" id="detailsCode"></div>
+            </div>
+
+            <div class="details-grid">
+                <div class="detail-card">
+                    <div class="detail-label">Cena članarine</div>
+                    <div class="detail-value" id="detailsPrice">0 KM</div>
+                </div>
+
+                <div class="detail-card">
+                    <div class="detail-label">Ukupan dug</div>
+                    <div class="detail-value debt" id="detailsDebt">0 KM</div>
+                </div>
+            </div>
+
+            <div id="detailsStatus" class="status-box"></div>
+
+<div class="details-actions">
+    <button class="btn btn-pay" id="detailsPaymentButton">
+        EVIDENTIRAJ UPLATU
+    </button>
+
+    <button class="btn btn-pause" id="detailsPauseButton">
+        PAUZA
+    </button>
+
+<button class="btn btn-danger" id="sendWarningButton">
+       POŠALJI OPOMENU
+</button>
+
+    <button class="btn btn-history" id="detailsHistoryButton">
+        ISTORIJA
+    </button>
+
+    <button class="btn btn-save" id="editMemberButton">
+        IZMENI PODATKE
+    </button>
+
+    <button class="btn btn-danger" id="deleteMemberButton">
+        OBRIŠI ČLANA
+    </button>
+</div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ISTORIJA -->
+<div class="modal-overlay" id="historyModal">
+    <div class="modal">
+
+        <div class="modal-header">
+            <h2 id="historyTitle">Istorija članarine</h2>
+            <button class="close" id="closeHistory">×</button>
+        </div>
+
+        <div class="modal-body" id="historyBody"></div>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
+"use strict";
+emailjs.init({
+    publicKey: "GuRKvmD373uhD7ffX"
+});
 
-/* =====================================================
-   PODEŠAVANJA
-===================================================== */
-
-const STORAGE_KEY =
-    "KK_TEMPO_CLANARINE_NOVA";
-
-
-/*
-=========================================================
- EMAILJS PODEŠAVANJA
-=========================================================
-
-PUBLIC KEY JE TVOJ POSTOJEĆI PUBLIC KEY.
-
-OVDE MORAŠ UPISATI:
-
-1. SERVICE ID
-2. TEMPLATE ID
-
-Njih ćemo podesiti u EmailJS-u.
-
-*/
-
-const EMAILJS_PUBLIC_KEY =
-    "GuRKvmD373uhD7ffX";
-
-const EMAILJS_SERVICE_ID =
-    "OVDE_UPISI_SERVICE_ID";
-
-const EMAILJS_TEMPLATE_ID =
-    "OVDE_UPISI_TEMPLATE_ID";
-
-
+const STORAGE_KEY = "KK_TEMPO_CLANARINE_NOVA";
 let members = {};
+let detailsMemberId = null;
+let detailsMonth = null;
+let editingMemberId = null;
 
-
-/* =====================================================
-   EMAILJS
-===================================================== */
-
-if(
-    typeof emailjs !== "undefined"
-){
-
-    emailjs.init({
-        publicKey: EMAILJS_PUBLIC_KEY
-    });
-
-}
-
-
-/* =====================================================
-   UČITAVANJE PODATAKA
-===================================================== */
+let paymentHistory = [];
+const monthNames = [
+    "Januar","Februar","Mart","April","Maj","Jun",
+    "Jul","Avgust","Septembar","Oktobar","Novembar","Decembar"
+];
 
 function loadData(){
 
-    try{
+    const saved =
+        localStorage.getItem(STORAGE_KEY);
 
-        const saved =
-            localStorage.getItem(
-                STORAGE_KEY
-            );
+    if(!saved){
 
-        if(saved){
+        members = {};
+
+    }else{
+
+        try{
 
             members =
                 JSON.parse(saved) || {};
 
-        }else{
+        }catch(error){
+
+            console.error(
+                "Greška pri učitavanju podataka:",
+                error
+            );
 
             members = {};
-
         }
-
-    }catch(error){
-
-        console.error(
-            "Greška pri učitavanju članova:",
-            error
-        );
-
-        members = {};
-
     }
 
+
+    /* =========================
+       UČITAJ POSLEDNJIH 10 UPLATA
+    ========================= */
+
+    const savedPaymentHistory =
+        localStorage.getItem(
+            STORAGE_KEY + "_PAYMENT_HISTORY"
+        );
+
+    if(savedPaymentHistory){
+
+        try{
+
+            paymentHistory =
+                JSON.parse(savedPaymentHistory);
+
+            if(!Array.isArray(paymentHistory)){
+                paymentHistory = [];
+            }
+
+        }catch(error){
+
+            console.error(
+                "Greška pri učitavanju istorije uplata:",
+                error
+            );
+
+            paymentHistory = [];
+        }
+
+    }else{
+
+        paymentHistory = [];
+
+    }
 }
 
 
-/* =====================================================
-   HTML ZAŠTITA
-===================================================== */
+function saveData(){
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(members)
+    );
+}
+
+
+function savePaymentHistory(){
+
+    localStorage.setItem(
+        STORAGE_KEY + "_PAYMENT_HISTORY",
+        JSON.stringify(paymentHistory)
+    );
+}
+
+
+function saveData(){
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(members));
+}
+
+function savePaymentHistory(){
+
+    localStorage.setItem(
+        STORAGE_KEY + "_PAYMENT_HISTORY",
+        JSON.stringify(paymentHistory)
+    );
+}
+
+function formatMoney(value){
+    const number = Number(value) || 0;
+    return number.toLocaleString("sr-Latn-RS") + " KM";
+}
+
+function getInitials(name){
+    const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+
+    if(parts.length === 0) return "?";
+    if(parts.length === 1) return parts[0].substring(0,2).toUpperCase();
+
+    return (
+        parts[0].charAt(0) +
+        parts[parts.length - 1].charAt(0)
+    ).toUpperCase();
+}
 
 function escapeHTML(value){
-
     return String(value ?? "")
         .replace(/&/g,"&amp;")
         .replace(/</g,"&lt;")
         .replace(/>/g,"&gt;")
         .replace(/"/g,"&quot;")
         .replace(/'/g,"&#039;");
-
 }
 
-
-/* =====================================================
-   NOVAC
-===================================================== */
-
-function formatMoney(value){
-
-    return (
-        Number(value) || 0
-    ).toLocaleString(
-        "sr-Latn-RS"
-    ) + " KM";
-
-}
-
-
-/* =====================================================
-   MESECI
-===================================================== */
-
-const monthNames = [
-
-    "Januar",
-    "Februar",
-    "Mart",
-    "April",
-    "Maj",
-    "Jun",
-    "Jul",
-    "Avgust",
-    "Septembar",
-    "Oktobar",
-    "Novembar",
-    "Decembar"
-
-];
-
-
-function monthLabel(month){
-
-    const parts =
-        String(month).split("-");
-
-
-    if(parts.length !== 2){
-        return month;
-    }
-
-
-    const year =
-        Number(parts[0]);
-
-    const monthNumber =
-        Number(parts[1]);
-
-
-    if(
-        !year ||
-        !monthNumber
-    ){
-
-        return month;
-
-    }
-
-
-    return (
-        monthNames[
-            monthNumber - 1
-        ] +
-        " " +
-        year +
-        "."
-    );
-
-}
-
-
-/* =====================================================
-   INICIJALI
-===================================================== */
-
-function getInitials(name){
-
-    const parts =
-        String(name || "")
-            .trim()
-            .split(/\s+/)
-            .filter(Boolean);
-
-
-    if(parts.length === 0){
-        return "?";
-    }
-
-
-    if(parts.length === 1){
-
-        return parts[0]
-            .substring(0,2)
-            .toUpperCase();
-
-    }
-
-
-    return (
-        parts[0][0] +
-        parts[1][0]
-    ).toUpperCase();
-
-}
-
-
-/* =====================================================
-   TRENUTNI MESEC
-===================================================== */
-
-function currentMonth(){
-
-    const date =
-        new Date();
-
-
-    return (
-        date.getFullYear() +
-        "-" +
-        String(
-            date.getMonth() + 1
-        ).padStart(2,"0")
-    );
-
-}
-
-
-/* =====================================================
-   DATUM MESECA
-===================================================== */
-
-function monthDate(month){
-
-    const parts =
-        String(month).split("-");
-
-
-    return new Date(
-
-        Number(parts[0]),
-
-        Number(parts[1]) - 1,
-
-        1
-
-    );
-
-}
-
-
-/* =====================================================
-   PRVI MESEC ČLANA
-===================================================== */
-
-function firstMemberMonth(member){
-
-    const months =
-        Object.keys(
-            member.months || {}
-        );
-
-
-    if(months.length === 0){
-        return null;
-    }
-
-
-    return months.sort()[0];
-
-}
-
-
-/* =====================================================
-   MESECI DO IZABRANOG MESECA
-===================================================== */
-
-function getFinancialMonthsUntil(
-    member,
-    endMonth
-){
-
-    const first =
-        firstMemberMonth(member);
-
-
-    if(!first){
-        return [];
-    }
-
-
-    const start =
-        monthDate(first);
-
-    const end =
-        monthDate(endMonth);
-
-
-    const result = [];
-
-    let date =
-        new Date(start);
-
-
-    while(date <= end){
-
-        const month =
-            date.getFullYear() +
-            "-" +
-            String(
-                date.getMonth() + 1
-            ).padStart(2,"0");
-
-
-        result.push(month);
-
-
-        date.setMonth(
-            date.getMonth() + 1
-        );
-
-    }
-
-
-    return result;
-
-}
-
-
-/* =====================================================
-   STARIJA FUNKCIJA
-   ZA ANALITIKU DO TEKUĆEG MESECA
-===================================================== */
-
-function getFinancialMonths(member){
-
-    return getFinancialMonthsUntil(
-        member,
-        currentMonth()
-    );
-
-}
-
-
-/* =====================================================
-   ZAPIS MESECA
-===================================================== */
-
-function getMonthRecord(
-    member,
-    month
-){
-
-    if(
-        member.months &&
-        member.months[month]
-    ){
-
-        return member.months[month];
-
-    }
-
-
-    /*
-       Ako zapis ne postoji,
-       smatra se da nije plaćeno.
-    */
-
-    return {
-
-        status:"unpaid",
-
-        automatic:true
-
-    };
-
-}
-
-
-/* =====================================================
-   STATUS
-===================================================== */
-
-function getStatusData(
-    member,
-    month
-){
-
-    const record =
-        getMonthRecord(
-            member,
-            month
-        );
-
-
-    if(
-        record.status === "paid"
-    ){
-
-        return {
-
-            text:"PLAĆENO",
-
-            className:"pdf-paid",
-
-            paid:true,
-
-            paused:false
-
-        };
-
-    }
-
-
-    if(
-        record.status === "pause"
-    ){
-
-        return {
-
-            text:"PAUZA",
-
-            className:"pdf-pause",
-
-            paid:false,
-
-            paused:true
-
-        };
-
-    }
-
-
-    return {
-
-        text:"NIJE PLAĆENO",
-
-        className:"pdf-unpaid",
-
-        paid:false,
-
-        paused:false
-
-    };
-
-}
-
-
-/* =====================================================
-   POPUNJAVANJE IZBORA MESECA
-===================================================== */
-
-function populateMonthSelect(){
-
-    const select =
-        document.getElementById(
-            "cardMonth"
-        );
-
+function generateMonths(){
+    const select = document.getElementById("monthSelect");
+    const oldValue = select.value;
 
     select.innerHTML = "";
 
+    const today = new Date();
 
-    const allMonths = new Set();
+    for(let i = -12; i <= 12; i++){
 
-
-    Object.values(members)
-        .forEach(
-            member => {
-
-                Object.keys(
-                    member.months || {}
-                )
-                .forEach(
-                    month =>
-                        allMonths.add(month)
-                );
-
-            }
+        const date = new Date(
+            today.getFullYear(),
+            today.getMonth() + i,
+            1
         );
 
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2,"0");
+        const value = year + "-" + month;
 
-    /*
-       Dodajemo i trenutni mesec
-    */
-
-    allMonths.add(
-        currentMonth()
-    );
-
-
-    const sorted =
-        Array.from(allMonths)
-            .sort();
-
-
-    /*
-       Ako nema podataka,
-       ipak prikaži trenutni mesec.
-    */
-
-    if(sorted.length === 0){
-
-        sorted.push(
-            currentMonth()
-        );
-
-    }
-
-
-    sorted.forEach(
-        month => {
-
-            const option =
-                document.createElement(
-                    "option"
-                );
-
-
-            option.value =
-                month;
-
-
-            option.textContent =
-                monthLabel(month);
-
-
-            select.appendChild(
-                option
-            );
-
-        }
-    );
-
-
-    select.value =
-        currentMonth();
-
-
-    /*
-       Ako trenutni mesec nije u listi,
-       dodaj ga.
-    */
-
-    if(
-        !Array.from(
-            select.options
-        ).some(
-            option =>
-                option.value ===
-                currentMonth()
-        )
-    ){
-
-        const option =
-            document.createElement(
-                "option"
-            );
-
-        option.value =
-            currentMonth();
-
+        const option = document.createElement("option");
+        option.value = value;
         option.textContent =
-            monthLabel(
-                currentMonth()
-            );
+            monthNames[date.getMonth()] + " " + year;
 
-        select.appendChild(
-            option
-        );
-
-        select.value =
-            currentMonth();
-
+        select.appendChild(option);
     }
 
+    const current =
+        oldValue ||
+        today.getFullYear() + "-" +
+        String(today.getMonth()+1).padStart(2,"0");
+
+    select.value = current;
 }
 
+function addCurrentMonthToDebt(){
 
-/* =====================================================
-   FINANSIJSKA LISTA SVIH ČLANOVA
-===================================================== */
+    const now = new Date();
 
-function renderFinanceList(){
+    const currentMonth =
+        now.getFullYear() + "-" +
+        String(now.getMonth() + 1).padStart(2, "0");
+
+    let changed = false;
+
+    Object.values(members).forEach(member => {
+
+        if(!member.months){
+            member.months = {};
+        }
+
+        /*
+         * Ako za tekući mesec nema zapisa,
+         * automatski ga postavljamo kao neplaćen.
+         */
+        if(!member.months[currentMonth]){
+
+            member.months[currentMonth] = {
+                status: "unpaid",
+                automatic: true
+            };
+
+            changed = true;
+        }
+
+    });
+
+    if(changed){
+        saveData();
+    }
+}
+
+function getMonthStatus(member, month){
+    if(!member.months) member.months = {};
+
+    if(!member.months[month]){
+        return {status:"unpaid"};
+    }
+
+    return member.months[month];
+}
+
+function getTotalDebt(member){
+
+    const price = Number(member.price) || 0;
+
+    if(!member.months || Object.keys(member.months).length === 0){
+        return 0;
+    }
+
+    const meseci = Object.keys(member.months).sort();
+
+    const prviMesec = meseci[0];
+
+    const sada = new Date();
+
+    const trenutniMesec =
+        sada.getFullYear() + "-" +
+        String(sada.getMonth() + 1).padStart(2, "0");
+
+    let dug = 0;
+
+    let datum = new Date(
+        Number(prviMesec.split("-")[0]),
+        Number(prviMesec.split("-")[1]) - 1,
+        1
+    );
+
+    const kraj = new Date(
+        Number(trenutniMesec.split("-")[0]),
+        Number(trenutniMesec.split("-")[1]) - 1,
+        1
+    );
+
+    while(datum <= kraj){
+
+        const godina = datum.getFullYear();
+
+        const brojMeseca =
+            String(datum.getMonth() + 1).padStart(2, "0");
+
+        const kljuc =
+            godina + "-" + brojMeseca;
+
+        const record = member.months[kljuc];
+
+        /*
+         * Ako zapis ne postoji,
+         * smatramo da član nije platio taj mesec.
+         */
+        if(!record){
+
+            dug += price;
+
+        }else if(
+            record.status !== "paid" &&
+            record.status !== "pause"
+        ){
+
+            dug += price;
+
+        }
+
+        datum.setMonth(datum.getMonth() + 1);
+    }
+
+    return dug;
+}
+
+function getUnpaidDebtMonths(member){
+
+    const cena = Number(member.price) || 0;
+
+    if(!member.months || Object.keys(member.months).length === 0){
+        return [];
+    }
+
+    const meseci = Object.keys(member.months).sort();
+
+    const prviMesec = meseci[0];
+
+    const sada = new Date();
+
+    const trenutniMesec =
+        sada.getFullYear() + "-" +
+        String(sada.getMonth() + 1).padStart(2, "0");
+
+    const neplaceniMeseci = [];
+
+    let datum = new Date(
+        Number(prviMesec.split("-")[0]),
+        Number(prviMesec.split("-")[1]) - 1,
+        1
+    );
+
+    const kraj = new Date(
+        Number(trenutniMesec.split("-")[0]),
+        Number(trenutniMesec.split("-")[1]) - 1,
+        1
+    );
+
+    while(datum <= kraj){
+
+        const godina = datum.getFullYear();
+
+        const brojMeseca =
+            String(datum.getMonth() + 1).padStart(2, "0");
+
+        const kljuc =
+            godina + "-" + brojMeseca;
+
+        const record = member.months[kljuc];
+
+        /*
+         * Ako zapis ne postoji,
+         * mesec se smatra neplaćenim.
+         */
+        if(
+            !record ||
+            (
+                record.status !== "paid" &&
+                record.status !== "pause"
+            )
+        ){
+
+            neplaceniMeseci.push({
+                month: kljuc,
+                amount: cena
+            });
+        }
+
+        datum.setMonth(datum.getMonth() + 1);
+    }
+
+    return neplaceniMeseci;
+}
+
+function getDebtMonthsText(member){
+
+    if(!member.months || Object.keys(member.months).length === 0){
+        return "";
+    }
+
+    const meseci = Object.keys(member.months).sort();
+
+    const prviMesec = meseci[0];
+
+    const sada = new Date();
+
+    const trenutniMesec =
+        sada.getFullYear() + "-" +
+        String(sada.getMonth() + 1).padStart(2, "0");
+
+    const neplaceniMeseci = [];
+
+    let datum = new Date(
+        Number(prviMesec.split("-")[0]),
+        Number(prviMesec.split("-")[1]) - 1,
+        1
+    );
+
+    const kraj = new Date(
+        Number(trenutniMesec.split("-")[0]),
+        Number(trenutniMesec.split("-")[1]) - 1,
+        1
+    );
+
+    while(datum <= kraj){
+
+        const godina = datum.getFullYear();
+
+        const brojMeseca =
+            String(datum.getMonth() + 1).padStart(2, "0");
+
+        const kljuc =
+            godina + "-" + brojMeseca;
+
+        const record = member.months[kljuc];
+
+        /*
+         * Ne postoji zapis = nije plaćeno
+         */
+        if(
+            !record ||
+            (
+                record.status !== "paid" &&
+                record.status !== "pause"
+            )
+        ){
+
+            neplaceniMeseci.push(
+                monthNames[datum.getMonth()] +
+                " " +
+                godina +
+                "."
+            );
+        }
+
+        datum.setMonth(datum.getMonth() + 1);
+    }
+
+    if(neplaceniMeseci.length === 0){
+        return "";
+    }
+
+    return "DUG: " + neplaceniMeseci.join(", ");
+}
+
+function getStatusText(status){
+    if(status === "paid") return "PLAĆENO";
+    if(status === "pause") return "PAUZA";
+    return "NIJE PLAĆENO";
+}
+
+function getStatusClass(status){
+    if(status === "paid") return "status-paid";
+    if(status === "pause") return "status-pause";
+    return "status-unpaid";
+}
+
+function getCurrentMonthKey(){
+    const danas = new Date();
+    return danas.getFullYear() + "-" +
+        String(danas.getMonth() + 1).padStart(2, "0");
+}
+
+function renderStats(){
+    const month = getCurrentMonthKey();
+
+    let paid = 0;
+    let debt = 0;
+
+    Object.values(members).forEach(member => {
+
+        debt += getTotalDebt(member);
+
+        const record = getMonthStatus(member, month);
+
+        if(record.status === "paid"){
+            paid += Number(member.price) || 0;
+        }
+    });
+
+    document.getElementById("statMembers").textContent =
+        Object.keys(members).length;
+
+    document.getElementById("statPaid").textContent =
+        formatMoney(paid);
+
+    document.getElementById("statDebt").textContent =
+        formatMoney(debt);
+
+    renderObavestenjaDugovanja();
+}
+
+function renderObavestenjaDugovanja(){
 
     const box =
-        document.getElementById(
-            "financeList"
-        );
+        document.getElementById("dugovanjaObavestenja");
 
-
-    const selectedMonth =
-        document.getElementById(
-            "cardMonth"
-        ).value;
-
+    if(!box) return;
 
     box.innerHTML = "";
 
+    const lista = Object.values(members)
+        .map(member => {
 
-    const entries =
-        Object.entries(members)
-            .sort(
-                (a,b) =>
-                    String(
-                        a[1].name || ""
-                    ).localeCompare(
-                        String(
-                            b[1].name || ""
-                        ),
-                        "sr",
-                        {
-                            sensitivity:"base"
-                        }
-                    )
-            );
-
-
-    if(entries.length === 0){
-
-        box.innerHTML = `
-
-            <div class="no-results">
-
-                Nema upisanih članova.
-
-            </div>
-
-        `;
-
-        return;
-
-    }
-
-
-    let html = `
-
-        <div class="finance-row finance-head">
-
-            <div>ČLAN</div>
-
-            <div>STATUS</div>
-
-            <div>MESEČNA ČLANARINA</div>
-
-            <div class="finance-status">
-                DUG
-            </div>
-
-            <div>AKCIJE</div>
-
-        </div>
-
-    `;
-
-
-    entries.forEach(
-        ([id,member]) => {
-
-            const months =
-                getFinancialMonthsUntil(
-                    member,
-                    selectedMonth
-                );
-
-
-            const price =
-                Number(
-                    member.price
-                ) || 0;
-
-
-            let debt = 0;
-
-            let currentStatus =
-                "NIJE PLAĆENO";
-
-            let currentClass =
-                "status-unpaid";
-
-
-            months.forEach(
-                month => {
+            const neplaceniMeseci =
+                Object.keys(member.months || {})
+                .filter(month => {
 
                     const record =
-                        getMonthRecord(
-                            member,
-                            month
-                        );
+                        member.months[month];
 
+                    return record &&
+                           record.status === "unpaid";
+                })
+                .sort();
 
-                    if(
-                        record.status !== "paid" &&
-                        record.status !== "pause"
-                    ){
+            return {
+                member,
+                neplaceniMeseci
+            };
 
-                        debt += price;
-
-                    }
-
-                }
-            );
-
-
-            const selectedRecord =
-                getMonthRecord(
-                    member,
-                    selectedMonth
-                );
-
-
-            if(
-                selectedRecord.status === "paid"
-            ){
-
-                currentStatus =
-                    "PLAĆENO";
-
-                currentClass =
-                    "status-paid";
-
-            }
-            else if(
-                selectedRecord.status === "pause"
-            ){
-
-                currentStatus =
-                    "PAUZA";
-
-                currentClass =
-                    "status-pause";
-
-            }
-
-
-            html += `
-
-                <div class="finance-row">
-
-                    <div>
-
-                        <div class="finance-name">
-
-                            ${escapeHTML(
-                                member.name || "-"
-                            )}
-
-                        </div>
-
-                        <div class="finance-info">
-
-                            Šifra:
-                            ${escapeHTML(id)}
-
-                            ${
-                                member.email
-                                ? " • " +
-                                  escapeHTML(
-                                      member.email
-                                  )
-                                : ""
-                            }
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="${currentClass}">
-
-                        ${currentStatus}
-
-                    </div>
-
-
-                    <div class="amount">
-
-                        ${formatMoney(price)}
-
-                    </div>
-
-
-                    <div class="finance-status">
-
-                        <span class="${
-                            debt > 0
-                            ? "status-unpaid"
-                            : "status-paid"
-                        }">
-
-                            ${formatMoney(debt)}
-
-                        </span>
-
-                    </div>
-
-
-                    <div class="row-actions">
-
-                        <button
-                            class="btn btn-dark btn-small"
-                            onclick="generatePDF('${escapeJS(id)}')"
-                        >
-                            PDF
-                        </button>
-
-
-                        <button
-                            class="btn btn-green btn-small"
-                            onclick="sendCard('${escapeJS(id)}')"
-                        >
-                            MAIL
-                        </button>
-
-                    </div>
-
-                </div>
-
-            `;
-
-        }
-    );
-
-
-    box.innerHTML =
-        html;
-
-}
-
-
-/* =====================================================
-   ESCAPE ZA JAVASCRIPT
-===================================================== */
-
-function escapeJS(value){
-
-    return String(value ?? "")
-        .replace(/\\/g,"\\\\")
-        .replace(/'/g,"\\'")
-        .replace(/"/g,'\\"');
-
-}
-
-
-/* =====================================================
-   PDF HTML
-===================================================== */
-
-function buildPDFHTML(
-    id,
-    member,
-    selectedMonth
-){
-
-    const months =
-        getFinancialMonthsUntil(
-            member,
-            selectedMonth
+        })
+        .filter(item =>
+            item.neplaceniMeseci.length >= 2
+        )
+        .sort((a,b) =>
+            b.neplaceniMeseci.length -
+            a.neplaceniMeseci.length
         );
 
 
-    const price =
-        Number(
-            member.price
-        ) || 0;
+    /* NEMA DUŽNIKA */
 
+    if(lista.length === 0){
 
-    let totalDebt = 0;
+        const nema =
+            document.createElement("div");
 
-    let totalPaid = 0;
+        nema.className =
+            "dugovanja-nema";
 
+        nema.textContent =
+            "✓ Nema članova sa 2 ili više neplaćena meseca.";
 
-    let rows = "";
+        box.appendChild(nema);
 
-
-    months.forEach(
-        month => {
-
-            const record =
-                getMonthRecord(
-                    member,
-                    month
-                );
-
-
-            const status =
-                getStatusData(
-                    member,
-                    month
-                );
-
-
-            let debt =
-                0;
-
-            let paid =
-                0;
-
-
-            if(
-                status.paid
-            ){
-
-                paid =
-                    price;
-
-                totalPaid +=
-                    price;
-
-            }
-            else if(
-                !status.paused
-            ){
-
-                debt =
-                    price;
-
-                totalDebt +=
-                    price;
-
-            }
-
-
-            rows += `
-
-                <tr>
-
-                    <td>
-                        ${escapeHTML(
-                            monthLabel(month)
-                        )}
-                    </td>
-
-                    <td>
-                        ${formatMoney(price)}
-                    </td>
-
-                    <td>
-                        ${
-                            paid
-                            ? formatMoney(paid)
-                            : "—"
-                        }
-                    </td>
-
-                    <td>
-                        ${
-                            debt
-                            ? formatMoney(debt)
-                            : "—"
-                        }
-                    </td>
-
-                    <td class="${
-                        status.className
-                    }">
-
-                        ${status.text}
-
-                    </td>
-
-                </tr>
-
-            `;
-
-        }
-    );
-
-
-    const totalCharged =
-        months.length *
-        price;
-
-
-    return {
-
-        html: `
-
-            <div class="pdf-header">
-
-                <h1>
-                    KK TEMPO
-                </h1>
-
-                <h2>
-                    FINANSIJSKA KARTICA ČLANA
-                </h2>
-
-            </div>
-
-
-            <div class="pdf-member">
-
-                <div class="pdf-info-box">
-
-                    <div class="pdf-info-label">
-                        IME I PREZIME
-                    </div>
-
-                    <div class="pdf-info-value">
-
-                        ${escapeHTML(
-                            member.name || "-"
-                        )}
-
-                    </div>
-
-                </div>
-
-
-                <div class="pdf-info-box">
-
-                    <div class="pdf-info-label">
-                        ŠIFRA ČLANA
-                    </div>
-
-                    <div class="pdf-info-value">
-
-                        ${escapeHTML(id)}
-
-                    </div>
-
-                </div>
-
-
-                <div class="pdf-info-box">
-
-                    <div class="pdf-info-label">
-                        PROGRAM
-                    </div>
-
-                    <div class="pdf-info-value">
-
-                        ${escapeHTML(
-                            member.program || "-"
-                        )}
-
-                    </div>
-
-                </div>
-
-
-                <div class="pdf-info-box">
-
-                    <div class="pdf-info-label">
-                        MESEČNA ČLANARINA
-                    </div>
-
-                    <div class="pdf-info-value">
-
-                        ${formatMoney(price)}
-
-                    </div>
-
-                </div>
-
-
-                <div class="pdf-info-box">
-
-                    <div class="pdf-info-label">
-                        KARTICA ZAKLJUČNO SA
-                    </div>
-
-                    <div class="pdf-info-value">
-
-                        ${escapeHTML(
-                            monthLabel(
-                                selectedMonth
-                            )
-                        )}
-
-                    </div>
-
-                </div>
-
-
-                <div class="pdf-info-box">
-
-                    <div class="pdf-info-label">
-                        EMAIL RODITELJA
-                    </div>
-
-                    <div class="pdf-info-value">
-
-                        ${escapeHTML(
-                            member.email || "-"
-                        )}
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <table class="pdf-table">
-
-                <thead>
-
-                    <tr>
-
-                        <th>MESEC</th>
-
-                        <th>ZADUŽENJE</th>
-
-                        <th>UPLATA</th>
-
-                        <th>DUG</th>
-
-                        <th>STATUS</th>
-
-                    </tr>
-
-                </thead>
-
-
-                <tbody>
-
-                    ${rows}
-
-                </tbody>
-
-            </table>
-
-
-            <div class="pdf-summary">
-
-                <div class="pdf-summary-box">
-
-                    <div class="pdf-summary-label">
-                        UKUPNO ZADUŽENO
-                    </div>
-
-                    <div class="pdf-summary-value">
-
-                        ${formatMoney(
-                            totalCharged
-                        )}
-
-                    </div>
-
-                </div>
-
-
-                <div class="pdf-summary-box">
-
-                    <div class="pdf-summary-label">
-                        UKUPNO UPLAĆENO
-                    </div>
-
-                    <div class="pdf-summary-value">
-
-                        ${formatMoney(
-                            totalPaid
-                        )}
-
-                    </div>
-
-                </div>
-
-
-                <div class="pdf-summary-box">
-
-                    <div class="pdf-summary-label">
-                        UKUPAN DUG
-                    </div>
-
-                    <div class="pdf-summary-value">
-
-                        ${formatMoney(
-                            totalDebt
-                        )}
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <div class="pdf-footer">
-
-                KK Tempo — Finansijska evidencija člana
-
-                <br>
-
-                Dokument generisan:
-                ${new Date().toLocaleDateString(
-                    "sr-Latn-RS"
-                )}
-
-            </div>
-
-        `,
-
-        totalDebt,
-
-        totalPaid,
-
-        totalCharged
-
-    };
-
-}
-
-
-/* =====================================================
-   GENERISANJE PDF-A
-===================================================== */
-
-async function createPDFBlob(
-    id
-){
-
-    const member =
-        members[id];
-
-
-    if(!member){
-
-        throw new Error(
-            "Član nije pronađen."
-        );
-
+        return;
     }
 
 
-    const selectedMonth =
-        document.getElementById(
-            "cardMonth"
-        ).value;
+    /* NASLOV */
+
+    const naslov =
+        document.createElement("div");
+
+    naslov.className =
+        "dugovanje-naslov";
+
+    naslov.textContent =
+        "⚠️ ČLANOVI SA 2 I VIŠE NEPLAĆENA MESECA";
+
+    box.appendChild(naslov);
 
 
-    const data =
-        buildPDFHTML(
-            id,
-            member,
-            selectedMonth
-        );
+    /* LISTA ČLANOVA */
+
+    lista.forEach(item => {
+
+        const member =
+            item.member;
+
+        const meseci =
+            item.neplaceniMeseci;
+
+        const brojMeseci =
+            meseci.length;
+
+        const dug =
+            (Number(member.price) || 0) *
+            brojMeseci;
 
 
-    const template =
-        document.getElementById(
-            "pdfTemplate"
-        );
+        const clan =
+            document.createElement("div");
+
+        clan.className =
+            "dugovanje-clan";
 
 
-    template.innerHTML =
-        data.html;
+        const ime =
+            document.createElement("div");
+
+        ime.className =
+            "dugovanje-ime";
+
+        ime.textContent =
+            member.name +
+            " — šifra: " +
+            member.id;
+
+        clan.appendChild(ime);
 
 
-    /*
-       Sačekaj da browser prikaže HTML.
-    */
+        const detalji =
+            document.createElement("div");
 
-    await new Promise(
-        resolve =>
-            setTimeout(
-                resolve,
-                100
-            )
-    );
+        detalji.className =
+            "dugovanje-detalji";
+
+        detalji.textContent =
+            "Neplaćeno meseci: " +
+            brojMeseci +
+            " | Dug: " +
+            formatMoney(dug);
+
+        clan.appendChild(detalji);
+
+
+        const listaMeseci =
+            document.createElement("div");
+
+        listaMeseci.className =
+            "dugovanje-meseci";
+
+
+        const naziviMeseci =
+            meseci.map(month => {
+
+                const delovi =
+                    month.split("-");
+
+                const godina =
+                    delovi[0];
+
+                const broj =
+                    Number(delovi[1]) - 1;
+
+                return (
+                    monthNames[broj] +
+                    " " +
+                    godina
+                );
+
+            });
+
+
+        listaMeseci.textContent =
+            "Neplaćeni meseci: " +
+            naziviMeseci.join(", ");
+
+        clan.appendChild(listaMeseci);
+
+
+        box.appendChild(clan);
+
+    });
+
+}
+/* =========================
+   GRAFIKONI STATISTIKE
+========================= */
+
+let grafikonOvajMesec = null;
+let grafikonPoMesecima = null;
+
+
+/* -------------------------
+   GRAFIKON 1
+   NAPLATA OVOG MESECA
+------------------------- */
+
+function renderGrafikonOvajMesec(){
+
+    const month = getCurrentMonthKey();
+
+    let placeno = 0;
+    let nijePlaceno = 0;
+    let pauza = 0;
+    let iznos = 0;
+
+    Object.values(members).forEach(member => {
+
+        const record =
+            getMonthStatus(member, month);
+
+        if(record.status === "paid"){
+
+            placeno++;
+
+            iznos += Number(member.price) || 0;
+
+        }else if(record.status === "pause"){
+
+            pauza++;
+
+        }else{
+
+            nijePlaceno++;
+
+        }
+
+    });
 
 
     const canvas =
-        await html2canvas(
-            template,
-            {
-                scale:2,
-                useCORS:true,
-                backgroundColor:"#ffffff"
+        document.getElementById("grafikonOvajMesec");
+
+    if(!canvas) return;
+
+
+    if(grafikonOvajMesec){
+        grafikonOvajMesec.destroy();
+    }
+
+
+    grafikonOvajMesec = new Chart(canvas, {
+
+        type:"doughnut",
+
+        data:{
+            labels:[
+                "Plaćeno",
+                "Nije plaćeno",
+                "Pauza"
+            ],
+
+            datasets:[{
+
+                data:[
+                    placeno,
+                    nijePlaceno,
+                    pauza
+                ],
+
+                backgroundColor:[
+                    "#16c934",
+                    "#e60000",
+                    "#d89b00"
+                ],
+
+                borderWidth:2
+
+            }]
+        },
+
+        options:{
+
+            responsive:true,
+
+            maintainAspectRatio:false,
+
+            plugins:{
+
+                legend:{
+                    position:"bottom"
+                },
+
+                tooltip:{
+                    callbacks:{
+                        label:function(context){
+
+                            return context.label +
+                                ": " +
+                                context.raw +
+                                " članova";
+
+                        }
+                    }
+                }
             }
+        }
+
+    });
+
+}
+
+
+/* -------------------------
+   GRAFIKON 2
+   NAPLATA PO MESECIMA
+------------------------- */
+
+function renderGrafikonPoMesecima(){
+
+    const danas = new Date();
+
+    const labels = [];
+    const vrednosti = [];
+
+
+    for(let i = 11; i >= 0; i--){
+
+        const datum = new Date(
+            danas.getFullYear(),
+            danas.getMonth() - i,
+            1
         );
 
 
-    const imageData =
-        canvas.toDataURL(
-            "image/jpeg",
-            0.95
+        const godina =
+            datum.getFullYear();
+
+        const mesec =
+            String(datum.getMonth() + 1)
+                .padStart(2,"0");
+
+
+        const month =
+            godina + "-" + mesec;
+
+
+        labels.push(
+            monthNames[datum.getMonth()]
+                .substring(0,3) +
+            " " +
+            godina
         );
 
 
-    const {
-        jsPDF
-    } = window.jspdf;
+        let ukupno = 0;
 
 
-    const pdf =
-        new jsPDF({
-            orientation:"portrait",
-            unit:"mm",
-            format:"a4"
+        Object.values(members).forEach(member => {
+
+            const record =
+                getMonthStatus(member, month);
+
+
+            if(record.status === "paid"){
+
+                ukupno +=
+                    Number(member.price) || 0;
+
+            }
+
         });
 
 
-    const pageWidth =
-        pdf.internal.pageSize.getWidth();
-
-
-    const pageHeight =
-        pdf.internal.pageSize.getHeight();
-
-
-    const imageWidth =
-        pageWidth;
-
-
-    const imageHeight =
-        canvas.height *
-        imageWidth /
-        canvas.width;
-
-
-    let heightLeft =
-        imageHeight;
-
-
-    let position = 0;
-
-
-    pdf.addImage(
-        imageData,
-        "JPEG",
-        0,
-        position,
-        imageWidth,
-        imageHeight
-    );
-
-
-    heightLeft -=
-        pageHeight;
-
-
-    while(heightLeft > 0){
-
-        position =
-            heightLeft -
-            imageHeight;
-
-
-        pdf.addPage();
-
-
-        pdf.addImage(
-            imageData,
-            "JPEG",
-            0,
-            position,
-            imageWidth,
-            imageHeight
-        );
-
-
-        heightLeft -=
-            pageHeight;
+        vrednosti.push(ukupno);
 
     }
 
 
-    const blob =
-        pdf.output(
-            "blob"
-        );
+    const canvas =
+        document.getElementById("grafikonPoMesecima");
+
+    if(!canvas) return;
 
 
-    return {
+    if(grafikonPoMesecima){
+        grafikonPoMesecima.destroy();
+    }
 
-        blob,
 
-        pdf,
+    grafikonPoMesecima = new Chart(canvas, {
 
-        data,
+        type:"bar",
 
-        selectedMonth
+        data:{
 
-    };
+            labels:labels,
+
+            datasets:[{
+
+                label:"Naplaćeno",
+
+                data:vrednosti,
+
+                backgroundColor:"#c8102e",
+
+                borderRadius:8
+
+            }]
+
+        },
+
+        options:{
+
+            responsive:true,
+
+            maintainAspectRatio:false,
+
+            scales:{
+
+                y:{
+
+                    beginAtZero:true,
+
+                    ticks:{
+
+                        callback:function(value){
+
+                            return value + " KM";
+
+                        }
+
+                    }
+
+                }
+
+            },
+
+            plugins:{
+
+                legend:{
+                    display:false
+                },
+
+                tooltip:{
+
+                    callbacks:{
+
+                        label:function(context){
+
+                            return "Naplaćeno: " +
+                                context.raw +
+                                " KM";
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    });
 
 }
 
 
-/* =====================================================
-   NAZIV PDF FAJLA
-===================================================== */
+/* -------------------------
+   OBA GRAFIKONA
+------------------------- */
 
-function getPDFFileName(
-    id,
-    member,
-    selectedMonth
-){
+function renderGrafikone(){
 
-    const safeName =
-        String(
-            member.name || "Clan"
-        )
-        .replace(
-            /[^a-zA-Z0-9čćžšđČĆŽŠĐ\s-]/g,
-            ""
-        )
+    renderGrafikonOvajMesec();
+
+    renderGrafikonPoMesecima();
+
+}
+
+function getSortedMembers(){
+    const search =
+        document.getElementById("search").value
         .trim()
-        .replace(
-            /\s+/g,
-            "_"
+        .toLocaleLowerCase("sr");
+
+    const filter =
+        document.getElementById("filterSelect").value;
+
+    const month =
+        document.getElementById("monthSelect").value;
+
+    return Object.entries(members)
+        .filter(([id, member]) => {
+
+            const text =
+                (member.name || "") + " " +
+                id + " " +
+                (member.program || "");
+
+            const matchesSearch =
+                !search ||
+                text.toLocaleLowerCase("sr").includes(search);
+
+            const record =
+                getMonthStatus(member, month);
+
+            const matchesFilter =
+                filter === "all" ||
+                record.status === filter;
+
+            return matchesSearch && matchesFilter;
+        })
+        .sort((a,b) =>
+            String(a[1].name || "")
+                .localeCompare(
+                    String(b[1].name || ""),
+                    "sr",
+                    {sensitivity:"base"}
+                )
         );
+}
 
+function renderTable(){
+    const table = document.getElementById("memberTable");
+    const list = getSortedMembers();
 
-    return (
-        "KK_Tempo_" +
-        safeName +
-        "_" +
-        selectedMonth +
-        ".pdf"
-    );
+    table.innerHTML = "";
 
+    if(list.length === 0){
+        table.innerHTML = `
+            <tr>
+                <td colspan="2">
+                    <div class="empty">
+                        <div class="empty-icon">👤</div>
+                        <div>Nema članova koji odgovaraju pretrazi.</div>
+                    </div>
+                </td>
+            </tr>
+        `;
+           renderStats();
+}
+
+    list.forEach(([id, member]) => {
+
+        const row = document.createElement("tr");
+        row.className = "member-row";
+        row.dataset.memberId = id;
+
+        row.innerHTML = `
+           <td>
+    <div class="member">
+        <div class="avatar">
+            ${escapeHTML(getInitials(member.name))}
+        </div>
+
+        <div>
+<div class="member-name">
+
+    <span class="status-krug ${
+        getMonthStatus(
+            member,
+            document.getElementById("monthSelect").value
+        ).status === "paid"
+            ? "status-placeno"
+            : "status-neplaceno"
+    }"></span>
+
+    ${escapeHTML(member.name || "-")}
+
+    ${
+        getDebtMonthsText(member)
+            ? `
+                <div class="member-debt">
+                    ${escapeHTML(getDebtMonthsText(member))}
+                </div>
+              `
+            : ""
+    }
+
+</div>
+
+<div class="member-code">
+    Šifra: ${escapeHTML(id)}
+</div>
+        </div>
+    </div>
+</td>
+
+            <td>
+                <div class="member-program">
+                    ${escapeHTML(member.program || "-")}
+                </div>
+            </td>
+        `;
+
+        row.addEventListener("click", function(){
+            openMemberDetails(id);
+        });
+
+        table.appendChild(row);
+    });
+
+    renderStats();
+}
+
+function openModal(id){
+    document.getElementById(id).classList.add("active");
+}
+
+function closeModal(id){
+    document.getElementById(id).classList.remove("active");
+}
+
+function openNewMemberModal(){
+
+    editingMemberId = null;
+
+    document.getElementById("newMemberModalTitle").textContent =
+        "Dodaj novog člana";
+
+    document.getElementById("newMemberName").value = "";
+
+    document.getElementById("newMemberCode").value =
+        getNextMemberCode();
+
+    document.getElementById("newMemberProgram").value = "";
+    document.getElementById("newMemberPrice").value = "";
+    document.getElementById("newMemberEmail").value = "";
+
+    openModal("newMemberModal");
+
+    setTimeout(() => {
+        document.getElementById("newMemberName").focus();
+    },50);
+}
+
+function closeNewMemberModal(){
+    closeModal("newMemberModal");
 }
 
 
-/* =====================================================
-   PREUZMI PDF
-===================================================== */
+function editMember(){
 
-async function generatePDF(
-    id
-){
+    const id = detailsMemberId;
+    const member = members[id];
 
-    const member =
-        members[id];
+    if(!member) return;
 
+    editingMemberId = id;
 
-    if(!member){
-        alert(
-            "Član nije pronađen."
-        );
-        return;
-    }
+    document.getElementById("newMemberModalTitle").textContent =
+        "Izmeni podatke člana";
 
+    document.getElementById("newMemberName").value =
+        member.name || "";
 
-    showLoading(
-        "Priprema PDF-a...",
-        "Generiše se finansijska kartica za " +
-        (member.name || "člana") +
-        "."
-    );
+    document.getElementById("newMemberCode").value =
+        id;
 
+    document.getElementById("newMemberProgram").value =
+        member.program || "";
 
-    try{
+    document.getElementById("newMemberPrice").value =
+        member.price || "";
 
-        const result =
-            await createPDFBlob(
-                id
-            );
+    document.getElementById("newMemberEmail").value =
+        member.email || "";
 
-
-        const selectedMonth =
-            result.selectedMonth;
-
-
-        const fileName =
-            getPDFFileName(
-                id,
-                member,
-                selectedMonth
-            );
-
-
-        result.pdf.save(
-            fileName
-        );
-
-
-    }catch(error){
-
-        console.error(error);
-
-
-        alert(
-            "Greška pri generisanju PDF-a."
-        );
-
-    }finally{
-
-        hideLoading();
-
-    }
-
+    closeDetails();
+    openModal("newMemberModal");
 }
 
 
-/* =====================================================
-   GENERIŠI SVE PDF KARTICE
-===================================================== */
-
-async function generateAllPDFs(){
-
-    const entries =
-        Object.entries(
-            members
-        );
-
-
-    if(entries.length === 0){
-
-        alert(
-            "Nema upisanih članova."
-        );
-
-        return;
-
-    }
-
-
-    if(
-        !confirm(
-            "Da li želite da generišete PDF kartice za svih " +
-            entries.length +
-            " članova?"
-        )
-    ){
-
-        return;
-
-    }
-
-
-    showLoading(
-        "Generisanje kartica...",
-        "Molimo sačekajte. PDF kartice se generišu."
-    );
-
-
-    try{
-
-        for(
-            let i = 0;
-            i < entries.length;
-            i++
-        ){
-
-            const [
-                id,
-                member
-            ] =
-                entries[i];
-
-
-            updateLoading(
-                "Generisanje kartica...",
-                "Obrađeno " +
-                (i + 1) +
-                " od " +
-                entries.length +
-                ": " +
-                (member.name || "")
-            );
-
-
-            const result =
-                await createPDFBlob(
-                    id
-                );
-
-
-            const fileName =
-                getPDFFileName(
-                    id,
-                    member,
-                    result.selectedMonth
-                );
-
-
-            result.pdf.save(
-                fileName
-            );
-
-
-            /*
-               Mala pauza između fajlova
-               da browser ne blokira preuzimanja.
-            */
-
-            await sleep(300);
-
-        }
-
-
-        alert(
-            "PDF kartice su generisane za svih " +
-            entries.length +
-            " članova."
-        );
-
-
-    }catch(error){
-
-        console.error(error);
-
-
-        alert(
-            "Došlo je do greške pri generisanju kartica."
-        );
-
-    }finally{
-
-        hideLoading();
-
-    }
-
-}
-
-
-/* =====================================================
-   BLOB → BASE64
-===================================================== */
-
-function blobToDataURL(blob){
-
-    return new Promise(
-        (
-            resolve,
-            reject
-        ) => {
-
-            const reader =
-                new FileReader();
-
-
-            reader.onloadend =
-                function(){
-
-                    resolve(
-                        reader.result
-                    );
-
-                };
-
-
-            reader.onerror =
-                reject;
-
-
-            reader.readAsDataURL(
-                blob
-            );
-
-        }
-    );
-
-}
-
-
-/* =====================================================
-   PROVERA EMAILJS PODEŠAVANJA
-===================================================== */
-
-function checkEmailJS(){
-
-    if(
-        EMAILJS_SERVICE_ID ===
-        "OVDE_UPISI_SERVICE_ID"
-    ){
-
-        alert(
-            "EmailJS još nije podešen.\n\n" +
-            "Potrebno je upisati SERVICE ID."
-        );
-
-        return false;
-
-    }
-
-
-    if(
-        EMAILJS_TEMPLATE_ID ===
-        "OVDE_UPISI_TEMPLATE_ID"
-    ){
-
-        alert(
-            "EmailJS još nije podešen.\n\n" +
-            "Potrebno je upisati TEMPLATE ID."
-        );
-
-        return false;
-
-    }
-
-
-    if(
-        typeof emailjs ===
-        "undefined"
-    ){
-
-        alert(
-            "EmailJS biblioteka nije učitana."
-        );
-
-        return false;
-
-    }
-
-
-    return true;
-
-}
-
-
-/* =====================================================
-   SLANJE JEDNE KARTICE
-===================================================== */
-
-async function sendCard(
-    id
-){
-
-    const member =
-        members[id];
-
-
-    if(!member){
-
-        alert(
-            "Član nije pronađen."
-        );
-
-        return;
-
-    }
-
-
-    if(
-        !member.email ||
-        !String(member.email).includes("@")
-    ){
-
-        alert(
-            "Za člana " +
-            (member.name || "") +
-            " nije upisana ispravna email adresa."
-        );
-
-        return;
-
-    }
-
-
-    if(!checkEmailJS()){
+function saveNewMember(){
+
+    const name = document.getElementById("newMemberName").value.trim();
+    const id = document.getElementById("newMemberCode").value.trim();
+    const program = document.getElementById("newMemberProgram").value.trim();
+    const price = Number(document.getElementById("newMemberPrice").value);
+    const email = document.getElementById("newMemberEmail").value.trim();
+
+    if(!name || !id || !program || !price || price <= 0){
+        alert("Popuni sva obavezna polja i unesi ispravnu cenu.");
         return;
     }
 
+    const oldId = editingMemberId;
 
-    showLoading(
-        "Slanje finansijske kartice...",
-        "Priprema PDF-a i slanje na " +
-        member.email
-    );
+    if(oldId === null && members[id]){
+        alert("Član sa ovom šifrom već postoji.");
+        return;
+    }
 
+    if(oldId !== null && id !== oldId && members[id]){
+        alert("Drugi član već koristi ovu šifru.");
+        return;
+    }
 
-    try{
+    if(oldId !== null){
 
-        const result =
-            await createPDFBlob(
-                id
-            );
+        const oldMember = members[oldId];
 
-
-        const base64 =
-            await blobToDataURL(
-                result.blob
-            );
-
-
-        const fileName =
-            getPDFFileName(
-                id,
-                member,
-                result.selectedMonth
-            );
-
-
-        const attachment = {
-
-            content:
-                base64,
-
-            filename:
-                fileName,
-
-            type:
-                "application/pdf"
-
+        members[id] = {
+            ...oldMember,
+            name,
+            program,
+            price,
+            email
         };
 
+        if(id !== oldId){
+            delete members[oldId];
+        }
 
-        const templateParams = {
+        detailsMemberId = id;
 
-            to_email:
-                member.email,
+    }else{
 
-            email:
-                member.email,
-
-            recipient_email:
-                member.email,
-
-            name:
-                member.name || "",
-
-            member_name:
-                member.name || "",
-
-            member_code:
-                id,
-
-            month:
-                monthLabel(
-                    result.selectedMonth
-                ),
-
-            debt:
-                formatMoney(
-                    result.data.totalDebt
-                ),
-
-            paid:
-                formatMoney(
-                    result.data.totalPaid
-                ),
-
-            total:
-                formatMoney(
-                    result.data.totalCharged
-                ),
-
-            message:
-                "Poštovani, u prilogu se nalazi finansijska kartica člana " +
-                (member.name || "") +
-                " za " +
-                monthLabel(
-                    result.selectedMonth
-                ) +
-                ".",
-
-            attachment:
-                attachment
-
+        members[id] = {
+            name,
+            program,
+            price,
+            email,
+            months:{}
         };
+    }
 
+    editingMemberId = null;
 
-        await emailjs.send(
-            EMAILJS_SERVICE_ID,
-            EMAILJS_TEMPLATE_ID,
-            templateParams
+    saveData();
+    closeNewMemberModal();
+
+    document.getElementById("newMemberModalTitle").textContent =
+        "Dodaj novog člana";
+
+    renderTable();
+
+    alert(oldId !== null
+        ? "Podaci člana su uspešno izmenjeni."
+        : "Član je uspešno dodat."
+    );
+}
+
+function openMemberDetails(id){
+
+    const member = members[id];
+
+    if(!member) return;
+
+    detailsMemberId = id;
+    detailsMonth =
+        document.getElementById("monthSelect").value;
+
+    document.getElementById("detailsName").textContent =
+        member.name || "-";
+
+    document.getElementById("detailsCode").textContent =
+        "Šifra: " + id +
+        (member.program ? " • " + member.program : "");
+
+    document.getElementById("detailsPrice").textContent =
+        formatMoney(member.price);
+
+    updateMemberDetails();
+
+    openModal("memberDetailsModal");
+}
+
+function updateMemberDetails(){
+
+    const member = members[detailsMemberId];
+
+    if(!member) return;
+
+    const record =
+        getMonthStatus(member, detailsMonth);
+
+    const debt =
+        getTotalDebt(member);
+
+    const debtElement =
+        document.getElementById("detailsDebt");
+
+    debtElement.textContent =
+        formatMoney(debt);
+
+    debtElement.style.color =
+        debt > 0 ? "#c8102e" : "#15803d";
+
+    const statusElement =
+        document.getElementById("detailsStatus");
+
+    statusElement.className =
+        "status-box " + getStatusClass(record.status);
+
+    statusElement.textContent =
+        getStatusText(record.status) +
+        " — " +
+        monthLabel(detailsMonth);
+
+    const paymentButton =
+        document.getElementById("detailsPaymentButton");
+
+    const pauseButton =
+        document.getElementById("detailsPauseButton");
+
+    if(record.status === "paid"){
+        paymentButton.textContent = "PONIŠTI UPLATU";
+    }else{
+        paymentButton.textContent = "EVIDENTIRAJ UPLATU";
+    }
+
+    if(record.status === "pause"){
+        pauseButton.textContent = "UKLONI PAUZU";
+    }else{
+        pauseButton.textContent = "PAUZA";
+    }
+}
+
+function monthLabel(value){
+    if(!value) return "";
+
+    const parts = value.split("-");
+
+    if(parts.length !== 2) return value;
+
+    const index = Number(parts[1]) - 1;
+
+    return (monthNames[index] || parts[1]) +
+        " " + parts[0];
+}
+
+/* =====================================================
+   PDF OPOMENA ZA NEIZMIRENU ČLANARINU
+===================================================== */
+
+function napraviPDFOpomenu(id){
+
+    const member = members[id];
+
+    if(!member){
+        alert("Član nije pronađen.");
+        return null;
+    }
+
+    const { jsPDF } = window.jspdf;
+
+    const pdf = new jsPDF();
+
+    const ime =
+        member.name || "";
+
+    const cena =
+        Number(member.price) || 0;
+
+    /*
+     * PRONALAZIMO SVE NEPLAĆENE MESECE
+     * uključujući i mesece za koje nema zapisa.
+     */
+    const neplaceniMeseci =
+        getUnpaidDebtMonths(member);
+
+    const ukupanDug =
+        neplaceniMeseci.reduce(
+            (ukupno, item) => ukupno + item.amount,
+            0
         );
 
+    if(neplaceniMeseci.length === 0){
+        alert("Ovaj član nema neizmirenih članarina.");
+        return null;
+    }
+
+    /* =========================
+       NASLOV
+    ========================= */
+
+    pdf.setFont("helvetica", "bold");
+    pdf.setFontSize(20);
+
+    pdf.text(
+        "KK TEMPO",
+        105,
+        25,
+        {align:"center"}
+    );
+
+    pdf.setFontSize(16);
+
+    pdf.text(
+        "PODSETNIK ZA NEIZMIRENU CLANARINU",
+        105,
+        38,
+        {align:"center"}
+    );
+
+    pdf.setLineWidth(0.5);
+
+    pdf.line(
+        20,
+        45,
+        190,
+        45
+    );
+
+    /* =========================
+       PODACI ČLANA
+    ========================= */
+
+    pdf.setFont("helvetica", "normal");
+    pdf.setFontSize(12);
+
+    pdf.text(
+        "Clan: " + ime,
+        20,
+        60
+    );
+
+    pdf.text(
+        "Sifra clana: " + id,
+        20,
+        68
+    );
+
+    /* =========================
+       UVOD
+    ========================= */
+
+    pdf.setFontSize(11);
+
+    pdf.text(
+        "Postovani,",
+        20,
+        84
+    );
+
+    pdf.text(
+        "prema evidenciji Kosarkaskog kluba Tempo, postoje neizmirene",
+        20,
+        94
+    );
+
+    pdf.text(
+        "obaveze po osnovu clanarine.",
+        20,
+        101
+    );
+
+    /* =========================
+       NEPLAĆENI MESECI
+    ========================= */
+
+    pdf.setFont("helvetica", "bold");
+
+    pdf.text(
+        "Neizmirene clanarine:",
+        20,
+        118
+    );
+
+    pdf.setFont("helvetica", "normal");
+
+    let y = 128;
+
+    neplaceniMeseci.forEach((item, index) => {
+
+        const tekst =
+            (index + 1) +
+            ". " +
+            monthLabel(item.month) +
+            " — " +
+            formatMoney(item.amount);
+
+        pdf.text(
+            tekst,
+            25,
+            y
+        );
+
+        y += 8;
+
+        if(y > 265){
+
+            pdf.addPage();
+
+            y = 25;
+        }
+
+    });
+
+    /* =========================
+       UKUPAN DUG
+    ========================= */
+
+    y += 8;
+
+    pdf.setFont("helvetica", "bold");
+    pdf.setFontSize(14);
+
+    pdf.text(
+        "UKUPAN DUG: " +
+        formatMoney(ukupanDug),
+        20,
+        y
+    );
+
+    /* =========================
+       ZAVRŠNA PORUKA
+    ========================= */
+
+    y += 20;
+
+    pdf.setFont("helvetica", "normal");
+    pdf.setFontSize(11);
+
+    pdf.text(
+        "Molimo Vas da navedeno dugovanje izmirite",
+        20,
+        y
+    );
+
+    pdf.text(
+        "u najkracem mogucem roku.",
+        20,
+        y + 7
+    );
+
+    pdf.text(
+        "Ukoliko je uplata vec izvrsena,",
+        20,
+        y + 21
+    );
+
+    pdf.text(
+        "molimo Vas da zanemarite ovu poruku.",
+        20,
+        y + 28
+    );
+
+    /* =========================
+       POTPIS
+    ========================= */
+
+    pdf.setFont("helvetica", "bold");
+
+    pdf.text(
+        "KOSARKASKI KLUB TEMPO",
+        20,
+        y + 50
+    );
+
+    /* =========================
+       DATUM
+    ========================= */
+
+    const danas =
+        new Date().toLocaleDateString(
+            "sr-Latn-RS"
+        );
+
+    pdf.setFont("helvetica", "normal");
+
+    pdf.text(
+        "Datum: " + danas,
+        20,
+        y + 60
+    );
+
+    return pdf;
+}
+
+function posaljiOpomenu(id) {
+
+    const member = members[id];
+
+    if (!member) {
+        alert("Član nije pronađen.");
+        return;
+    }
+
+    if (!member.email) {
+        alert("Ovaj član nema upisan email.");
+        return;
+    }
+
+    /*
+     * PRONAĐI SVE NEPLAĆENE MESECE
+     */
+    const unpaidMonths =
+        getUnpaidDebtMonths(member);
+
+    if (unpaidMonths.length === 0) {
 
         alert(
-            "Finansijska kartica za " +
-            (member.name || "") +
-            " uspešno je poslata na " +
-            member.email +
-            "."
+            "Ovaj član nema neizmirenih članarina."
         );
 
+        return;
+    }
 
-    }catch(error){
+    /*
+     * UKUPAN DUG
+     */
+    const ukupanDug =
+        unpaidMonths.reduce(
+            (ukupno, item) =>
+                ukupno + item.amount,
+            0
+        );
+
+    /*
+     * TEKST SVIH NEPLAĆENIH MESECI
+     */
+    const listaMeseci =
+        unpaidMonths.map((item, index) => {
+
+            return (
+                (index + 1) +
+                ". " +
+                monthLabel(item.month) +
+                " — " +
+                formatMoney(item.amount)
+            );
+
+        }).join("\n");
+
+    /*
+     * POTVRDA
+     */
+    const potvrda = confirm(
+
+        "Da li želiš da pripremiš opomenu za:\n\n" +
+
+        member.name + "\n" +
+
+        "Email: " +
+        member.email + "\n\n" +
+
+        "Neplaćeni meseci: " +
+        unpaidMonths.length + "\n" +
+
+        "Ukupan dug: " +
+        formatMoney(ukupanDug) +
+
+        "\n\n" +
+
+        "PDF će biti sačuvan na računar, " +
+        "a zatim će se otvoriti Gmail."
+
+    );
+
+    if (!potvrda) {
+        return;
+    }
+
+    try {
+
+        /*
+         * =========================
+         * 1. NAPRAVI PDF
+         * =========================
+         */
+
+        const pdf =
+            napraviPDFOpomenu(id);
+
+        if (!pdf) {
+            return;
+        }
+
+        /*
+         * =========================
+         * 2. SAČUVAJ PDF
+         * =========================
+         */
+
+        const nazivPDF =
+            "Opomena_" + id + ".pdf";
+
+        pdf.save(nazivPDF);
+
+        /*
+         * =========================
+         * 3. EMAIL NASLOV
+         * =========================
+         */
+
+        const subject =
+            "Podsetnik na neizmirenu članarinu — KK TEMPO";
+
+        /*
+         * =========================
+         * 4. EMAIL TEKST
+         * =========================
+         */
+
+        const body =
+
+            "Poštovani,\n\n" +
+
+            "ovim putem Vas obaveštavamo da prema " +
+            "evidenciji Košarkaškog kluba Tempo " +
+            "postoji neizmireno dugovanje po osnovu članarine.\n\n" +
+
+            "Član: " +
+            (member.name || "") +
+            "\n" +
+
+            "Šifra člana: " +
+            id +
+            "\n\n" +
+
+            "NEIZMIRENE ČLANARINE:\n" +
+
+            listaMeseci +
+
+            "\n\n" +
+
+            "UKUPAN DUG: " +
+            formatMoney(ukupanDug) +
+
+            "\n\n" +
+
+            "Molimo Vas da navedeno dugovanje " +
+            "izmirite u najkraćem mogućem roku.\n\n" +
+
+            "Ukoliko je uplata već izvršena, " +
+            "molimo Vas da zanemarite ovu poruku.\n\n" +
+
+            "Srdačan pozdrav,\n\n" +
+
+            "KOSARKAŠKI KLUB TEMPO";
+
+
+        /*
+         * =========================
+         * 5. OTVORI EMAIL
+         * =========================
+         */
+
+        const isMobile =
+            /Android|iPhone|iPad|iPod/i
+                .test(navigator.userAgent);
+
+        if (isMobile) {
+
+            const mailto =
+                "mailto:" +
+                member.email +
+                "?subject=" +
+                encodeURIComponent(subject) +
+                "&body=" +
+                encodeURIComponent(body);
+
+            window.location.href =
+                mailto;
+
+        } else {
+
+            const gmailUrl =
+                "https://mail.google.com/mail/?view=cm&fs=1" +
+                "&to=" +
+                encodeURIComponent(member.email) +
+                "&su=" +
+                encodeURIComponent(subject) +
+                "&body=" +
+                encodeURIComponent(body);
+
+            window.open(
+                gmailUrl,
+                "_blank"
+            );
+        }
+
+        /*
+         * =========================
+         * 6. OBAVEŠTENJE
+         * =========================
+         */
+
+        setTimeout(function(){
+
+            alert(
+
+                "PDF je sačuvan kao:\n\n" +
+
+                nazivPDF +
+
+                "\n\n" +
+
+                "U opomeni je obuhvaćeno " +
+                unpaidMonths.length +
+                " neplaćenih meseci.\n\n" +
+
+                "Ukupan dug: " +
+                formatMoney(ukupanDug) +
+
+                "\n\n" +
+
+                "Gmail je otvoren sa popunjenim " +
+                "primaocem i tekstom.\n\n" +
+
+                "Sada samo dodaj PDF kao prilog " +
+                "i pošalji email."
+
+            );
+
+        }, 1000);
+
+    } catch (error) {
 
         console.error(
-            "EmailJS greška:",
+            "Greška prilikom pripreme opomene:",
             error
         );
 
-
         alert(
-            "Slanje nije uspelo.\n\n" +
-            "Proverite EmailJS podešavanja i Template."
+
+            "Došlo je do greške prilikom " +
+            "pripreme opomene.\n\n" +
+
+            error.message
+
         );
-
-    }finally{
-
-        hideLoading();
-
     }
-
 }
 
+function sendPaymentEmail(id, month){
 
-/* =====================================================
-   SLANJE SVIMA
-===================================================== */
-
-async function sendAllCards(){
-
-    const entries =
-        Object.entries(
-            members
-        );
-
-
-    if(entries.length === 0){
-
-        alert(
-            "Nema upisanih članova."
-        );
-
-        return;
-
-    }
-
-
-    if(!checkEmailJS()){
-        return;
-    }
-
-
-    const withEmail =
-        entries.filter(
-            ([id,member]) =>
-                member.email &&
-                String(
-                    member.email
-                ).includes("@")
-        );
-
-
-    const withoutEmail =
-        entries.filter(
-            ([id,member]) =>
-                !member.email ||
-                !String(
-                    member.email
-                ).includes("@")
-        );
-
-
-    if(withEmail.length === 0){
-
-        alert(
-            "Nijedan član nema ispravnu email adresu."
-        );
-
-        return;
-
-    }
-
-
-    let confirmationText =
-        "Biće poslato " +
-        withEmail.length +
-        " finansijskih kartica.\n\n";
-
-
-    if(withoutEmail.length > 0){
-
-        confirmationText +=
-            withoutEmail.length +
-            " članova nema ispravan email i biće preskočeno.\n\n";
-
-    }
-
-
-    confirmationText +=
-        "Da li želite da nastavite?";
-
-
-    if(
-        !confirm(
-            confirmationText
-        )
-    ){
-
-        return;
-
-    }
-
-
-    showLoading(
-        "Slanje finansijskih kartica...",
-        "Molimo sačekajte."
-    );
-
-
-    let sent = 0;
-
-    let failed = 0;
-
-
-    try{
-
-        for(
-            let i = 0;
-            i < withEmail.length;
-            i++
-        ){
-
-            const [
-                id,
-                member
-            ] =
-                withEmail[i];
-
-
-            updateLoading(
-                "Slanje finansijskih kartica...",
-                "Šaljem " +
-                (i + 1) +
-                " od " +
-                withEmail.length +
-                ": " +
-                (member.name || "")
-            );
-
-
-            try{
-
-                const result =
-                    await createPDFBlob(
-                        id
-                    );
-
-
-                const base64 =
-                    await blobToDataURL(
-                        result.blob
-                    );
-
-
-                const fileName =
-                    getPDFFileName(
-                        id,
-                        member,
-                        result.selectedMonth
-                    );
-
-
-                const attachment = {
-
-                    content:
-                        base64,
-
-                    filename:
-                        fileName,
-
-                    type:
-                        "application/pdf"
-
-                };
-
-
-                const templateParams = {
-
-                    to_email:
-                        member.email,
-
-                    email:
-                        member.email,
-
-                    recipient_email:
-                        member.email,
-
-                    name:
-                        member.name || "",
-
-                    member_name:
-                        member.name || "",
-
-                    member_code:
-                        id,
-
-                    month:
-                        monthLabel(
-                            result.selectedMonth
-                        ),
-
-                    debt:
-                        formatMoney(
-                            result.data.totalDebt
-                        ),
-
-                    paid:
-                        formatMoney(
-                            result.data.totalPaid
-                        ),
-
-                    total:
-                        formatMoney(
-                            result.data.totalCharged
-                        ),
-
-                    message:
-                        "Poštovani, u prilogu se nalazi finansijska kartica člana " +
-                        (member.name || "") +
-                        " za " +
-                        monthLabel(
-                            result.selectedMonth
-                        ) +
-                        ".",
-
-                    attachment:
-                        attachment
-
-                };
-
-
-                await emailjs.send(
-                    EMAILJS_SERVICE_ID,
-                    EMAILJS_TEMPLATE_ID,
-                    templateParams
-                );
-
-
-                sent++;
-
-
-                /*
-                   EmailJS ima ograničenje
-                   od približno jednog zahteva u sekundi,
-                   zato pravimo pauzu.
-                */
-
-                await sleep(
-                    1100
-                );
-
-
-            }catch(error){
-
-                console.error(
-                    "Greška za:",
-                    member.name,
-                    error
-                );
-
-
-                failed++;
-
-            }
-
-        }
-
-
-        let resultText =
-            "Slanje završeno.\n\n" +
-            "Uspešno poslato: " +
-            sent;
-
-
-        if(failed > 0){
-
-            resultText +=
-                "\nNeuspešno: " +
-                failed;
-
-        }
-
-
-        if(withoutEmail.length > 0){
-
-            resultText +=
-                "\nBez email adrese: " +
-                withoutEmail.length;
-
-        }
-
-
-        alert(
-            resultText
-        );
-
-
-    }catch(error){
-
-        console.error(error);
-
-
-        alert(
-            "Došlo je do greške tokom slanja."
-        );
-
-    }finally{
-
-        hideLoading();
-
-    }
-
-}
-
-
-/* =====================================================
-   ANALITIKA
-===================================================== */
-
-function openAnalytics(id){
-
-    const member =
-        members[id];
-
+    const member = members[id];
 
     if(!member){
         return;
     }
 
+    if(!member.email){
+        alert("Ovaj član nema upisan email.");
+        return;
+    }
 
-    const months =
-        getFinancialMonths(
-            member
+    const monthText = monthLabel(month);
+    const price = formatMoney(member.price);
+
+    const subject =
+        "Potvrda uplate članarine — KK TEMPO";
+
+    const body =
+        "Poštovani, " +
+        "evidentirana je uplata članarine za " +
+        monthText + ".\n\n" +
+        "Član: " + (member.name || "") + "\n" +
+        "Iznos članarine: " + price + "\n" +
+        "Status: PLAĆENO\n\n" +
+        "Hvala na poverenju,\n" +
+        "KK Tempo Bratunac";
+
+    const mailto =
+        "mailto:" +
+        member.email +
+        "?subject=" +
+        encodeURIComponent(subject) +
+        "&body=" +
+        encodeURIComponent(body);
+
+    window.open(mailto, "_blank");
+}
+
+function setPaid(id, month){
+
+    const member = members[id];
+
+    if(!member) return;
+
+    if(!member.months){
+        member.months = {};
+    }
+
+    const datumUplate =
+        new Date().toISOString();
+
+
+    /* =========================
+       EVIDENTIRAJ UPLATU
+    ========================= */
+
+    member.months[month] = {
+
+        status: "paid",
+
+        date: datumUplate
+
+    };
+
+
+    /* =========================
+       AKO JE VEĆ POSTOJALA
+       UPLATA ZA OVAJ MESEC,
+       OBRIŠI STARU EVIDENCIJU
+    ========================= */
+
+    paymentHistory =
+        paymentHistory.filter(payment => {
+
+            return !(
+                payment.memberId === id &&
+                payment.month === month
+            );
+
+        });
+
+
+    /* =========================
+       DODAJ NOVU UPLATU NA VRH
+    ========================= */
+
+    paymentHistory.unshift({
+
+        memberId: id,
+
+        name: member.name || "",
+
+        month: month,
+
+        amount: Number(member.price) || 0,
+
+        date: datumUplate
+
+    });
+
+
+    /* =========================
+       SAMO POSLEDNJIH 10
+    ========================= */
+
+    paymentHistory =
+        paymentHistory.slice(0, 10);
+
+
+    /* =========================
+       SAČUVAJ SVE
+    ========================= */
+
+    savePaymentHistory();
+
+    saveData();
+
+
+    /* =========================
+       OSVEŽI PRIKAZ
+    ========================= */
+
+    renderTable();
+
+    updateMemberDetails();
+
+    renderPaymentHistory();
+
+
+    /* =========================
+       EMAIL POTVRDA
+    ========================= */
+
+    if(member.email){
+
+        const sendMail = confirm(
+
+            "Uplata je uspešno evidentirana.\n\n" +
+
+            "Da li želiš da pošalješ potvrdu uplate na:\n" +
+
+            member.email
+
         );
 
+        if(sendMail){
 
-    const price =
-        Number(
-            member.price
-        ) || 0;
-
-
-    let totalDebt = 0;
-
-    let totalPaid = 0;
-
-    let remainingDebt = 0;
-
-
-    months.forEach(
-        month => {
-
-            const record =
-                getMonthRecord(
-                    member,
-                    month
-                );
-
-
-            totalDebt +=
-                price;
-
-
-            if(
-                record.status === "paid"
-            ){
-
-                totalPaid +=
-                    price;
-
-            }
-
-
-            if(
-                record.status !== "paid" &&
-                record.status !== "pause"
-            ){
-
-                remainingDebt +=
-                    price;
-
-            }
+            sendPaymentEmail(id, month);
 
         }
-    );
 
+    }else{
 
-    document.getElementById(
-        "memberCard"
-    ).innerHTML = `
+        alert(
 
-        <div class="member-top">
+            "Uplata je uspešno evidentirana.\n\n" +
 
-            <div class="avatar">
+            "Član nema upisan email."
 
-                ${escapeHTML(
-                    getInitials(
-                        member.name
-                    )
-                )}
-
-            </div>
-
-
-            <div>
-
-                <div class="member-name">
-
-                    ${escapeHTML(
-                        member.name || "-"
-                    )}
-
-                </div>
-
-
-                <div class="member-info">
-
-                    Šifra člana:
-                    <strong>
-                        ${escapeHTML(id)}
-                    </strong>
-
-                    ${
-                        member.program
-                        ? " • " +
-                          escapeHTML(
-                              member.program
-                          )
-                        : ""
-                    }
-
-                    ${
-                        member.email
-                        ? " • " +
-                          escapeHTML(
-                              member.email
-                          )
-                        : ""
-                    }
-
-                </div>
-
-            </div>
-
-        </div>
-
-    `;
-
-
-    document.getElementById(
-        "stats"
-    ).innerHTML = `
-
-        <div class="stat">
-
-            <div class="stat-label">
-                Cena članarine
-            </div>
-
-            <div class="stat-value">
-
-                ${formatMoney(price)}
-
-            </div>
-
-        </div>
-
-
-        <div class="stat">
-
-            <div class="stat-label">
-                Ukupno zaduženo
-            </div>
-
-            <div class="stat-value">
-
-                ${formatMoney(
-                    totalDebt
-                )}
-
-            </div>
-
-        </div>
-
-
-        <div class="stat">
-
-            <div class="stat-label">
-                Ukupno uplaćeno
-            </div>
-
-            <div class="stat-value green">
-
-                ${formatMoney(
-                    totalPaid
-                )}
-
-            </div>
-
-        </div>
-
-
-        <div class="stat">
-
-            <div class="stat-label">
-                Preostali dug
-            </div>
-
-            <div class="stat-value red">
-
-                ${formatMoney(
-                    remainingDebt
-                )}
-
-            </div>
-
-        </div>
-
-    `;
-
-
-    const monthsBox =
-        document.getElementById(
-            "months"
         );
 
+    }
+}
 
-    let html = `
+function setUnpaid(id, month){
 
-        <div class="month-row month-head">
+    const member = members[id];
 
-            <div>MESEC</div>
+    if(!member) return;
 
-            <div>ZADUŽENJE</div>
-
-            <div>UPLATA</div>
-
-            <div>STATUS</div>
-
-        </div>
-
-    `;
-
-
-    months
-        .slice()
-        .reverse()
-        .forEach(
-            month => {
-
-                const record =
-                    getMonthRecord(
-                        member,
-                        month
-                    );
-
-
-                let paid = 0;
-
-                let statusText =
-                    "NIJE PLAĆENO";
-
-                let statusClass =
-                    "unpaid";
-
-
-                if(
-                    record.status === "paid"
-                ){
-
-                    paid =
-                        price;
-
-                    statusText =
-                        "PLAĆENO";
-
-                    statusClass =
-                        "paid";
-
-                }
-
-
-                if(
-                    record.status === "pause"
-                ){
-
-                    statusText =
-                        "PAUZA";
-
-                    statusClass =
-                        "pause";
-
-                }
-
-
-                html += `
-
-                    <div class="month-row">
-
-                        <div class="month-name">
-
-                            ${escapeHTML(
-                                monthLabel(month)
-                            )}
-
-                        </div>
-
-
-                        <div class="amount">
-
-                            ${formatMoney(price)}
-
-                        </div>
-
-
-                        <div class="amount ${
-                            paid
-                            ? "paid"
-                            : ""
-                        }">
-
-                            ${
-                                paid
-                                ? formatMoney(paid)
-                                : "—"
-                            }
-
-                        </div>
-
-
-                        <div class="
-                            amount
-                            ${statusClass}
-                        ">
-
-                            ${statusText}
-
-                        </div>
-
-                    </div>
-
-                `;
-
-            }
-        );
-
-
-    if(months.length === 0){
-
-        html += `
-
-            <div class="no-results">
-
-                Za ovog člana još nema evidentiranih meseci.
-
-            </div>
-
-        `;
-
+    if(!member.months){
+        member.months = {};
     }
 
 
-    monthsBox.innerHTML =
-        html;
+    /* =========================
+       PONIŠTI UPLATU
+    ========================= */
+
+    member.months[month] = {
+
+        status: "unpaid"
+
+    };
 
 
-    document.getElementById(
-        "analytics"
-    ).classList.add(
-        "active"
-    );
+    /* =========================
+       OBRIŠI IZ POSLEDNJIH 10
+    ========================= */
+
+    paymentHistory =
+        paymentHistory.filter(payment => {
+
+            return !(
+                payment.memberId === id &&
+                payment.month === month
+            );
+
+        });
 
 
-    document.getElementById(
-        "empty"
-    ).style.display =
-        "none";
+    /* =========================
+       SAČUVAJ
+    ========================= */
+
+    savePaymentHistory();
+
+    saveData();
+
+
+    /* =========================
+       OSVEŽI
+    ========================= */
+
+    renderTable();
+
+    updateMemberDetails();
+
+    renderPaymentHistory();
 
 }
 
+function setPause(id, month){
 
-/* =====================================================
-   SKRIVANJE ANALITIKE
-===================================================== */
+    const member = members[id];
 
-function hideAnalytics(){
+    if(!member) return;
 
-    document.getElementById(
-        "analytics"
-    ).classList.remove(
-        "active"
-    );
+    if(!member.months) member.months = {};
 
+    member.months[month] = {
+        status:"pause"
+    };
 
-    document.getElementById(
-        "empty"
-    ).style.display =
-        "block";
-
+    saveData();
+    renderTable();
+    updateMemberDetails();
 }
 
+function removePause(id, month){
 
-/* =====================================================
-   PRETRAGA
-===================================================== */
+    const member = members[id];
 
-document.getElementById(
-    "searchMember"
-).addEventListener(
-    "input",
-    searchMembers
-);
+    if(!member) return;
 
+    if(!member.months) member.months = {};
 
-function searchMembers(){
+    member.months[month] = {
+        status:"unpaid"
+    };
 
-    const input =
-        document.getElementById(
-            "searchMember"
-        );
+    saveData();
+    renderTable();
+    updateMemberDetails();
+}
 
+function showHistory(id){
 
-    const text =
-        input.value
-            .trim()
-            .toLocaleLowerCase(
-                "sr"
-            );
+    const member = members[id];
 
+    if(!member) return;
 
-    const results =
-        document.getElementById(
-            "results"
-        );
+    document.getElementById("historyTitle").textContent =
+        "Istorija — " + (member.name || "");
 
+    const body =
+        document.getElementById("historyBody");
 
-    results.innerHTML =
-        "";
+    const records = Object.entries(member.months || {})
+        .sort((a,b) => b[0].localeCompare(a[0]));
 
+    if(records.length === 0){
 
-    if(!text){
-
-        hideAnalytics();
-
-        return;
-
-    }
-
-
-    const found =
-        Object.entries(
-            members
-        )
-        .filter(
-            ([id,member]) => {
-
-                const name =
-                    String(
-                        member.name || ""
-                    )
-                    .toLocaleLowerCase(
-                        "sr"
-                    );
-
-
-                const code =
-                    String(id)
-                    .toLocaleLowerCase(
-                        "sr"
-                    );
-
-
-                return (
-                    name.includes(text) ||
-                    code.includes(text)
-                );
-
-            }
-        )
-        .sort(
-            (a,b) =>
-                String(
-                    a[1].name || ""
-                ).localeCompare(
-                    String(
-                        b[1].name || ""
-                    ),
-                    "sr",
-                    {
-                        sensitivity:"base"
-                    }
-                )
-        );
-
-
-    if(found.length === 0){
-
-        results.innerHTML = `
-
-            <div class="no-results">
-
-                Nema člana koji odgovara pretrazi.
-
+        body.innerHTML = `
+            <div class="empty">
+                Nema evidentiranih promena za ovog člana.
             </div>
-
         `;
 
-
-        hideAnalytics();
-
+        openModal("historyModal");
         return;
-
     }
 
+    body.innerHTML = records.map(([month, record]) => {
 
-    found.forEach(
-        ([id,member]) => {
+        const status =
+            record && record.status
+                ? record.status
+                : "unpaid";
 
-            const item =
-                document.createElement(
-                    "div"
-                );
-
-
-            item.className =
-                "result";
-
-
-            item.innerHTML = `
-
-                <div class="result-name">
-
-                    ${escapeHTML(
-                        member.name || "-"
-                    )}
-
+        return `
+            <div class="history-row">
+                <div class="history-month">
+                    ${escapeHTML(monthLabel(month))}
                 </div>
 
-
-                <div class="result-info">
-
-                    Šifra:
-                    ${escapeHTML(id)}
-
-                    ${
-                        member.program
-                        ? " • " +
-                          escapeHTML(
-                              member.program
-                          )
-                        : ""
-                    }
-
+                <div class="history-status ${escapeHTML(status)}">
+                    ${escapeHTML(getStatusText(status))}
                 </div>
+            </div>
+        `;
 
-            `;
+    }).join("");
 
+    openModal("historyModal");
+}
 
-            item.addEventListener(
-                "click",
-                function(){
+function getNextMemberCode(){
 
-                    openAnalytics(id);
+    const codes = Object.keys(members)
+        .map(code => parseInt(code, 10))
+        .filter(number => !isNaN(number));
 
-                    results.innerHTML =
-                        "";
+    if(codes.length === 0){
+        return "001";
+    }
 
-                }
-            );
+    const nextNumber = Math.max(...codes) + 1;
 
+    return String(nextNumber).padStart(3, "0");
+}
 
-            results.appendChild(
-                item
-            );
+function closeHistory(){
+    closeModal("historyModal");
+}
 
+function closeDetails(){
+    closeModal("memberDetailsModal");
+}
+
+document.getElementById("addMemberButton")
+    .addEventListener("click", openNewMemberModal);
+
+document.getElementById("closeNewMember")
+    .addEventListener("click", closeNewMemberModal);
+
+document.getElementById("cancelNewMember")
+    .addEventListener("click", closeNewMemberModal);
+
+document.getElementById("saveNewMember")
+    .addEventListener("click", saveNewMember);
+
+document.getElementById("closeDetails")
+    .addEventListener("click", closeDetails);
+
+document.getElementById("closeHistory")
+    .addEventListener("click", closeHistory);
+
+document.getElementById("detailsPaymentButton")
+    .addEventListener("click", function(){
+
+        if(!detailsMemberId || !detailsMonth) return;
+
+        const member = members[detailsMemberId];
+        const record = getMonthStatus(member, detailsMonth);
+
+        if(record.status === "paid"){
+            setUnpaid(detailsMemberId, detailsMonth);
+        }else{
+            setPaid(detailsMemberId, detailsMonth);
         }
-    );
+    });
 
-}
+document.getElementById("detailsPauseButton")
+    .addEventListener("click", function(){
 
+        if(!detailsMemberId || !detailsMonth) return;
 
-/* =====================================================
-   STORAGE PROMENA
-===================================================== */
+        const member = members[detailsMemberId];
+        const record = getMonthStatus(member, detailsMonth);
 
-window.addEventListener(
-    "storage",
-    function(event){
+        if(record.status === "pause"){
+            removePause(detailsMemberId, detailsMonth);
+        }else{
+            setPause(detailsMemberId, detailsMonth);
+        }
+    });
+
+document.getElementById("detailsHistoryButton")
+    .addEventListener("click", function(){
+        if(detailsMemberId){
+            showHistory(detailsMemberId);
+        }
+    });
+
+document.getElementById("sendWarningButton")
+    .addEventListener("click", function(){
+
+        if(!detailsMemberId){
+            return;
+        }
+
+        posaljiOpomenu(detailsMemberId);
+
+    });
+
+document.getElementById("search")
+    .addEventListener("input", renderTable);
+
+document.getElementById("filterSelect")
+    .addEventListener("change", renderTable);
+
+document.getElementById("monthSelect")
+    .addEventListener("change", function(){
+        if(detailsMemberId){
+            detailsMonth = this.value;
+        }
+
+        renderTable();
 
         if(
-            event.key ===
-            STORAGE_KEY
+            document.getElementById("memberDetailsModal")
+                .classList.contains("active")
         ){
-
-            loadData();
-
-            populateMonthSelect();
-
-            renderFinanceList();
-
-
-            if(
-                document.getElementById(
-                    "searchMember"
-                ).value.trim()
-            ){
-
-                searchMembers();
-
-            }
-
+            updateMemberDetails();
         }
+    });
 
+document.getElementById("newMemberModal")
+    .addEventListener("click", function(event){
+        if(event.target === this){
+            closeNewMemberModal();
+        }
+    });
+
+document.getElementById("memberDetailsModal")
+    .addEventListener("click", function(event){
+        if(event.target === this){
+            closeDetails();
+        }
+    });
+
+document.getElementById("historyModal")
+    .addEventListener("click", function(event){
+        if(event.target === this){
+            closeHistory();
+        }
+    });
+
+document.getElementById("editMemberButton")
+    .addEventListener("click", editMember);
+
+document.getElementById("deleteMemberButton")
+    .addEventListener("click", deleteMember);
+
+document.addEventListener("keydown", function(event){
+    if(event.key === "Escape"){
+        closeNewMemberModal();
+        closeDetails();
+        closeHistory();
     }
-);
+});
 
+function uppercaseInput(id){
 
-/* =====================================================
-   LOADING
-===================================================== */
+    const input = document.getElementById(id);
 
-function showLoading(
-    title,
-    text
-){
+    input.addEventListener("input", function(){
 
-    document.getElementById(
-        "loadingTitle"
-    ).textContent =
-        title;
+        const position = this.selectionStart;
 
+        this.value = this.value.toLocaleUpperCase("sr");
 
-    document.getElementById(
-        "loadingText"
-    ).textContent =
-        text;
+        this.setSelectionRange(position, position);
 
-
-    document.getElementById(
-        "loadingOverlay"
-    ).style.display =
-        "flex";
-
+    });
 }
 
+uppercaseInput("newMemberName");
+uppercaseInput("newMemberProgram");
 
-function updateLoading(
-    title,
-    text
-){
-
-    document.getElementById(
-        "loadingTitle"
-    ).textContent =
-        title;
-
-
-    document.getElementById(
-        "loadingText"
-    ).textContent =
-        text;
-
-}
-
-
-function hideLoading(){
-
-    document.getElementById(
-        "loadingOverlay"
-    ).style.display =
-        "none";
-
-}
-
-
-/* =====================================================
-   SLEEP
-===================================================== */
-
-function sleep(ms){
-
-    return new Promise(
-        resolve =>
-            setTimeout(
-                resolve,
-                ms
-            )
-    );
-
-}
-
-
-/* =====================================================
-   PROMENA MESECA
-===================================================== */
-
-document.getElementById(
-    "cardMonth"
-).addEventListener(
-    "change",
-    function(){
-
-        renderFinanceList();
-
-    }
-);
-
-
-/* =====================================================
-   START
-===================================================== */
-
+/* START */
 loadData();
 
-populateMonthSelect();
+addCurrentMonthToDebt();
 
-renderFinanceList();
+generateMonths();
+
+renderTable();
+
+renderPaymentHistory();
+
+function deleteMember(){
+
+    const id = detailsMemberId;
+
+    if(!id || !members[id]) return;
+
+    const name = members[id].name;
+
+    const potvrda = confirm(
+        "Da li sigurno želiš da obrišeš člana: " +
+        name +
+        "?\n\nBiće obrisani i svi njegovi podaci i istorija uplata!"
+    );
+
+    if(!potvrda) return;
+
+
+    /* =========================
+       OBRIŠI ČLANA
+    ========================= */
+
+    delete members[id];
+
+
+    /* =========================
+       OBRIŠI NJEGOVE UPLATE
+       IZ POSLEDNJIH 10
+    ========================= */
+
+    paymentHistory =
+        paymentHistory.filter(payment => {
+
+            return payment.memberId !== id;
+
+        });
+
+
+    /* =========================
+       SAČUVAJ PODATKE
+    ========================= */
+
+    saveData();
+
+    savePaymentHistory();
+
+
+    /* =========================
+       ZATVORI PROZORE
+    ========================= */
+
+    closeDetails();
+
+    closeHistory();
+
+
+    detailsMemberId = null;
+    detailsMonth = null;
+
+
+    /* =========================
+       OSVEŽI PRIKAZ
+    ========================= */
+
+    renderTable();
+
+    renderPaymentHistory();
+
+
+    alert(
+        "Član je uspešno obrisan."
+    );
+}
+
+/* =========================
+   GLAVNI PADAJUĆI MENI
+========================= */
+
+const glavniMeni = document.getElementById("glavniMeni");
+const glavniMeniDugme = document.getElementById("glavniMeniDugme");
+
+glavniMeniDugme.addEventListener("click", function(event) {
+
+    event.stopPropagation();
+
+    glavniMeni.classList.toggle("otvoren");
+
+});
+
+
+/* Klik na stavku menija */
+
+document.querySelectorAll(".glavni-meni-stavka").forEach(function(stavka) {
+
+    stavka.addEventListener("click", function() {
+
+        const sekcija = this.dataset.sekcija;
+
+        if(sekcija === "finansije"){
+            window.location.href = "finansije.html";
+            return;
+        }
+
+if(sekcija === "evidencija"){
+    window.location.href = "evidencija.html";
+    return;
+}
+
+        document.querySelectorAll(".glavni-meni-stavka")
+            .forEach(function(item) {
+                item.classList.remove("aktivna");
+            });
+
+        this.classList.add("aktivna");
+
+        glavniMeni.classList.remove("otvoren");
+
+    });
+
+});
+
+
+/* Klik van menija zatvara meni */
+
+document.addEventListener("click", function(event) {
+
+    if (!glavniMeni.contains(event.target)) {
+        glavniMeni.classList.remove("otvoren");
+    }
+
+});
+
+function renderPaymentHistory(){
+
+    const container = document.getElementById("paymentHistoryList");
+
+    if(!container) return;
+
+    if(paymentHistory.length === 0){
+        container.innerHTML = `
+            <tr>
+                <td colspan="4">
+                    <div class="empty">
+                        <div class="empty-icon">💳</div>
+                        <div>Nema evidentiranih uplata.</div>
+                    </div>
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    container.innerHTML = paymentHistory.slice(0,10).map(payment => {
+
+        const datum = new Date(payment.date);
+
+        const datumTekst = datum.toLocaleDateString("sr-Latn-RS");
+
+        const vremeTekst = datum.toLocaleTimeString("sr-Latn-RS", {
+            hour:"2-digit",
+            minute:"2-digit"
+        });
+
+        return `
+            <tr>
+                <td>
+                    <div class="payment-ime">
+                        ${escapeHTML(payment.name || "-")}
+                    </div>
+                </td>
+
+                <td>
+                    <div class="payment-month">
+                        ${escapeHTML(monthLabel(payment.month))}
+                    </div>
+                </td>
+
+                <td>
+                    ${datumTekst} ${vremeTekst}
+                </td>
+
+                <td>
+                    <div class="payment-iznos">
+                        ${formatMoney(payment.amount)}
+                    </div>
+                </td>
+            </tr>
+        `;
+
+    }).join("");
+}
+
+/* =========================
+   PREBACIVANJE SEKCIJA PORTALA
+========================= */
+
+const portalMembersButton =
+    document.getElementById("portalMembersButton");
+
+const portalPaymentsButton =
+    document.getElementById("portalPaymentsButton");
+
+const portalStatsButton =
+    document.getElementById("portalStatsButton");
+
+const portalMembersSection =
+    document.getElementById("portalMembersSection");
+
+const portalPaymentsSection =
+    document.getElementById("portalPaymentsSection");
+
+const portalStatsSection =
+    document.getElementById("portalStatsSection");
+
+function otvoriPortalSekciju(sekcija){
+
+    [
+        portalMembersSection,
+        portalPaymentsSection,
+        portalStatsSection
+    ].forEach(section => {
+        section.classList.remove("aktivna");
+    });
+
+    [
+        portalMembersButton,
+        portalPaymentsButton,
+        portalStatsButton
+    ].forEach(button => {
+        button.classList.remove("aktivno");
+    });
+
+    if(sekcija === "clanovi"){
+        portalMembersSection.classList.add("aktivna");
+        portalMembersButton.classList.add("aktivno");
+    }
+
+    if(sekcija === "uplate"){
+        portalPaymentsSection.classList.add("aktivna");
+        portalPaymentsButton.classList.add("aktivno");
+        renderPaymentHistory();
+    }
+
+    if(sekcija === "statistika"){
+        portalStatsSection.classList.add("aktivna");
+        portalStatsButton.classList.add("aktivno");
+
+        setTimeout(function(){
+            renderGrafikone();
+        }, 50);
+    }
+}
+
+portalMembersButton.addEventListener("click", function(){
+    otvoriPortalSekciju("clanovi");
+});
+
+portalPaymentsButton.addEventListener("click", function(){
+    otvoriPortalSekciju("uplate");
+});
+
+portalStatsButton.addEventListener("click", function(){
+    otvoriPortalSekciju("statistika");
+});
+
+
+
+/* =========================
+   TAMNI REŽIM
+========================= */
+
+(function initDarkMode(){
+
+    const button = document.getElementById("darkModeButton");
+    const savedMode = localStorage.getItem("KK_TEMPO_DARK_MODE");
+
+    if(savedMode === "on"){
+        document.body.classList.add("dark-mode");
+        if(button) button.textContent = "☀️";
+    }
+
+    if(button){
+        button.addEventListener("click", function(){
+
+            document.body.classList.toggle("dark-mode");
+
+            const active =
+                document.body.classList.contains("dark-mode");
+
+            localStorage.setItem(
+                "KK_TEMPO_DARK_MODE",
+                active ? "on" : "off"
+            );
+
+            button.textContent = active ? "☀️" : "🌙";
+            button.title = active ? "Svetli režim" : "Tamni režim";
+        });
+    }
+
+})();
+
+</script>
+
+
+<script id="dark-mode-script">
+/* =========================================================
+   TAMNI REŽIM
+========================================================= */
+
+const DARK_MODE_KEY = "KK_TEMPO_FINANSIJE_DARK_MODE";
+
+function primeniDarkMode(){
+
+    const ukljucen =
+        localStorage.getItem(DARK_MODE_KEY) === "on";
+
+    document.body.classList.toggle(
+        "dark-mode",
+        ukljucen
+    );
+
+    const dugme =
+        document.getElementById("darkModeToggle");
+
+    if(dugme){
+
+        dugme.textContent =
+            ukljucen ? "☀️" : "🌙";
+
+        dugme.title =
+            ukljucen
+            ? "Svetli režim"
+            : "Tamni režim";
+
+    }
+
+}
+
+function toggleDarkMode(){
+
+    const ukljucen =
+        !document.body.classList.contains(
+            "dark-mode"
+        );
+
+    localStorage.setItem(
+        DARK_MODE_KEY,
+        ukljucen ? "on" : "off"
+    );
+
+    primeniDarkMode();
+
+}
+
+primeniDarkMode();
 
 </script>
 
