@@ -727,10 +727,198 @@ main{
         width: 200px;
     }
 }
+
+/* =========================
+   TAMNI REŽIM
+========================= */
+
+.dark-toggle{
+    position:fixed;
+    top:20px;
+    right:82px;
+    z-index:10000;
+    width:46px;
+    height:46px;
+    border:0;
+    border-radius:10px;
+    background:#ffffff;
+    color:#111827;
+    box-shadow:0 4px 15px rgba(0,0,0,.18);
+    font-size:20px;
+    cursor:pointer;
+    transition:.2s ease;
+}
+
+.dark-toggle:hover{
+    transform:translateY(-2px);
+    box-shadow:0 6px 20px rgba(0,0,0,.22);
+}
+
+body.dark-mode{
+    background:#0f172a;
+    color:#f1f5f9;
+}
+
+body.dark-mode header{
+    background:#020617;
+}
+
+body.dark-mode .stat,
+body.dark-mode .panel,
+body.dark-mode .grafikon-box,
+body.dark-mode .portal-dugme{
+    background:#1e293b;
+    color:#f1f5f9;
+    box-shadow:0 5px 20px rgba(0,0,0,.25);
+}
+
+body.dark-mode .stat-label,
+body.dark-mode .table-title p,
+body.dark-mode .grafikon-opis,
+body.dark-mode .members-table th,
+body.dark-mode .payment-table th{
+    color:#94a3b8;
+}
+
+body.dark-mode .portal-dugme{
+    color:#f1f5f9;
+}
+
+body.dark-mode .portal-dugme.aktivno{
+    background:#c8102e;
+    color:#fff;
+}
+
+body.dark-mode .search input,
+body.dark-mode .month-select,
+body.dark-mode .filter-select,
+body.dark-mode .field input{
+    background:#0f172a;
+    color:#f1f5f9;
+    border-color:#475569;
+}
+
+body.dark-mode .members-table td,
+body.dark-mode .payment-table td{
+    background:#172033;
+    color:#f1f5f9;
+}
+
+body.dark-mode .members-table tbody tr.member-row:hover td{
+    background:#263449;
+}
+
+body.dark-mode .member-program{
+    color:#e2e8f0;
+}
+
+body.dark-mode .member-code,
+body.dark-mode .details-code{
+    color:#94a3b8;
+}
+
+body.dark-mode .modal{
+    background:#1e293b;
+    color:#f1f5f9;
+}
+
+body.dark-mode .modal-header{
+    border-bottom-color:#334155;
+}
+
+body.dark-mode .close{
+    background:#334155;
+    color:#f1f5f9;
+}
+
+body.dark-mode .field label{
+    color:#e2e8f0;
+}
+
+body.dark-mode .detail-card{
+    background:#172033;
+    border-color:#334155;
+}
+
+body.dark-mode .detail-label{
+    color:#94a3b8;
+}
+
+body.dark-mode .history-row{
+    border-color:#334155;
+    background:#172033;
+}
+
+body.dark-mode .btn-cancel{
+    background:#334155;
+    color:#f1f5f9;
+}
+
+body.dark-mode .glavni-meni-dugme,
+body.dark-mode .glavni-meni-lista{
+    background:#1e293b;
+}
+
+body.dark-mode .glavni-meni-dugme span{
+    background:#f1f5f9;
+}
+
+body.dark-mode .glavni-meni-stavka{
+    color:#f1f5f9;
+}
+
+body.dark-mode .glavni-meni-stavka:hover{
+    background:#334155;
+    color:#f87171;
+}
+
+body.dark-mode .glavni-meni-stavka.aktivna{
+    background:#c8102e;
+    color:#fff;
+}
+
+body.dark-mode .dugovanje-naslov{
+    background:#3b1218;
+    color:#fca5a5;
+    border-color:#7f1d1d;
+}
+
+body.dark-mode .dugovanje-clan{
+    background:#2a1519;
+    border-color:#7f1d1d;
+}
+
+body.dark-mode .dugovanje-ime{
+    color:#fca5a5;
+}
+
+body.dark-mode .dugovanje-detalji,
+body.dark-mode .dugovanje-meseci{
+    color:#fecaca;
+}
+
+body.dark-mode .dugovanja-nema{
+    background:#052e16;
+    color:#86efac;
+    border-color:#166534;
+}
+
+@media(max-width:600px){
+    .dark-toggle{
+        top:12px;
+        right:64px;
+        width:42px;
+        height:42px;
+    }
+}
+
 </style>
 </head>
 
 <body>
+
+<button class="dark-toggle" id="darkModeButton" type="button" aria-label="Tamni režim" title="Tamni režim">🌙</button>
+
 <div class="glavni-meni" id="glavniMeni">
 
     <button
@@ -3588,6 +3776,42 @@ portalPaymentsButton.addEventListener("click", function(){
 portalStatsButton.addEventListener("click", function(){
     otvoriPortalSekciju("statistika");
 });
+
+
+
+/* =========================
+   TAMNI REŽIM
+========================= */
+
+(function initDarkMode(){
+
+    const button = document.getElementById("darkModeButton");
+    const savedMode = localStorage.getItem("KK_TEMPO_DARK_MODE");
+
+    if(savedMode === "on"){
+        document.body.classList.add("dark-mode");
+        if(button) button.textContent = "☀️";
+    }
+
+    if(button){
+        button.addEventListener("click", function(){
+
+            document.body.classList.toggle("dark-mode");
+
+            const active =
+                document.body.classList.contains("dark-mode");
+
+            localStorage.setItem(
+                "KK_TEMPO_DARK_MODE",
+                active ? "on" : "off"
+            );
+
+            button.textContent = active ? "☀️" : "🌙";
+            button.title = active ? "Svetli režim" : "Tamni režim";
+        });
+    }
+
+})();
 
 </script>
 
