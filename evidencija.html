@@ -15,9 +15,158 @@
 
 <link rel="stylesheet" href="evidencija.css">
 
+
+<style>
+/* ===== TAMNI REŽIM ===== */
+.dark-toggle {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 1000000;
+    border: none;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    font-size: 21px;
+    cursor: pointer;
+    background: #111827;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(0,0,0,.22);
+}
+
+body.dark-mode {
+    background: #0f172a !important;
+    color: #e5e7eb !important;
+}
+
+body.dark-mode .container {
+    background: #111827 !important;
+    color: #e5e7eb !important;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode label,
+body.dark-mode p,
+body.dark-mode span,
+body.dark-mode strong,
+body.dark-mode small {
+    color: #e5e7eb;
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+    background: #1f2937 !important;
+    color: #f9fafb !important;
+    border-color: #475569 !important;
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+    color: #94a3b8 !important;
+}
+
+body.dark-mode table {
+    background: #111827 !important;
+    color: #e5e7eb !important;
+    border-color: #475569 !important;
+}
+
+body.dark-mode th,
+body.dark-mode td {
+    background: #1f2937 !important;
+    color: #e5e7eb !important;
+    border-color: #475569 !important;
+}
+
+body.dark-mode th {
+    background: #0b1220 !important;
+}
+
+body.dark-mode .pretraga-igraca,
+body.dark-mode .roditelj-box,
+body.dark-mode .datum-box,
+body.dark-mode .igrac-statistika,
+body.dark-mode .stat-box,
+body.dark-mode .upozorenje-igrac,
+body.dark-mode .nema-upozorenja,
+body.dark-mode .nema-rezultata {
+    background: #1e293b !important;
+    color: #e5e7eb !important;
+    border-color: #475569 !important;
+}
+
+body.dark-mode .poruka-overlay,
+body.dark-mode #porukaNoviProzor {
+    background: rgba(0,0,0,.78) !important;
+}
+
+body.dark-mode .poruka-prozor,
+body.dark-mode .poruka-novi-prozor,
+body.dark-mode .poruka-sadrzaj,
+body.dark-mode .poruka-header {
+    background: #111827 !important;
+    color: #e5e7eb !important;
+    border-color: #475569 !important;
+}
+
+body.dark-mode .poruka-tekst,
+body.dark-mode #novaPorukaTekst {
+    background: #1f2937 !important;
+    color: #f9fafb !important;
+    border-color: #475569 !important;
+}
+
+body.dark-mode .dark-toggle {
+    background: #f8fafc;
+    color: #111827;
+}
+
+body.dark-mode .status-btn {
+    border-color: #475569;
+}
+
+body.dark-mode .status-btn:not(.active) {
+    background: #1f2937;
+    color: #cbd5e1;
+}
+
+body.dark-mode .statistika-dolazaka .stat-box {
+    background: #1e293b !important;
+}
+
+body.dark-mode .podaci-roditelja {
+    background: #172033 !important;
+    color: #cbd5e1 !important;
+}
+
+body.dark-mode .uspesno-sacuvano {
+    background: #14532d !important;
+    color: #dcfce7 !important;
+}
+
+body.dark-mode option,
+body.dark-mode optgroup {
+    background: #1f2937;
+    color: #f9fafb;
+}
+</style>
+
 </head>
 
 <body>
+
+<button
+    id="darkModeToggle"
+    class="dark-toggle"
+    type="button"
+    title="Tamni režim"
+    aria-label="Uključi/isključi tamni režim"
+    onclick="toggleDarkMode()"
+>🌙</button>
+
 
 
 <div class="container">
@@ -1429,6 +1578,32 @@ proveriTriUzastopnaOdsustva();
 
 </script>
 
+
+
+<script>
+/* ===== TAMNI REŽIM ===== */
+function primeniDarkMode() {
+    const ukljucen = localStorage.getItem("KK_TEMPO_EVIDENCIJA_DARK_MODE") === "on";
+    document.body.classList.toggle("dark-mode", ukljucen);
+
+    const dugme = document.getElementById("darkModeToggle");
+    if (dugme) {
+        dugme.textContent = ukljucen ? "☀️" : "🌙";
+        dugme.title = ukljucen ? "Svetli režim" : "Tamni režim";
+    }
+}
+
+function toggleDarkMode() {
+    const ukljucen = document.body.classList.toggle("dark-mode");
+    localStorage.setItem(
+        "KK_TEMPO_EVIDENCIJA_DARK_MODE",
+        ukljucen ? "on" : "off"
+    );
+    primeniDarkMode();
+}
+
+primeniDarkMode();
+</script>
 
 </body>
 </html>
