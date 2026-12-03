@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KK Tempo — Članarine</title>
+<title>KK Tempo — Portal</title>
 
 <style>
 .status-krug {
@@ -440,6 +440,113 @@ main{
 }
 
 /* =========================
+   PORTAL SEKCIJE
+========================= */
+
+.portal-dugmad{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin:20px 0;
+}
+
+.portal-dugme{
+    min-height:64px;
+    border:0;
+    border-radius:14px;
+    background:#fff;
+    color:#111827;
+    box-shadow:0 5px 20px rgba(15,23,42,.06);
+    font-size:15px;
+    font-weight:900;
+    transition:.2s ease;
+}
+
+.portal-dugme:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 24px rgba(15,23,42,.12);
+}
+
+.portal-dugme.aktivno{
+    background:#c8102e;
+    color:#fff;
+}
+
+.portal-sekcija{
+    display:none;
+    margin-top:20px;
+}
+
+.portal-sekcija.aktivna{
+    display:block;
+}
+
+.payment-table{
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0 8px;
+}
+
+.payment-table th{
+    text-align:left;
+    padding:10px 14px;
+    font-size:12px;
+    color:#7b8491;
+    text-transform:uppercase;
+}
+
+.payment-table td{
+    padding:14px;
+    background:#f8fafc;
+    font-size:14px;
+}
+
+.payment-table td:first-child{
+    border-radius:10px 0 0 10px;
+}
+
+.payment-table td:last-child{
+    border-radius:0 10px 10px 0;
+}
+
+.payment-ime{
+    font-weight:900;
+}
+
+.payment-month{
+    color:#7b8491;
+    font-size:12px;
+    font-weight:700;
+    margin-top:3px;
+}
+
+.payment-iznos{
+    color:#15803d;
+    font-weight:900;
+    white-space:nowrap;
+}
+
+@media(max-width:700px){
+    .portal-dugmad{
+        grid-template-columns:1fr;
+    }
+
+    .portal-dugme{
+        min-height:56px;
+    }
+
+    .payment-table th,
+    .payment-table td{
+        padding:10px 8px;
+    }
+
+    .payment-table th:nth-child(3),
+    .payment-table td:nth-child(3){
+        display:none;
+    }
+}
+
+/* =========================
    OBAVEŠTENJA O DUGOVANJU
 ========================= */
 
@@ -679,133 +786,158 @@ main{
 <header>
     <div class="header-inner">
         <div>
-            <h1>KK TEMPO — ČLANARINE</h1>
-            <p>Pregled i evidencija članarina</p>
+            <h1>KK TEMPO — PORTAL</h1>
         </div>
     </div>
 </header>
 
 <main>
 
+    <!-- =========================
+         POČETNE STATISTIKE
+    ========================== -->
+
     <section class="stats">
         <div class="stat">
             <div class="stat-label">Ukupno članova</div>
             <div class="stat-value" id="statMembers">0</div>
         </div>
+
         <div class="stat">
             <div class="stat-label">Naplaćeno ovog meseca</div>
             <div class="stat-value" id="statPaid">0 KM</div>
         </div>
-<div class="stat">
-    <div class="stat-label">Ukupan dug</div>
-    <div class="stat-value" id="statDebt">0 KM</div>
 
-    <div id="dugovanjaObavestenja" class="dugovanja-obavestenja"></div>
-</div>
-
-    </section>
-<section class="panel" style="margin-top:20px;">
-
-    <div class="table-title">
-
-        <h2>Poslednjih 10 uplata</h2>
-
-        <p>
-            Najnovije evidentirane uplate članova
-        </p>
-
-    </div>
-
-    <div id="paymentHistoryList"></div>
-
-</section>
-
-        <p>
-            Najnovije evidentirane uplate članova
-        </p>
-
-    </div>
-
-    <div id="paymentHistoryList"></div>
-
-</section>
-        <div class="controls">
-
-            <div class="search">
-                <input id="search"
-                       type="text"
-                       placeholder="Pretraži člana po imenu ili šifri...">
-            </div>
-
-            <select id="monthSelect" class="month-select"></select>
-
-            <select id="filterSelect" class="filter-select">
-                <option value="all">Svi članovi</option>
-                <option value="paid">Plaćeno</option>
-                <option value="unpaid">Nije plaćeno</option>
-                <option value="pause">Pauza</option>
-            </select>
-
-            <button class="btn-dodaj-clana" id="addMemberButton">
-                ＋ DODAJ NOVOG ČLANA
-            </button>
-
+        <div class="stat">
+            <div class="stat-label">Ukupan dug</div>
+            <div class="stat-value" id="statDebt">0 KM</div>
+            <div id="dugovanjaObavestenja" class="dugovanja-obavestenja"></div>
         </div>
-
-        <div class="table-title">
-            <h2>Spisak članova</h2>
-            <p>Klikni na člana da otvoriš detalje</p>
-        </div>
-
-        <div class="table-wrapper">
-            <table class="members-table">
-                <thead>
-                    <tr>
-                        <th>IME I PREZIME</th>
-                        <th>GRUPA</th>
-                    </tr>
-                </thead>
-                <tbody id="memberTable"></tbody>
-            </table>
-        </div>
-
     </section>
 
     <!-- =========================
-         GRAFIKONI STATISTIKE
+         GLAVNA DUGMAD PORTALA
     ========================== -->
 
-    <section class="grafikoni-sekcija">
+    <div class="portal-dugmad">
+        <button class="portal-dugme aktivno" id="portalMembersButton" type="button">
+            👥 ČLANOVI
+        </button>
 
-        <div class="grafikon-box">
+        <button class="portal-dugme" id="portalPaymentsButton" type="button">
+            💳 POSLEDNJE UPLATE
+        </button>
 
-            <h3>Naplata ovog meseca</h3>
+        <button class="portal-dugme" id="portalStatsButton" type="button">
+            📊 STATISTIKA
+        </button>
+    </div>
 
-            <div class="grafikon-opis">
-                Pregled plaćenih, neplaćenih i članova na pauzi
+    <!-- =========================
+         ČLANOVI
+    ========================== -->
+
+    <section class="portal-sekcija aktivna" id="portalMembersSection">
+        <div class="panel">
+
+            <div class="controls">
+
+                <div class="search">
+                    <input id="search"
+                           type="text"
+                           placeholder="Pretraži člana po imenu ili šifri...">
+                </div>
+
+                <select id="monthSelect" class="month-select"></select>
+
+                <select id="filterSelect" class="filter-select">
+                    <option value="all">Svi članovi</option>
+                    <option value="paid">Plaćeno</option>
+                    <option value="unpaid">Nije plaćeno</option>
+                    <option value="pause">Pauza</option>
+                </select>
+
+                <button class="btn-dodaj-clana" id="addMemberButton">
+                    ＋ DODAJ NOVOG ČLANA
+                </button>
+
             </div>
 
-            <div class="grafikon">
-                <canvas id="grafikonOvajMesec"></canvas>
+            <div class="table-title">
+                <h2>Spisak članova</h2>
+                <p>Klikni na člana da otvoriš detalje</p>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="members-table">
+                    <thead>
+                        <tr>
+                            <th>IME I PREZIME</th>
+                            <th>GRUPA</th>
+                        </tr>
+                    </thead>
+                    <tbody id="memberTable"></tbody>
+                </table>
             </div>
 
         </div>
+    </section>
 
+    <!-- =========================
+         POSLEDNJE UPLATE
+    ========================== -->
 
-        <div class="grafikon-box">
-
-            <h3>Pregled naplate po mesecima</h3>
-
-            <div class="grafikon-opis">
-                Ukupno naplaćeno po mesecima
+    <section class="portal-sekcija" id="portalPaymentsSection">
+        <div class="panel">
+            <div class="table-title">
+                <h2>Poslednjih 10 uplata</h2>
+                <p>Najnovije evidentirane uplate članova</p>
             </div>
 
-            <div class="grafikon">
-                <canvas id="grafikonPoMesecima"></canvas>
+            <div class="table-wrapper">
+                <table class="payment-table">
+                    <thead>
+                        <tr>
+                            <th>ČLAN</th>
+                            <th>MESEC</th>
+                            <th>DATUM I VREME</th>
+                            <th>IZNOS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="paymentHistoryList"></tbody>
+                </table>
             </div>
-
         </div>
+    </section>
 
+    <!-- =========================
+         STATISTIKA
+    ========================== -->
+
+    <section class="portal-sekcija" id="portalStatsSection">
+        <section class="grafikoni-sekcija">
+
+            <div class="grafikon-box">
+                <h3>Naplata ovog meseca</h3>
+                <div class="grafikon-opis">
+                    Pregled plaćenih, neplaćenih i članova na pauzi
+                </div>
+                <div class="grafikon">
+                    <canvas id="grafikonOvajMesec"></canvas>
+                </div>
+            </div>
+
+            <div class="grafikon-box">
+                <h3>Pregled naplate po mesecima</h3>
+                <div class="grafikon-opis">
+                    Ukupno naplaćeno po mesecima
+                </div>
+                <div class="grafikon">
+                    <canvas id="grafikonPoMesecima"></canvas>
+                </div>
+            </div>
+
+        </section>
     </section>
 
 </main>
@@ -1373,8 +1505,14 @@ function getStatusClass(status){
     return "status-unpaid";
 }
 
+function getCurrentMonthKey(){
+    const danas = new Date();
+    return danas.getFullYear() + "-" +
+        String(danas.getMonth() + 1).padStart(2, "0");
+}
+
 function renderStats(){
-    const month = document.getElementById("monthSelect").value;
+    const month = getCurrentMonthKey();
 
     let paid = 0;
     let debt = 0;
@@ -1399,7 +1537,7 @@ function renderStats(){
     document.getElementById("statDebt").textContent =
         formatMoney(debt);
 
-renderObavestenjaDugovanja();
+    renderObavestenjaDugovanja();
 }
 
 function renderObavestenjaDugovanja(){
@@ -1583,8 +1721,7 @@ let grafikonPoMesecima = null;
 
 function renderGrafikonOvajMesec(){
 
-    const month =
-        document.getElementById("monthSelect").value;
+    const month = getCurrentMonthKey();
 
     let placeno = 0;
     let nijePlaceno = 0;
@@ -1917,7 +2054,6 @@ function renderTable(){
             </tr>
         `;
            renderStats();
-    renderGrafikone();
 }
 
     list.forEach(([id, member]) => {
@@ -1981,7 +2117,6 @@ function renderTable(){
     });
 
     renderStats();
-    renderGrafikone();
 }
 
 function openModal(id){
@@ -3323,150 +3458,136 @@ document.addEventListener("click", function(event) {
 
 function renderPaymentHistory(){
 
-    const container =
-        document.getElementById(
-            "paymentHistoryList"
-        );
+    const container = document.getElementById("paymentHistoryList");
 
     if(!container) return;
 
-
     if(paymentHistory.length === 0){
-
         container.innerHTML = `
-
-            <div style="
-                padding:20px;
-                text-align:center;
-                color:#7b8491;
-                font-weight:700;
-            ">
-
-                Nema evidentiranih uplata.
-
-            </div>
-
+            <tr>
+                <td colspan="4">
+                    <div class="empty">
+                        <div class="empty-icon">💳</div>
+                        <div>Nema evidentiranih uplata.</div>
+                    </div>
+                </td>
+            </tr>
         `;
-
         return;
     }
 
+    container.innerHTML = paymentHistory.slice(0,10).map(payment => {
 
-    container.innerHTML =
-        paymentHistory.map((payment, index) => {
+        const datum = new Date(payment.date);
 
-            const datum =
-                new Date(payment.date);
+        const datumTekst = datum.toLocaleDateString("sr-Latn-RS");
 
+        const vremeTekst = datum.toLocaleTimeString("sr-Latn-RS", {
+            hour:"2-digit",
+            minute:"2-digit"
+        });
 
-            const datumTekst =
-                datum.toLocaleDateString(
-                    "sr-Latn-RS"
-                );
-
-
-            const vremeTekst =
-                datum.toLocaleTimeString(
-                    "sr-Latn-RS",
-                    {
-                        hour:"2-digit",
-                        minute:"2-digit"
-                    }
-                );
-
-
-            return `
-
-                <div style="
-                    display:flex;
-                    justify-content:space-between;
-                    align-items:center;
-                    gap:15px;
-                    padding:14px 5px;
-                    border-bottom:1px solid #e5e7eb;
-                ">
-
-                    <div style="
-                        display:flex;
-                        align-items:center;
-                        gap:12px;
-                    ">
-
-                        <div style="
-                            width:32px;
-                            height:32px;
-                            min-width:32px;
-                            border-radius:50%;
-                            background:#15803d;
-                            color:white;
-                            display:flex;
-                            align-items:center;
-                            justify-content:center;
-                            font-weight:900;
-                        ">
-
-                            ${index + 1}
-
-                        </div>
-
-
-                        <div>
-
-                            <div style="
-                                font-size:15px;
-                                font-weight:900;
-                            ">
-
-                                ${escapeHTML(
-                                    payment.name
-                                )}
-
-                            </div>
-
-
-                            <div style="
-                                margin-top:4px;
-                                font-size:12px;
-                                color:#7b8491;
-                                font-weight:700;
-                            ">
-
-                                ${escapeHTML(
-                                    monthLabel(
-                                        payment.month
-                                    )
-                                )}
-
-                                • ${datumTekst}
-
-                                u ${vremeTekst}
-
-                            </div>
-
-                        </div>
-
+        return `
+            <tr>
+                <td>
+                    <div class="payment-ime">
+                        ${escapeHTML(payment.name || "-")}
                     </div>
+                </td>
 
-
-                    <div style="
-                        font-size:15px;
-                        font-weight:900;
-                        white-space:nowrap;
-                        color:#15803d;
-                    ">
-
-                        ${formatMoney(
-                            payment.amount
-                        )}
-
+                <td>
+                    <div class="payment-month">
+                        ${escapeHTML(monthLabel(payment.month))}
                     </div>
+                </td>
 
-                </div>
+                <td>
+                    ${datumTekst} ${vremeTekst}
+                </td>
 
-            `;
+                <td>
+                    <div class="payment-iznos">
+                        ${formatMoney(payment.amount)}
+                    </div>
+                </td>
+            </tr>
+        `;
 
-        }).join("");
+    }).join("");
 }
+
+/* =========================
+   PREBACIVANJE SEKCIJA PORTALA
+========================= */
+
+const portalMembersButton =
+    document.getElementById("portalMembersButton");
+
+const portalPaymentsButton =
+    document.getElementById("portalPaymentsButton");
+
+const portalStatsButton =
+    document.getElementById("portalStatsButton");
+
+const portalMembersSection =
+    document.getElementById("portalMembersSection");
+
+const portalPaymentsSection =
+    document.getElementById("portalPaymentsSection");
+
+const portalStatsSection =
+    document.getElementById("portalStatsSection");
+
+function otvoriPortalSekciju(sekcija){
+
+    [
+        portalMembersSection,
+        portalPaymentsSection,
+        portalStatsSection
+    ].forEach(section => {
+        section.classList.remove("aktivna");
+    });
+
+    [
+        portalMembersButton,
+        portalPaymentsButton,
+        portalStatsButton
+    ].forEach(button => {
+        button.classList.remove("aktivno");
+    });
+
+    if(sekcija === "clanovi"){
+        portalMembersSection.classList.add("aktivna");
+        portalMembersButton.classList.add("aktivno");
+    }
+
+    if(sekcija === "uplate"){
+        portalPaymentsSection.classList.add("aktivna");
+        portalPaymentsButton.classList.add("aktivno");
+        renderPaymentHistory();
+    }
+
+    if(sekcija === "statistika"){
+        portalStatsSection.classList.add("aktivna");
+        portalStatsButton.classList.add("aktivno");
+
+        setTimeout(function(){
+            renderGrafikone();
+        }, 50);
+    }
+}
+
+portalMembersButton.addEventListener("click", function(){
+    otvoriPortalSekciju("clanovi");
+});
+
+portalPaymentsButton.addEventListener("click", function(){
+    otvoriPortalSekciju("uplate");
+});
+
+portalStatsButton.addEventListener("click", function(){
+    otvoriPortalSekciju("statistika");
+});
 
 </script>
 
