@@ -728,6 +728,29 @@ main{
     }
 }
 
+
+/* =========================
+   BRZE PREČICE POČETNE STRANE
+========================= */
+document.getElementById("shortcutAddMember").addEventListener("click", function(){
+    openNewMemberModal();
+});
+
+document.getElementById("shortcutMembers").addEventListener("click", function(){
+    otvoriPortalSekciju("clanovi");
+    document.getElementById("portalMembersSection").scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+document.getElementById("shortcutPayments").addEventListener("click", function(){
+    otvoriPortalSekciju("uplate");
+    document.getElementById("portalPaymentsSection").scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+document.getElementById("shortcutStats").addEventListener("click", function(){
+    otvoriPortalSekciju("statistika");
+    document.getElementById("portalStatsSection").scrollIntoView({behavior:"smooth", block:"start"});
+});
+
 /* =========================
    TAMNI REŽIM
 ========================= */
@@ -913,6 +936,121 @@ body.dark-mode .dugovanja-nema{
 }
 
 </style>
+
+<style id="tempo-redesign">
+:root{
+ --tempo-red:#c8102e;--tempo-red-dark:#a50d26;--tempo-navy:#101827;
+ --tempo-bg:#f3f5f8;--tempo-card:#fff;--tempo-text:#172033;
+ --tempo-muted:#778195;--tempo-border:#e7eaf0;--tempo-soft:#f7f8fb;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,Arial,Helvetica,sans-serif;background:var(--tempo-bg);color:var(--tempo-text);line-height:1.45}
+header{background:linear-gradient(115deg,#101827 0%,#1b293e 72%,#7f1027 100%);padding:30px 20px 34px;border-bottom:4px solid var(--tempo-red)}
+.header-inner{width:min(1180px,94%);max-width:1180px}
+header h1{font-size:clamp(24px,3vw,34px);letter-spacing:.3px;font-weight:900}
+header p{color:#cbd5e1}
+main{width:min(1180px,94%);max-width:1180px;margin:22px auto 60px}
+.dashboard-intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:0 0 17px}
+.dashboard-intro h2{font-size:22px;font-weight:900}
+.dashboard-intro p{color:var(--tempo-muted);font-size:13px;margin-top:3px}
+.quick-actions{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px;margin-bottom:22px}
+.quick-action{border:1px solid var(--tempo-border);background:var(--tempo-card);color:var(--tempo-text);border-radius:14px;min-height:104px;padding:15px 12px;text-align:left;box-shadow:0 3px 12px rgba(15,23,42,.045);transition:.18s;display:flex;flex-direction:column;justify-content:space-between}
+.quick-action:hover{transform:translateY(-2px);border-color:#e6a0ad;box-shadow:0 8px 20px rgba(15,23,42,.09)}
+.quick-icon{font-size:23px;line-height:1}
+.quick-action strong{font-size:13px;line-height:1.25}
+.quick-action small{font-size:11px;color:var(--tempo-muted)}
+.quick-action.primary{background:var(--tempo-red);border-color:var(--tempo-red);color:#fff}
+.quick-action.primary small{color:#ffe0e5}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:19px}
+.stat,.panel,.grafikon-box{background:var(--tempo-card);border:1px solid var(--tempo-border);border-radius:15px;box-shadow:0 3px 14px rgba(15,23,42,.045)}
+.stat{padding:17px 19px;position:relative;overflow:hidden}
+.stat:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--tempo-red)}
+.stat-label{font-size:11px;letter-spacing:.55px;color:var(--tempo-muted)}
+.stat-value{font-size:25px;margin-top:5px}
+.panel{padding:20px}
+.controls{grid-template-columns:minmax(200px,1fr) 165px 165px auto;gap:9px;margin-bottom:19px}
+.search input,.month-select,.filter-select,.field input{border:1px solid var(--tempo-border);border-radius:9px;background:#fff;color:var(--tempo-text)}
+.btn-dodaj-clana,.btn-danger{background:var(--tempo-red)}
+.btn-dodaj-clana:hover,.btn-danger:hover{background:var(--tempo-red-dark)}
+.table-title h2{font-size:19px}
+.table-title p{color:var(--tempo-muted)}
+.members-table,.payment-table{border-spacing:0 6px}
+.members-table th,.payment-table th{font-size:10px;letter-spacing:.6px;color:var(--tempo-muted)}
+.members-table td,.payment-table td{background:var(--tempo-soft)}
+.members-table tbody tr.member-row:hover td{background:#f0f2f7}
+.avatar{background:var(--tempo-red)}
+.member-name{font-size:14px}
+.member-program{font-size:13px}
+.portal-dugmad{display:none}
+.portal-sekcija{margin-top:0}
+.grafikoni-sekcija{margin-top:0;gap:13px}
+.grafikon-box{padding:20px}
+.grafikon-box h3{font-size:17px}
+.glavni-meni{top:24px;right:3%;position:absolute}
+.glavni-meni-dugme{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.3);box-shadow:none}
+.glavni-meni-dugme span{background:#fff}
+.glavni-meni-lista{top:54px}
+.dark-toggle{top:24px;right:calc(3% + 58px);background:rgba(255,255,255,.13);color:#fff;border:1px solid rgba(255,255,255,.3);box-shadow:none}
+.modal{border-radius:16px}
+.modal-header{position:sticky;top:0;background:inherit;z-index:2}
+.btn{border-radius:9px}
+.history-row{background:var(--tempo-soft)}
+.empty{border-radius:12px}
+@media(max-width:900px){
+ .quick-actions{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .controls{grid-template-columns:1fr 1fr}
+ .controls .search{grid-column:1/-1}
+}
+@media(max-width:600px){
+ header{padding:25px 15px 27px}
+ .header-inner{width:96%;padding-right:92px}
+ header h1{font-size:21px}
+ main{width:94%;margin-top:17px}
+ .dashboard-intro{display:block}
+ .dashboard-intro h2{font-size:19px}
+ .quick-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .quick-action{min-height:92px;padding:12px}
+ .quick-action strong{font-size:12px}
+ .stats{grid-template-columns:1fr 1fr;gap:9px}
+ .stat{padding:14px}
+ .stat:last-child{grid-column:1/-1}
+ .stat-value{font-size:21px}
+ .panel{padding:13px}
+ .controls{grid-template-columns:1fr}
+ .controls .search{grid-column:auto}
+ .grafikon-box{padding:15px}
+ .glavni-meni{top:13px;right:12px}
+ .dark-toggle{top:13px;right:64px;width:42px;height:42px}
+}
+body.dark-mode{
+ --tempo-bg:#0b1220;--tempo-card:#151f30;--tempo-text:#edf2f8;
+ --tempo-muted:#9aa8bb;--tempo-border:#29364a;--tempo-soft:#101a2a;
+ background:var(--tempo-bg);color:var(--tempo-text)
+}
+body.dark-mode .stat,body.dark-mode .panel,body.dark-mode .grafikon-box,
+body.dark-mode .quick-action{background:var(--tempo-card);color:var(--tempo-text);border-color:var(--tempo-border)}
+body.dark-mode .quick-action.primary{background:var(--tempo-red);border-color:var(--tempo-red);color:#fff}
+body.dark-mode .quick-action small{color:var(--tempo-muted)}
+body.dark-mode .members-table td,body.dark-mode .payment-table td{background:var(--tempo-soft);color:var(--tempo-text)}
+body.dark-mode .members-table tbody tr.member-row:hover td{background:#263449}
+body.dark-mode .search input,body.dark-mode .month-select,body.dark-mode .filter-select,
+body.dark-mode .field input{background:#0d1727;color:var(--tempo-text);border-color:var(--tempo-border)}
+body.dark-mode .history-row{background:var(--tempo-soft);border-color:var(--tempo-border)}
+body.dark-mode .detail-card{background:var(--tempo-soft);border-color:var(--tempo-border)}
+body.dark-mode .modal{background:var(--tempo-card);color:var(--tempo-text)}
+body.dark-mode .modal-header{border-color:var(--tempo-border)}
+body.dark-mode .field label{color:var(--tempo-text)}
+body.dark-mode .glavni-meni-lista{background:var(--tempo-card)}
+body.dark-mode .glavni-meni-stavka{color:var(--tempo-text)}
+body.dark-mode .glavni-meni-stavka:hover{background:#263449}
+body.dark-mode .close{background:#29364a;color:#fff}
+@media print{
+ .quick-actions,.dashboard-intro,.glavni-meni,.dark-toggle{display:none!important}
+ body{background:#fff!important;color:#000!important}
+}
+</style>
+
 </head>
 
 <body>
@@ -980,6 +1118,34 @@ body.dark-mode .dugovanja-nema{
 </header>
 
 <main>
+
+    <section class="dashboard-intro">
+        <div>
+            <h2>Dobro došao u KK Tempo</h2>
+            <p>Brz pristup najvažnijim poslovima kluba.</p>
+        </div>
+    </section>
+
+    <section class="quick-actions" aria-label="Brze prečice">
+        <button class="quick-action primary" id="shortcutAddMember" type="button">
+            <span class="quick-icon">＋</span><strong>Dodaj novog člana</strong><small>Unos člana u evidenciju</small>
+        </button>
+        <button class="quick-action" id="shortcutMembers" type="button">
+            <span class="quick-icon">👥</span><strong>Članovi</strong><small>Spisak i status članarina</small>
+        </button>
+        <button class="quick-action" id="shortcutPayments" type="button">
+            <span class="quick-icon">💳</span><strong>Poslednje uplate</strong><small>Pregled evidentiranih uplata</small>
+        </button>
+        <button class="quick-action" id="shortcutStats" type="button">
+            <span class="quick-icon">📊</span><strong>Statistika</strong><small>Grafikoni i naplata</small>
+        </button>
+        <a class="quick-action" href="finansije.html" style="text-decoration:none">
+            <span class="quick-icon">💰</span><strong>Finansije kluba</strong><small>Prihodi i rashodi</small>
+        </a>
+        <a class="quick-action" href="evidencija.html" style="text-decoration:none">
+            <span class="quick-icon">🏀</span><strong>Evidencija treninga</strong><small>Prisustvo i izostanci</small>
+        </a>
+    </section>
 
     <!-- =========================
          POČETNE STATISTIKE
