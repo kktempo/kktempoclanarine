@@ -730,28 +730,6 @@ main{
 
 
 /* =========================
-   BRZE PREČICE POČETNE STRANE
-========================= */
-document.getElementById("shortcutAddMember").addEventListener("click", function(){
-    openNewMemberModal();
-});
-
-document.getElementById("shortcutMembers").addEventListener("click", function(){
-    otvoriPortalSekciju("clanovi");
-    document.getElementById("portalMembersSection").scrollIntoView({behavior:"smooth", block:"start"});
-});
-
-document.getElementById("shortcutPayments").addEventListener("click", function(){
-    otvoriPortalSekciju("uplate");
-    document.getElementById("portalPaymentsSection").scrollIntoView({behavior:"smooth", block:"start"});
-});
-
-document.getElementById("shortcutStats").addEventListener("click", function(){
-    otvoriPortalSekciju("statistika");
-    document.getElementById("portalStatsSection").scrollIntoView({behavior:"smooth", block:"start"});
-});
-
-/* =========================
    TAMNI REŽIM
 ========================= */
 
@@ -1049,6 +1027,83 @@ body.dark-mode .close{background:#29364a;color:#fff}
  .quick-actions,.dashboard-intro,.glavni-meni,.dark-toggle{display:none!important}
  body{background:#fff!important;color:#000!important}
 }
+
+/* ČETIRI KVADRATNE PREČICE NA POČETNOJ STRANI */
+.quick-actions{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:18px;
+    margin:22px 0 25px;
+}
+.quick-action{
+    aspect-ratio:1 / 1;
+    min-height:0;
+    width:100%;
+    padding:22px 16px;
+    border:1px solid var(--tempo-border);
+    border-radius:20px;
+    background:var(--tempo-card);
+    color:var(--tempo-text);
+    box-shadow:0 8px 24px rgba(15,23,42,.07);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    text-align:center;
+    cursor:pointer;
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.quick-action:hover{
+    transform:translateY(-5px);
+    border-color:#c8102e;
+    box-shadow:0 14px 30px rgba(15,23,42,.13);
+}
+.quick-icon{
+    width:72px;
+    height:72px;
+    border-radius:22px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#fff0f2;
+    font-size:36px;
+    line-height:1;
+}
+.quick-action strong{
+    font-size:15px;
+    line-height:1.3;
+    font-weight:900;
+}
+.quick-action small{
+    color:var(--tempo-muted);
+    font-size:12px;
+    line-height:1.35;
+}
+.tempo-home-button{
+    margin:0 0 16px;
+    padding:11px 16px;
+    border:0;
+    border-radius:10px;
+    background:#c8102e;
+    color:#fff;
+    font-weight:900;
+    cursor:pointer;
+}
+.portal-sekcija{display:none}
+.portal-sekcija.aktivna{display:block}
+body.dark-mode .quick-icon{background:#3a202b}
+@media(max-width:850px){
+    .quick-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+}
+@media(max-width:480px){
+    .quick-actions{gap:10px}
+    .quick-action{padding:13px 9px;border-radius:15px;gap:10px}
+    .quick-icon{width:58px;height:58px;border-radius:17px;font-size:29px}
+    .quick-action strong{font-size:12px}
+    .quick-action small{font-size:10px}
+}
+
 </style>
 
 </head>
@@ -1119,31 +1174,32 @@ body.dark-mode .close{background:#29364a;color:#fff}
 
 <main>
 
+    <div id="tempoHomeDashboard" class="tempo-home-dashboard">
     <section class="dashboard-intro">
         <div>
-            <h2>Dobro došao u KK Tempo</h2>
-            <p>Brz pristup najvažnijim poslovima kluba.</p>
         </div>
     </section>
 
     <section class="quick-actions" aria-label="Brze prečice">
-        <button class="quick-action primary" id="shortcutAddMember" type="button">
-            <span class="quick-icon">＋</span><strong>Dodaj novog člana</strong><small>Unos člana u evidenciju</small>
-        </button>
         <button class="quick-action" id="shortcutMembers" type="button">
-            <span class="quick-icon">👥</span><strong>Članovi</strong><small>Spisak i status članarina</small>
+            <span class="quick-icon"></span>
+            <strong>ČLANOVI</strong>
+            <small>Ko je platio, a ko nije</small>
         </button>
         <button class="quick-action" id="shortcutPayments" type="button">
-            <span class="quick-icon">💳</span><strong>Poslednje uplate</strong><small>Pregled evidentiranih uplata</small>
+            <span class="quick-icon"></span>
+            <strong>POSLEDNJIH 10 UPLATA</strong>
+            <small>Pregled najnovijih uplata</small>
         </button>
-        <button class="quick-action" id="shortcutStats" type="button">
-            <span class="quick-icon">📊</span><strong>Statistika</strong><small>Grafikoni i naplata</small>
-        </button>
-        <a class="quick-action" href="finansije.html" style="text-decoration:none">
-            <span class="quick-icon">💰</span><strong>Finansije kluba</strong><small>Prihodi i rashodi</small>
-        </a>
         <a class="quick-action" href="evidencija.html" style="text-decoration:none">
-            <span class="quick-icon">🏀</span><strong>Evidencija treninga</strong><small>Prisustvo i izostanci</small>
+            <span class="quick-icon"></span>
+            <strong>EVIDENCIJA TRENINGA</strong>
+            <small>Prisustvo i izostanci</small>
+        </a>
+        <a class="quick-action" href="finansije.html" style="text-decoration:none">
+            <span class="quick-icon"></span>
+            <strong>FINANSIJE</strong>
+            <small>Prihodi i rashodi kluba</small>
         </a>
     </section>
 
@@ -1168,6 +1224,12 @@ body.dark-mode .close{background:#29364a;color:#fff}
             <div id="dugovanjaObavestenja" class="dugovanja-obavestenja"></div>
         </div>
     </section>
+    </div>
+
+
+    <button type="button" id="tempoHomeButton" class="tempo-home-button" style="display:none">
+        ← POČETNA STRANA
+    </button>
 
     <!-- =========================
          GLAVNA DUGMAD PORTALA
@@ -1191,7 +1253,7 @@ body.dark-mode .close{background:#29364a;color:#fff}
          ČLANOVI
     ========================== -->
 
-    <section class="portal-sekcija aktivna" id="portalMembersSection">
+    <section class="portal-sekcija" id="portalMembersSection">
         <div class="panel">
 
             <div class="controls">
@@ -3894,6 +3956,11 @@ const portalStatsSection =
 
 function otvoriPortalSekciju(sekcija){
 
+    const homeDashboard = document.getElementById("tempoHomeDashboard");
+    const homeButton = document.getElementById("tempoHomeButton");
+    if(homeDashboard) homeDashboard.style.display = "none";
+    if(homeButton) homeButton.style.display = "inline-flex";
+
     [
         portalMembersSection,
         portalPaymentsSection,
@@ -3941,6 +4008,25 @@ portalPaymentsButton.addEventListener("click", function(){
 
 portalStatsButton.addEventListener("click", function(){
     otvoriPortalSekciju("statistika");
+});
+
+
+/* PREČICE POČETNE STRANE */
+document.getElementById("shortcutMembers").addEventListener("click", function(){
+    otvoriPortalSekciju("clanovi");
+    document.getElementById("portalMembersSection").scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+document.getElementById("shortcutPayments").addEventListener("click", function(){
+    otvoriPortalSekciju("uplate");
+    document.getElementById("portalPaymentsSection").scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+document.getElementById("tempoHomeButton").addEventListener("click", function(){
+    document.querySelectorAll(".portal-sekcija").forEach(section => section.classList.remove("aktivna"));
+    document.getElementById("tempoHomeDashboard").style.display = "";
+    this.style.display = "none";
+    window.scrollTo({top:0, behavior:"smooth"});
 });
 
 
