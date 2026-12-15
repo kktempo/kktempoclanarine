@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+
+<html lang="sr">
+<head>
+<link rel="manifest" href="manifest.json">
+
+<meta name="theme-color" content="#c8102e">
+
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roditeljski portal - KK Tempo</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:#f5f5f5;
+    margin:0;
+    padding:20px;
+}
+
+.portal{
+    max-width:800px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+h1{
+    text-align:center;
+    color:#c8102e;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#c8102e;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.kartica{
+    margin-top:25px;
+    padding:20px;
+    background:#f8f8f8;
+    border-radius:10px;
+    display:none;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="portal">
+
+<h1>Roditeljski portal</h1>
+
+<input type="text" id="sifra" placeholder="Unesite šifru deteta">
+
+<button onclick="prikaziPodatke()">Prikaži podatke</button>
+
+<p style="text-align:center;margin-top:15px;">
+    <a href="#" onclick="prikaziFormuZaSifru(); return false;">
+        Zaboravili ste šifru?
+    </a>
+</p>
+
+<div id="vratiSifru" style="display:none; margin-top:30px;">
+
+    <h3>Pronađi svoju šifru</h3>
+
+    <input
+        type="text"
+        id="imeDeteta"
+        placeholder="Ime i prezime deteta">
+
+    <input
+        type="number"
+        id="godisteDeteta"
+        placeholder="Godište">
+
+
+    <button onclick="pronadjiSifru()">
+        PRONAĐI ŠIFRU
+    </button>
+
+</div>
+
+<div class="kartica" id="podaci">
+    <h2>Podaci člana</h2>
+
+</div>
+
+<script>
+
+const clanovi = {
+
+    "MATIJAG2014": {
+        ime: "Matija Gligorevic",
+        godiste: "2014",
+        program: "Program 2",
+        clanarina: "40 KM",
+        popust: "/",
+        zaUplatu: "40 KM",
+        avgust: "PLAĆENO",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+ "PAVLEP2016": {
+        ime: "Pavle Pavlovic",
+        godiste: "2016",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        avgust: "PLAĆENO",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+ "LAZARM2014": {
+        ime: "Lazar Micic",
+        godiste: "2014",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+ "DAVUDM2014": {
+        ime: "Davud Memic",
+        godiste: "2014",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+ "RASTKOS2015": {
+        ime: "Rastko Stevanovic",
+        godiste: "2015",
+        program: "Program 2",
+        clanarina: "40 KM",
+        popust: "/",
+        zaUplatu: "40 KM",
+        avgust: "PLAĆENO",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+ "GRABOVACL2014": {
+        ime: "Grabovac Lazar",
+        godiste: "2014",
+        program: "Program 2",
+        clanarina: "40 KM",
+        popust: "/",
+        zaUplatu: "40 KM",
+        avgust: "PLAĆENO",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "NIJE PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+"VIDAKZ2019": {
+        ime: "Vidak Zivkovic",
+        godiste: "2019",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        septembar: "PLAĆENO",
+        oktobar: "NIJE PLAĆENO",
+        novembar: "NIJE PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+"LUNAG2017": {
+        ime: "Luna Grabovac",
+        godiste: "2017",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        septembar: "PLAĆENO",
+        oktobar: "NIJE PLAĆENO",
+        novembar: "NIJE PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+"STRAHINJAJ2020": {
+        ime: "Strahinja Jagodic",
+        godiste: "2020",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+"DAMJANP2018": {
+        ime: "Damjan Petković",
+        godiste: "2018",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+"VELJKOD2022": {
+        ime: "Veljko Dimitrijevic",
+        godiste: "2022",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "NIJE PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+"BOGDANJ2013": {
+        ime: "Bogdan Jokic",
+        godiste: "2013",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        septembar: "PLAĆENO",
+        oktobar: "NIJE PLAĆENO",
+        novembar: "NIJE PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+"DUNJAI2018": {
+        ime: "Dunja Ilic",
+        godiste: "2018",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+"MARKOZ2012": {
+        ime: "Marko Zolotic",
+        godiste: "2012",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+"LAZARM2012": {
+        ime: "Lazar Milicevic",
+        godiste: "2012",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        septembar: "NIJE PLAĆENO",
+        oktobar: "NIJE PLAĆENO",
+        novembar: "NIJE PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+"KALINADJ2020": {
+        ime: "Kalina Djokic",
+        godiste: "2020",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+"BRANOT2016": {
+        ime: "Brano Tripunovic",
+        godiste: "2016",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+"ALEKSIJER2012": {
+        ime: "Aleksije Reljic",
+        godiste: "2012",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        septembar: "NIJE PLAĆENO",
+        oktobar: "NIJE PLAĆENO",
+        novembar: "NIJE PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+"DIMITRIJER2022": {
+        ime: "Dimitrije Rajic",
+        godiste: "2022",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+"MARKOP2014": {
+        ime: "Marko Pajic",
+        godiste: "2014",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+"DJORDJEM2017": {
+        ime: "Djordje Maric",
+        godiste: "2017",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        septembar: "PLAĆENO",
+        oktobar: "NIJE PLAĆENO",
+        novembar: "NIJE PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+"ZLATKOD2015": {
+        ime: "Zlatko Djuric",
+        godiste: "2015",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "NIJE PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+"MIHAJLOI2016": {
+        ime: "Mihajlo Ilic",
+        godiste: "2016",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+"VUKT2017": {
+        ime: "Vuk Trifunovic",
+        godiste: "2017",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+"UROSB2015": {
+        ime: "Uros Blagojevic",
+        godiste: "2015",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+"LUKAK2013": {
+        ime: "Luka Krsmanović",
+        godiste: "2013",
+        program: "Program 2",
+        clanarina: "40 KM",
+        popust: "/",
+        zaUplatu: "40 KM",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+"STEFANZ2016": {
+        ime: "Stefan Zivanovic",
+        godiste: "2016",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+"ПАВЛЕД2019": {
+        ime: "Pavle Dacic",
+        godiste: "2019",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+"ANDREJN2015": {
+        ime: "Andrej Nikolic",
+        godiste: "2015",
+        program: "Program 2",
+        clanarina: "40 KM",
+        popust: "/",
+        zaUplatu: "40 KM",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+"LUKAC2016": {
+        ime: "Luka Cvjetinovic",
+        godiste: "2016",
+        program: "Program 2",
+        clanarina: "40 KM",
+        popust: "/",
+        zaUplatu: "40 KM",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+"NINAC2015": {
+        ime: "Nina Cvjetinovic",
+        godiste: "2015",
+        program: "Program 2",
+        clanarina: "40 KM",
+        popust: "10 KM (drugo dete)",
+        zaUplatu: "30 KM",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+"PETARG2017": {
+        ime: "Petar Grujicic",
+        godiste: "2017",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+"IVANR2012": {
+        ime: "Ivan Radić",
+        godiste: "2012",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+"MILOSR2014": {
+        ime: "Miloš Radić",
+        godiste: "2014",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "10 KM (drugo dete)",
+        zaUplatu: "20 KM",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+    "KOSTAĆ2015": {
+        ime: "Kosta Ćetković",
+        godiste: "2015",
+        program: "Program 2",
+        clanarina: "40 KM",
+        popust: "/",
+        zaUplatu: "40 KM",
+        avgust: "PLAĆENO",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+ "UROSC2015": {
+        ime: "Uros Cvjetinovic",
+        godiste: "2015",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        avgust: "PLAĆENO",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+"MILOSM2014": {
+        ime: "Milos Mrakic",
+        godiste: "2014",
+        program: "Program 3",
+        clanarina: "50 KM",
+        popust: "/",
+        zaUplatu: "50 KM",
+        avgust: "PLAĆENO",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "NIJE PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+"VELJKOV2015": {
+        ime: "Veljko Vuksic",
+        godiste: "2015",
+        program: "Program 3",
+        clanarina: "50 KM",
+        popust: "/",
+        zaUplatu: "50 KM",
+        avgust: "PLAĆENO",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+"АЛЕКСЕЈК2015": {
+        ime: "Алексеј Крсмановић",
+        godiste: "2015",
+        program: "Program 3",
+        clanarina: "50 KM",
+        popust: "/",
+        zaUplatu: "50 KM",
+        avgust: "PLAĆENO",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+"STEFANA2014": {
+        ime: "Stefan Ateljevic",
+        godiste: "2014",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        avgust: "PLAĆENO",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+"NIKOLAP2016": {
+        ime: "Nikola Petrović",
+        godiste: "2016",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        avgust: "PLAĆENO",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+ "KRISTIANM2013": {
+        ime: "Kristian Mijatovic",
+        godiste: "2013",
+        program: "Program 2",
+        clanarina: "40 KM",
+        popust: "/",
+        zaUplatu: "40 KM",
+        avgust: "PLAĆENO",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+ "VIKTORM2015": {
+        ime: "Viktor Mijatovic",
+        godiste: "2015",
+        program: "Program 2",
+        clanarina: "40 KM",
+        popust: "10 KM (drugo dete)",
+        zaUplatu: "30 KM",
+        avgust: "PLAĆENO",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+   },
+
+"SUVADH2014": {
+        ime: "Suvad Huremovic",
+        godiste: "2014",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        novembar: "PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+   },
+
+ "DOSITEJL2015": {
+        ime: "Dositej Lazić",
+        godiste: "2015",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        avgust: "PLAĆENO",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+     },
+
+"NEMANJAG2015": {
+        ime: "Nemanja Gavrić",
+        godiste: "2015",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        avgust: "PLAĆENO",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "NIJE PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+     },
+
+"STRAHINJAR2014": {
+        ime: "Strahinja Radovic",
+        godiste: "2014",
+        program: "Program 3",
+        clanarina: "50 KM",
+        popust: "/",
+        zaUplatu: "50 KM",
+        avgust: "PLAĆENO",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+     },
+
+"DUSANR2014": {
+        ime: "Dusan Radovic",
+        godiste: "2014",
+        program: "Program 3",
+        clanarina: "50 KM",
+        popust: "10 KM (drugo dete)",
+        zaUplatu: "40 KM",
+        avgust: "PLAĆENO",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+     },
+
+ "VUKT2015": {
+        ime: "Vuk Trišić",
+        godiste: "2015",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        avgust: "PLAĆENO",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+     },
+
+"STEFANJ2015": {
+        ime: "Stefan Jovanovic",
+        godiste: "2015",
+        program: "Program 3",
+        clanarina: "50 KM",
+        popust: "/",
+        zaUplatu: "50 KM",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+"VELJKOS2017": {
+        ime: "Veljko Stevanovic",
+        godiste: "2017",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        septembar: "PLAĆENO",
+        oktobar: "NIJE PLAĆENO",
+        novembar: "NIJE PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+    },
+
+"TEODORJ2019": {
+        ime: "Teodor Jovanovic",
+        godiste: "2019",
+        program: "Program 3",
+        clanarina: "50 KM",
+        popust: "10 KM (drugo dete)",
+        zaUplatu: "40 KM",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+     },
+
+"VUKV2017": {
+        ime: "Vuk Varagic",
+        godiste: "2017",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        novembar: "PLAĆENO",
+        decembar: "PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+     },
+
+"PAVLEA2014": {
+        ime: "Pavle Andrić",
+        godiste: "2014",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        avgust: "PLAĆENO",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+     },
+
+"PETART2016": {
+        ime: "Petar Trifunovic",
+        godiste: "2016",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        novembar: "PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+     },
+
+ "NIKOLAJ2013": {
+        ime: "Nikola Jovanovic",
+        godiste: "2013",
+        program: "Program 2",
+        clanarina: "40 KM",
+        popust: "/",
+        zaUplatu: "40 KM",
+        avgust: "PLAĆENO",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+     },
+
+    "MATIJAĆ2018": {
+        ime: "Matija Ćetković",
+        godiste: "2018",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "10 KM (drugo dete)",
+        zaUplatu: "20 KM",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+     },
+
+ "MIHAJLOD2018": {
+        ime: "Mihajlo Davidovic",
+        godiste: "2018",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "PLAĆENO",
+        decembar: "PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+     },
+
+"NOVAKP2017": {
+        ime: "Novak Popovic",
+        godiste: "2017",
+        program: "Program 1",
+        clanarina: "30 KM",
+        popust: "/",
+        zaUplatu: "30 KM",
+        septembar: "PLAĆENO",
+        oktobar: "PLAĆENO",
+        novembar: "NIJE PLAĆENO",
+        decembar: "NIJE PLAĆENO",
+        januar: "NIJE PLAĆENO",
+        februar: "NIJE PLAĆENO",
+        mart: "NIJE PLAĆENO",
+        april: "NIJE PLAĆENO",
+        maj: "NIJE PLAĆENO",
+        jun: "NIJE PLAĆENO"
+     },
+
+};
+
+function prikaziPodatke(){
+
+    let sifra = document.getElementById("sifra").value.trim();
+
+    if(clanovi[sifra]){
+
+        let clan = clanovi[sifra];
+
+        document.getElementById("podaci").innerHTML = `
+    <h2>${clan.ime}</h2>
+
+    <p><strong>Godište:</strong> ${clan.godiste}</p>
+
+    <p><strong>Program:</strong> ${clan.program}</p>
+
+    <p><strong>Cena članarine:</strong> ${clan.clanarina}</p>
+
+    <p><strong>Popust:</strong> ${clan.popust}</p>
+
+    <p><strong>Za uplatu:</strong> <span style="color:#c8102e;font-weight:bold;">${clan.zaUplatu}</span></p>
+
+    <hr>
+
+
+
+    <h3>Pregled članarina</h3>
+
+   <p>Avgust:
+        <span style="color:${clan.avgust === 'PLAĆENO' ? 'green' : 'red'}; font-weight:bold;">
+            ${clan.avgust}
+        </span>
+    </p>
+
+    <p>Septembar:
+        <span style="color:${clan.septembar === 'PLAĆENO' ? 'green' : 'red'}; font-weight:bold;">
+            ${clan.septembar}
+        </span>
+    </p>
+
+    <p>Oktobar:
+        <span style="color:${clan.oktobar === 'PLAĆENO' ? 'green' : 'red'}; font-weight:bold;">
+            ${clan.oktobar}
+        </span>
+    </p>
+
+    <p>Novembar:
+        <span style="color:${clan.novembar === 'PLAĆENO' ? 'green' : 'red'}; font-weight:bold;">
+            ${clan.novembar}
+        </span>
+    </p>
+
+    <p>Decembar:
+        <span style="color:${clan.decembar === 'PLAĆENO' ? 'green' : 'red'}; font-weight:bold;">
+            ${clan.decembar}
+        </span>
+    </p>
+
+    <p>Januar:
+        <span style="color:${clan.januar === 'PLAĆENO' ? 'green' : 'red'}; font-weight:bold;">
+            ${clan.januar}
+        </span>
+    </p>
+
+    <p>Februar:
+        <span style="color:${clan.februar === 'PLAĆENO' ? 'green' : 'red'}; font-weight:bold;">
+            ${clan.februar}
+        </span>
+    </p>
+
+    <p>Mart:
+        <span style="color:${clan.mart === 'PLAĆENO' ? 'green' : 'red'}; font-weight:bold;">
+            ${clan.mart}
+        </span>
+    </p>
+
+    <p>April:
+        <span style="color:${clan.april === 'PLAĆENO' ? 'green' : 'red'}; font-weight:bold;">
+            ${clan.april}
+        </span>
+    </p>
+
+    <p>Maj:
+        <span style="color:${clan.maj === 'PLAĆENO' ? 'green' : 'red'}; font-weight:bold;">
+            ${clan.maj}
+        </span>
+    </p>
+
+    <p>Jun:
+        <span style="color:${clan.jun === 'PLAĆENO' ? 'green' : 'red'}; font-weight:bold;">
+            ${clan.jun}
+        </span>
+    </p>
+`;
+        document.getElementById("podaci").style.display = "block";
+
+    }else{
+
+        alert("Šifra nije pronađena. Proverite unos i pokušajte ponovo.");
+
+    }
+
+}
+
+function prikaziFormuZaSifru(){
+
+    document.getElementById("vratiSifru").style.display="block";
+
+}
+
+function normalizujTekst(tekst){
+
+    return tekst
+        .toLowerCase()
+        .trim()
+
+        // ćirilica → latinica
+        .replace(/љ/g,"lj")
+        .replace(/њ/g,"nj")
+        .replace(/џ/g,"dz")
+
+        .replace(/а/g,"a")
+        .replace(/б/g,"b")
+        .replace(/в/g,"v")
+        .replace(/г/g,"g")
+        .replace(/д/g,"d")
+        .replace(/ђ/g,"dj")
+        .replace(/е/g,"e")
+        .replace(/ж/g,"z")
+        .replace(/з/g,"z")
+        .replace(/и/g,"i")
+        .replace(/ј/g,"j")
+        .replace(/к/g,"k")
+        .replace(/л/g,"l")
+        .replace(/м/g,"m")
+        .replace(/н/g,"n")
+        .replace(/о/g,"o")
+        .replace(/п/g,"p")
+        .replace(/р/g,"r")
+        .replace(/с/g,"s")
+        .replace(/т/g,"t")
+        .replace(/ћ/g,"c")
+        .replace(/у/g,"u")
+        .replace(/ф/g,"f")
+        .replace(/х/g,"h")
+        .replace(/ц/g,"c")
+        .replace(/ч/g,"c")
+        .replace(/ш/g,"s")
+
+        // latinica sa kvačicama
+        .replace(/č/g,"c")
+        .replace(/ć/g,"c")
+        .replace(/š/g,"s")
+        .replace(/ž/g,"z")
+        .replace(/đ/g,"dj");
+}
+
+
+function pronadjiSifru(){
+
+    let ime = normalizujTekst(
+        document.getElementById("imeDeteta").value
+    );
+
+    let godiste = document.getElementById("godisteDeteta").value.trim();
+
+    let pronadjena = false;
+
+    for(let sifra in clanovi){
+
+        let clan = clanovi[sifra];
+
+        if(
+            normalizujTekst(clan.ime) === ime &&
+            clan.godiste === godiste
+        ){
+
+            document.body.insertAdjacentHTML("beforeend",`
+
+<div id="popupSifra" style="
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.75);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:99999;
+">
+
+<div style="
+background:white;
+padding:35px;
+border-radius:20px;
+text-align:center;
+width:380px;
+max-width:90%;
+box-shadow:0 15px 40px rgba(0,0,0,.35);
+">
+
+<h2 style="color:#c8102e;">
+🔑 Vaša šifra
+</h2>
+
+<h1 id="tekstSifre"
+style="
+color:#c8102e;
+font-size:32px;
+margin:20px 0;
+letter-spacing:2px;
+">
+${sifra}
+</h1>
+
+<button
+onclick="kopirajSifru(this)"
+style="
+padding:12px 30px;
+background:#c8102e;
+color:white;
+border:none;
+border-radius:50px;
+font-size:16px;
+cursor:pointer;
+margin-bottom:15px;
+">
+📋 Kopiraj šifru
+</button>
+
+<br><br>
+
+<button
+onclick="zatvoriPopupSifra()"
+style="
+padding:10px 30px;
+background:#555;
+color:white;
+border:none;
+border-radius:50px;
+font-size:15px;
+cursor:pointer;
+">
+Zatvori
+</button>
+
+</div>
+</div>
+
+`);
+
+            pronadjena = true;
+            break;
+        }
+    }
+
+    if(!pronadjena){
+        alert("Nismo pronašli člana sa tim podacima.");
+    }
+}
+
+function kopirajSifru(dugme){
+
+    const sifra = document.getElementById("tekstSifre").innerText;
+
+    navigator.clipboard.writeText(sifra).then(function(){
+
+        dugme.innerHTML = "✅ Kopirano!";
+
+        setTimeout(function(){
+            dugme.innerHTML = "📋 Kopiraj šifru";
+        },2000);
+
+    }).catch(function(){
+        alert("Kopiranje nije uspelo.");
+    });
+
+}
+
+function zatvoriPopupSifra(){
+
+    document.getElementById("popupSifra").remove();
+
+}
+
+</script>
