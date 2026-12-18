@@ -1104,6 +1104,80 @@ body.dark-mode .quick-icon{background:#3a202b}
     .quick-action small{font-size:10px}
 }
 
+
+/* ===== NOVA POČETNA KONTROLNA TABLA ===== */
+.dashboard-intro{margin-bottom:14px}
+.dashboard-intro h2{font-size:22px;font-weight:900}
+.mini-dashboard{
+ display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0 16px
+}
+.mini-stat{
+ min-width:0;min-height:112px;padding:12px 13px;border:1px solid var(--tempo-border);
+ border-radius:13px;background:var(--tempo-card);box-shadow:0 3px 12px rgba(15,23,42,.045);
+ display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:5px
+}
+.mini-stat-icon{font-size:17px;line-height:1}
+.mini-stat-label{font-size:10px;line-height:1.25;font-weight:800;letter-spacing:.25px;color:var(--tempo-muted);text-transform:uppercase}
+.mini-stat strong{font-size:clamp(17px,2vw,23px);font-weight:900;line-height:1.15;overflow-wrap:anywhere}
+.mini-stat small{font-size:9px;line-height:1.25;color:var(--tempo-muted)}
+.home-search-panel,.home-list-card{
+ background:var(--tempo-card);border:1px solid var(--tempo-border);border-radius:15px;
+ padding:16px;box-shadow:0 3px 14px rgba(15,23,42,.045)
+}
+.home-search-panel{margin-bottom:14px;position:relative;z-index:5}
+.home-search-panel>label{display:block;font-size:11px;font-weight:900;letter-spacing:.5px;margin-bottom:8px}
+.home-search-wrap{height:46px;display:flex;align-items:center;gap:9px;padding:0 12px;border:1px solid var(--tempo-border);border-radius:10px;background:var(--tempo-soft)}
+.home-search-wrap>span{font-size:24px;color:var(--tempo-muted)}
+.home-search-wrap input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--tempo-text);font-size:14px}
+.home-search-wrap button{border:0;background:transparent;color:var(--tempo-muted);font-size:23px}
+.home-search-hint{font-size:11px;color:var(--tempo-muted);margin-top:7px}
+.home-search-results{display:grid;gap:5px;margin-top:7px}
+.home-search-result{width:100%;display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--tempo-border);border-radius:10px;background:var(--tempo-card);color:var(--tempo-text);text-align:left}
+.home-search-result:hover,.roster-member:hover{border-color:#c8102e;background:var(--tempo-soft)}
+.search-result-avatar{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;background:#c8102e;color:white;font-size:11px;font-weight:900}
+.search-result-main{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.search-result-main strong{font-size:13px}
+.search-result-main small{font-size:10px;color:var(--tempo-muted)}
+.search-result-status{font-size:9px;font-weight:900;white-space:nowrap}
+.search-result-status.is-paid{color:#16a34a}.search-result-status.is-unpaid{color:#dc2626}.search-result-status.is-pause{color:#b77900}
+.search-no-results,.home-empty{padding:13px;color:var(--tempo-muted);font-size:12px;text-align:center}
+.home-lists-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:13px;margin-bottom:15px}
+.home-section-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.home-section-heading h3{font-size:16px;font-weight:900}
+.home-section-heading p{font-size:10px;color:var(--tempo-muted);margin-top:2px}
+.home-count{padding:5px 8px;border-radius:20px;background:var(--tempo-soft);color:var(--tempo-muted);font-size:10px;font-weight:800;white-space:nowrap}
+.home-groups-list{display:grid;gap:9px}
+.group-block{border:1px solid var(--tempo-border);border-radius:11px;overflow:hidden}
+.group-block-title{display:flex;justify-content:space-between;gap:8px;padding:9px 11px;background:var(--tempo-soft);font-size:12px}
+.group-block-title span{font-size:10px;color:var(--tempo-muted)}
+.group-block ol,.competition-roster{list-style:none;margin:0;padding:4px 8px}
+.group-block li,.competition-roster li{margin:0}
+.roster-member{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 7px;border:1px solid transparent;border-radius:7px;background:transparent;color:var(--tempo-text);text-align:left}
+.roster-member span{font-size:11px;font-weight:700}.roster-member .roster-number{width:20px;flex:0 0 20px;color:var(--tempo-muted);font-size:10px}.roster-member .roster-name{flex:1}
+.roster-member small{font-size:9px;color:var(--tempo-muted);white-space:nowrap}
+.competition-card{border-top:3px solid var(--tempo-red)}
+.home-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:15px 0}
+.home-shortcuts .quick-action{aspect-ratio:1/1;min-height:0;padding:13px 9px;border-radius:13px;gap:7px;align-items:center;justify-content:center;text-align:center}
+.home-shortcuts .quick-icon{width:42px;height:42px;border-radius:12px;font-size:22px}
+.home-shortcuts .quick-action strong{font-size:10px;line-height:1.25}
+.legacy-stats{display:none}
+#dugovanjaObavestenja{margin-top:12px}
+body.dark-mode .mini-stat,body.dark-mode .home-search-panel,body.dark-mode .home-list-card{background:var(--tempo-card);color:var(--tempo-text);border-color:var(--tempo-border)}
+body.dark-mode .home-search-wrap{background:var(--tempo-soft);border-color:var(--tempo-border)}
+body.dark-mode .home-search-wrap input{color:var(--tempo-text)}
+body.dark-mode .home-search-result{background:var(--tempo-card);color:var(--tempo-text);border-color:var(--tempo-border)}
+body.dark-mode .group-block-title,body.dark-mode .home-count{background:var(--tempo-soft)}
+@media(max-width:950px){.mini-dashboard{grid-template-columns:repeat(3,minmax(0,1fr))}.home-lists-grid{grid-template-columns:1fr}}
+@media(max-width:600px){
+ .mini-dashboard{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .mini-stat{min-height:100px;padding:10px}
+ .mini-stat strong{font-size:19px}
+ .home-search-panel,.home-list-card{padding:12px}
+ .home-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .home-shortcuts .quick-action{padding:10px 7px}
+ .search-result-status{font-size:8px}
+}
+
 </style>
 
 </head>
@@ -1175,51 +1249,55 @@ body.dark-mode .quick-icon{background:#3a202b}
 <main>
 
     <div id="tempoHomeDashboard" class="tempo-home-dashboard">
-    <section class="dashboard-intro">
-        <div>
+        <section class="dashboard-intro">
+            <div>
+                <h2>Pregled kluba</h2>
+                <p>Brzi pregled članstva, naplate i prisustva — KK Tempo Bratunac</p>
+            </div>
+        </section>
+
+        <section class="mini-dashboard" aria-label="Pokazatelji kluba">
+            <div class="mini-stat"><span class="mini-stat-icon">👥</span><span class="mini-stat-label">Ukupan broj članova</span><strong id="homeMemberCount">0</strong></div>
+            <div class="mini-stat"><span class="mini-stat-icon">🏀</span><span class="mini-stat-label">Prisustvo ovog meseca</span><strong id="homeAttendance">0%</strong><small id="homeAttendanceMeta">Nema evidentiranih treninga</small></div>
+            <div class="mini-stat"><span class="mini-stat-icon">📋</span><span class="mini-stat-label">Mesečna potraživanja</span><strong id="homeReceivables">0 KM</strong></div>
+            <div class="mini-stat"><span class="mini-stat-icon">✅</span><span class="mini-stat-label">Naplaćeno</span><strong id="homeCollected">0 KM</strong></div>
+            <div class="mini-stat"><span class="mini-stat-icon">⚠️</span><span class="mini-stat-label">Ukupno dugovanje</span><strong id="homeDebt">0 KM</strong></div>
+        </section>
+
+        <section class="home-search-panel">
+            <label for="homeMemberSearch">PRETRAGA ČLANOVA</label>
+            <div class="home-search-wrap">
+                <span>⌕</span>
+                <input id="homeMemberSearch" type="search" autocomplete="off"
+                    placeholder="Pretraga po imenu, prezimenu, grupi ili šifri">
+                <button id="clearHomeSearch" type="button" aria-label="Obriši pretragu">×</button>
+            </div>
+            <div id="homeSearchResults" class="home-search-results" aria-live="polite"></div>
+            <p class="home-search-hint">Izaberi člana iz rezultata da otvoriš njegove podatke, status članarine i dugovanje.</p>
+        </section>
+
+        <section class="home-lists-grid">
+            <div class="home-list-card">
+                <div class="home-section-heading"><div><h3>Grupe</h3><p>Članovi raspoređeni po grupama</p></div><span id="homeGroupCount" class="home-count">0 grupa</span></div>
+                <div id="homeGroupsList" class="home-groups-list"></div>
+            </div>
+            <div class="home-list-card competition-card">
+                <div class="home-section-heading"><div><h3>Takmičenja</h3><p>Takmičarska grupa</p></div><span id="homeCompetitionCount" class="home-count">0 članova</span></div>
+                <div id="homeCompetitionList" class="home-groups-list"></div>
+            </div>
+        </section>
+
+        <section class="home-shortcuts" aria-label="Prečice portala">
+            <button class="quick-action" id="shortcutMembers" type="button"><span class="quick-icon">👥</span><strong>ČLANOVI</strong></button>
+            <button class="quick-action" id="shortcutPayments" type="button"><span class="quick-icon">🧾</span><strong>POSLEDNJIH 10 UPLATA</strong></button>
+            <a class="quick-action" href="evidencija.html" style="text-decoration:none"><span class="quick-icon">📝</span><strong>EVIDENCIJA TRENINGA</strong></a>
+            <a class="quick-action" href="finansije.html" style="text-decoration:none"><span class="quick-icon">📈</span><strong>FINANSIJE</strong></a>
+        </section>
+
+        <div class="legacy-stats" aria-hidden="true">
+            <span id="statMembers">0</span><span id="statPaid">0 KM</span><span id="statDebt">0 KM</span>
         </div>
-    </section>
-
-    <section class="quick-actions" aria-label="Brze prečice">
-        <button class="quick-action" id="shortcutMembers" type="button">
-            <span class="quick-icon">👥</span>
-            <strong>ČLANOVI</strong>
-        </button>
-        <button class="quick-action" id="shortcutPayments" type="button">
-            <span class="quick-icon">🧾</span>
-            <strong>POSLEDNJIH 10 UPLATA</strong>
-        </button>
-        <a class="quick-action" href="evidencija.html" style="text-decoration:none">
-            <span class="quick-icon">📝</span>
-            <strong>EVIDENCIJA TRENINGA</strong>
-        </a>
-        <a class="quick-action" href="finansije.html" style="text-decoration:none">
-            <span class="quick-icon">📈</span>
-            <strong>FINANSIJE</strong>
-        </a>
-    </section>
-
-    <!-- =========================
-         POČETNE STATISTIKE
-    ========================== -->
-
-    <section class="stats">
-        <div class="stat">
-            <div class="stat-label">Ukupno članova</div>
-            <div class="stat-value" id="statMembers">0</div>
-        </div>
-
-        <div class="stat">
-            <div class="stat-label">Naplaćeno ovog meseca</div>
-            <div class="stat-value" id="statPaid">0 KM</div>
-        </div>
-
-        <div class="stat">
-            <div class="stat-label">Ukupan dug</div>
-            <div class="stat-value" id="statDebt">0 KM</div>
-            <div id="dugovanjaObavestenja" class="dugovanja-obavestenja"></div>
-        </div>
-    </section>
+        <div id="dugovanjaObavestenja" class="dugovanja-obavestenja"></div>
     </div>
 
 
@@ -1257,7 +1335,7 @@ body.dark-mode .quick-icon{background:#3a202b}
                 <div class="search">
                     <input id="search"
                            type="text"
-                           placeholder="Pretraži člana po imenu ili šifri...">
+                           placeholder="Pretraga po imenu, prezimenu, grupi ili šifri">
                 </div>
 
                 <select id="monthSelect" class="month-select"></select>
@@ -1925,31 +2003,121 @@ function getCurrentMonthKey(){
 
 function renderStats(){
     const month = getCurrentMonthKey();
-
     let paid = 0;
     let debt = 0;
+    let receivables = 0;
 
     Object.values(members).forEach(member => {
-
+        const price = Number(member.price) || 0;
+        receivables += price;
         debt += getTotalDebt(member);
-
         const record = getMonthStatus(member, month);
+        if(record.status === "paid") paid += price;
+    });
 
-        if(record.status === "paid"){
-            paid += Number(member.price) || 0;
+    const totalMembers = Object.keys(members).length;
+    document.getElementById("statMembers").textContent = totalMembers;
+    document.getElementById("statPaid").textContent = formatMoney(paid);
+    document.getElementById("statDebt").textContent = formatMoney(debt);
+
+    const setText = (id, value) => {
+        const el = document.getElementById(id);
+        if(el) el.textContent = value;
+    };
+    setText("homeMemberCount", totalMembers);
+    setText("homeReceivables", formatMoney(receivables));
+    setText("homeCollected", formatMoney(paid));
+    setText("homeDebt", formatMoney(debt));
+
+    renderHomeAttendance();
+    renderHomeGroups();
+    renderObavestenjaDugovanja();
+}
+
+function renderHomeAttendance(){
+    const month = getCurrentMonthKey();
+    let archive = [];
+    try {
+        archive = JSON.parse(localStorage.getItem("listaEvidencija") || "[]");
+        if(!Array.isArray(archive)) archive = [];
+    } catch(error) {
+        archive = [];
+    }
+
+    let present = 0;
+    let absent = 0;
+    const monthGroups = new Set();
+    archive.forEach(item => {
+        if(!item || !item.datum || !String(item.datum).startsWith(month)) return;
+        monthGroups.add(item.grupa);
+        const key = "evidencija_" + item.grupa + "_" + item.datum;
+        try {
+            const attendance = JSON.parse(localStorage.getItem(key) || "null");
+            if(!attendance || typeof attendance !== "object") return;
+            Object.values(attendance).forEach(status => {
+                if(status === "Prisutan") present++;
+                else if(status === "Nije prisutan") absent++;
+            });
+        } catch(error) {}
+    });
+
+    const total = present + absent;
+    const percentage = total ? Math.round((present / total) * 100) : 0;
+    const value = document.getElementById("homeAttendance");
+    const meta = document.getElementById("homeAttendanceMeta");
+    if(value) value.textContent = percentage + "%";
+    if(meta) meta.textContent = total
+        ? present + " dolazaka od " + total + " evidentiranih dolazaka/izostanaka • " + monthGroups.size + " grupe"
+        : "Nema evidentiranih treninga ovog meseca";
+}
+
+function isCompetitionProgram(program){
+    return /takmi[cč]arsk|takmi[cč]ari|competition|competitive/i.test(String(program || ""));
+}
+
+function renderHomeGroups(){
+    const regular = {};
+    const competition = [];
+
+    Object.entries(members).forEach(([id, member]) => {
+        const program = String(member.program || "Neraspoređeni").trim() || "Neraspoređeni";
+        const item = {id, member};
+        if(isCompetitionProgram(program)) competition.push(item);
+        else {
+            if(!regular[program]) regular[program] = [];
+            regular[program].push(item);
         }
     });
 
-    document.getElementById("statMembers").textContent =
-        Object.keys(members).length;
+    const groupNames = Object.keys(regular).sort((a,b) => a.localeCompare(b, "sr"));
+    const groupsContainer = document.getElementById("homeGroupsList");
+    const compContainer = document.getElementById("homeCompetitionList");
+    const groupCount = document.getElementById("homeGroupCount");
+    const compCount = document.getElementById("homeCompetitionCount");
 
-    document.getElementById("statPaid").textContent =
-        formatMoney(paid);
+    if(groupCount) groupCount.textContent = groupNames.length + (groupNames.length === 1 ? " grupa" : " grupe");
+    if(compCount) compCount.textContent = competition.length + " članova";
 
-    document.getElementById("statDebt").textContent =
-        formatMoney(debt);
+    if(groupsContainer){
+        groupsContainer.innerHTML = groupNames.length ? groupNames.map(group => {
+            const list = regular[group].sort((a,b) =>
+                String(a.member.name || "").localeCompare(String(b.member.name || ""), "sr")
+            );
+            return `<div class="group-block">
+                <div class="group-block-title"><strong>${escapeHTML(group)}</strong><span>${list.length} članova</span></div>
+                <ol>${list.map(({id,member}, index) => `<li><button type="button" class="roster-member" data-member-id="${escapeHTML(id)}"><span class="roster-number">${index + 1}.</span><span class="roster-name">${escapeHTML(member.name || "-")}</span><small>Šifra: ${escapeHTML(id)}</small></button></li>`).join("")}</ol>
+            </div>`;
+        }).join("") : `<div class="home-empty">Još nema unetih grupa ili članova.</div>`;
+    }
 
-    renderObavestenjaDugovanja();
+    if(compContainer){
+        const sorted = competition.sort((a,b) =>
+            String(a.member.name || "").localeCompare(String(b.member.name || ""), "sr")
+        );
+        compContainer.innerHTML = sorted.length
+            ? `<ol class="competition-roster">${sorted.map(({id,member}, index) => `<li><button type="button" class="roster-member" data-member-id="${escapeHTML(id)}"><span class="roster-number">${index + 1}.</span><span class="roster-name">${escapeHTML(member.name || "-")}</span><small>Šifra: ${escapeHTML(id)}</small></button></li>`).join("")}</ol>`
+            : `<div class="home-empty">Nema članova označenih kao takmičarska grupa. Unesi „Takmičarska grupa“ u polje grupe kod članova.</div>`;
+    }
 }
 
 function renderObavestenjaDugovanja(){
@@ -3725,6 +3893,65 @@ function uppercaseInput(id){
 
 uppercaseInput("newMemberName");
 uppercaseInput("newMemberProgram");
+
+/* PRETRAGA NA POČETNOJ STRANI — PREDLOZI ČLANOVA */
+function normalizeSearchText(value){
+    return String(value || "").toLocaleLowerCase("sr").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+}
+
+function renderHomeSearch(){
+    const input = document.getElementById("homeMemberSearch");
+    const results = document.getElementById("homeSearchResults");
+    if(!input || !results) return;
+    const query = normalizeSearchText(input.value.trim());
+    results.innerHTML = "";
+    if(query.length < 2) return;
+
+    const matches = Object.entries(members).filter(([id, member]) => {
+        const haystack = normalizeSearchText([
+            member.name, member.program, id
+        ].join(" "));
+        return haystack.includes(query);
+    }).sort((a,b) =>
+        String(a[1].name || "").localeCompare(String(b[1].name || ""), "sr")
+    ).slice(0,12);
+
+    if(!matches.length){
+        results.innerHTML = `<div class="search-no-results">Nije pronađen član.</div>`;
+        return;
+    }
+
+    results.innerHTML = matches.map(([id, member]) => {
+        const status = getMonthStatus(member, getCurrentMonthKey()).status;
+        const statusText = status === "paid" ? "PLAĆENO" : status === "pause" ? "PAUZA" : "NIJE PLAĆENO";
+        return `<button type="button" class="home-search-result" data-member-id="${escapeHTML(id)}">
+            <span class="search-result-avatar">${escapeHTML(getInitials(member.name))}</span>
+            <span class="search-result-main"><strong>${escapeHTML(member.name || "-")}</strong><small>${escapeHTML(member.program || "Bez grupe")} • Šifra: ${escapeHTML(id)}</small></span>
+            <span class="search-result-status ${status === "paid" ? "is-paid" : status === "pause" ? "is-pause" : "is-unpaid"}">${statusText}</span>
+        </button>`;
+    }).join("");
+}
+
+document.getElementById("homeMemberSearch").addEventListener("input", renderHomeSearch);
+document.getElementById("clearHomeSearch").addEventListener("click", function(){
+    document.getElementById("homeMemberSearch").value = "";
+    document.getElementById("homeSearchResults").innerHTML = "";
+    document.getElementById("homeMemberSearch").focus();
+});
+document.getElementById("homeSearchResults").addEventListener("click", function(event){
+    const button = event.target.closest("[data-member-id]");
+    if(!button) return;
+    openMemberDetails(button.dataset.memberId);
+    document.getElementById("homeSearchResults").innerHTML = "";
+});
+document.getElementById("homeGroupsList").addEventListener("click", function(event){
+    const button = event.target.closest("[data-member-id]");
+    if(button) openMemberDetails(button.dataset.memberId);
+});
+document.getElementById("homeCompetitionList").addEventListener("click", function(event){
+    const button = event.target.closest("[data-member-id]");
+    if(button) openMemberDetails(button.dataset.memberId);
+});
 
 /* START */
 loadData();
