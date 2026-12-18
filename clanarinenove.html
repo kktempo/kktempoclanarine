@@ -1180,6 +1180,26 @@ body.dark-mode .group-block-title,body.dark-mode .home-count{background:var(--te
 
 </style>
 
+
+<style>
+/* ŠESTI KVADRATIĆ: GRUPE I TAKMIČENJA + POPUP */
+.mini-dashboard{grid-template-columns:repeat(6,minmax(0,1fr))}
+.mini-stat-action{font:inherit;text-align:left;cursor:pointer;color:var(--tempo-text)}
+.mini-stat-action:hover{border-color:var(--tempo-red);transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,.10)}
+.mini-stat-action strong{font-size:14px;color:var(--tempo-red);letter-spacing:.2px}
+.home-groups-modal{max-width:900px}
+.home-lists-grid-modal{display:grid;grid-template-columns:1.2fr 1fr;gap:13px}
+.home-lists-grid-modal .home-list-card{min-width:0}
+#homeGroupsModal .modal-body{max-height:calc(92vh - 76px);overflow:auto}
+body.dark-mode .mini-stat-action strong{color:#ff8297}
+@media(max-width:1050px){.mini-dashboard{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){
+ .mini-dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .home-lists-grid-modal{grid-template-columns:1fr}
+ .home-groups-modal{max-width:560px}
+}
+</style>
+
 </head>
 
 <body>
@@ -1257,11 +1277,14 @@ body.dark-mode .group-block-title,body.dark-mode .home-count{background:var(--te
         </section>
 
         <section class="mini-dashboard" aria-label="Pokazatelji kluba">
-            <div class="mini-stat"><span class="mini-stat-icon">👥</span><span class="mini-stat-label">Ukupan broj članova</span><strong id="homeMemberCount">0</strong></div>
-            <div class="mini-stat"><span class="mini-stat-icon">🏀</span><span class="mini-stat-label">Prisustvo ovog meseca</span><strong id="homeAttendance">0%</strong><small id="homeAttendanceMeta">Nema evidentiranih treninga</small></div>
-            <div class="mini-stat"><span class="mini-stat-icon">📋</span><span class="mini-stat-label">Mesečna potraživanja</span><strong id="homeReceivables">0 KM</strong></div>
-            <div class="mini-stat"><span class="mini-stat-icon">✅</span><span class="mini-stat-label">Naplaćeno</span><strong id="homeCollected">0 KM</strong></div>
-            <div class="mini-stat"><span class="mini-stat-icon">⚠️</span><span class="mini-stat-label">Ukupno dugovanje</span><strong id="homeDebt">0 KM</strong></div>
+            <div class="mini-stat"><span class="mini-stat-icon"></span><span class="mini-stat-label">Ukupan broj članova</span><strong id="homeMemberCount">0</strong></div>
+            <div class="mini-stat"><span class="mini-stat-icon"></span><span class="mini-stat-label">Prisustvo ovog meseca</span><strong id="homeAttendance">0%</strong><small id="homeAttendanceMeta">Nema evidentiranih treninga</small></div>
+            <div class="mini-stat"><span class="mini-stat-icon"></span><span class="mini-stat-label">Mesečna potraživanja</span><strong id="homeReceivables">0 KM</strong></div>
+            <div class="mini-stat"><span class="mini-stat-icon"></span><span class="mini-stat-label">Naplaćeno</span><strong id="homeCollected">0 KM</strong></div>
+            <div class="mini-stat"><span class="mini-stat-icon"></span><span class="mini-stat-label">Ukupno dugovanje</span><strong id="homeDebt">0 KM</strong></div>
+            <button class="mini-stat mini-stat-action" id="openGroupsModal" type="button" aria-haspopup="dialog" aria-controls="homeGroupsModal">
+                <span class="mini-stat-icon"></span><span class="mini-stat-label">Grupe i takmičenja</span><strong></strong><small>Pregled članova po grupama</small>
+            </button>
         </section>
 
         <section class="home-search-panel">
@@ -1276,16 +1299,7 @@ body.dark-mode .group-block-title,body.dark-mode .home-count{background:var(--te
             <p class="home-search-hint">Izaberi člana iz rezultata da otvoriš njegove podatke, status članarine i dugovanje.</p>
         </section>
 
-        <section class="home-lists-grid">
-            <div class="home-list-card">
-                <div class="home-section-heading"><div><h3>Grupe</h3><p>Članovi raspoređeni po grupama</p></div><span id="homeGroupCount" class="home-count">0 grupa</span></div>
-                <div id="homeGroupsList" class="home-groups-list"></div>
-            </div>
-            <div class="home-list-card competition-card">
-                <div class="home-section-heading"><div><h3>Takmičenja</h3><p>Takmičarska grupa</p></div><span id="homeCompetitionCount" class="home-count">0 članova</span></div>
-                <div id="homeCompetitionList" class="home-groups-list"></div>
-            </div>
-        </section>
+
 
         <section class="home-shortcuts" aria-label="Prečice portala">
             <button class="quick-action" id="shortcutMembers" type="button"><span class="quick-icon">👥</span><strong>ČLANOVI</strong></button>
@@ -1300,6 +1314,27 @@ body.dark-mode .group-block-title,body.dark-mode .home-count{background:var(--te
         <div id="dugovanjaObavestenja" class="dugovanja-obavestenja"></div>
     </div>
 
+    <!-- POPUP: GRUPE I TAKMIČENJA -->
+    <div class="modal-overlay" id="homeGroupsModal" role="dialog" aria-modal="true" aria-labelledby="homeGroupsModalTitle">
+        <div class="modal home-groups-modal">
+            <div class="modal-header">
+                <h2 id="homeGroupsModalTitle">Grupe i takmičenja</h2>
+                <button class="close" id="closeHomeGroupsModal" type="button" aria-label="Zatvori">×</button>
+            </div>
+            <div class="modal-body">
+                <section class="home-lists-grid home-lists-grid-modal">
+                    <div class="home-list-card">
+                        <div class="home-section-heading"><div><h3>Grupe</h3><p>Članovi raspoređeni po grupama</p></div><span id="homeGroupCount" class="home-count">0 grupa</span></div>
+                        <div id="homeGroupsList" class="home-groups-list"></div>
+                    </div>
+                    <div class="home-list-card competition-card">
+                        <div class="home-section-heading"><div><h3>Takmičenja</h3><p>Takmičarska grupa</p></div><span id="homeCompetitionCount" class="home-count">0 članova</span></div>
+                        <div id="homeCompetitionList" class="home-groups-list"></div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
 
     <button type="button" id="tempoHomeButton" class="tempo-home-button" style="display:none">
         ← POČETNA STRANA
@@ -3873,6 +3908,7 @@ document.addEventListener("keydown", function(event){
         closeNewMemberModal();
         closeDetails();
         closeHistory();
+        closeHomeGroupsModal();
     }
 });
 
@@ -3946,11 +3982,34 @@ document.getElementById("homeSearchResults").addEventListener("click", function(
 });
 document.getElementById("homeGroupsList").addEventListener("click", function(event){
     const button = event.target.closest("[data-member-id]");
-    if(button) openMemberDetails(button.dataset.memberId);
+    if(button){
+        closeHomeGroupsModal();
+        openMemberDetails(button.dataset.memberId);
+    }
 });
 document.getElementById("homeCompetitionList").addEventListener("click", function(event){
     const button = event.target.closest("[data-member-id]");
-    if(button) openMemberDetails(button.dataset.memberId);
+    if(button){
+        closeHomeGroupsModal();
+        openMemberDetails(button.dataset.memberId);
+    }
+});
+
+/* POPUP GRUPE I TAKMIČENJA */
+const homeGroupsModal = document.getElementById("homeGroupsModal");
+function openHomeGroupsModal(){
+    renderHomeGroups();
+    homeGroupsModal.classList.add("active");
+    document.body.style.overflow = "hidden";
+}
+function closeHomeGroupsModal(){
+    homeGroupsModal.classList.remove("active");
+    document.body.style.overflow = "";
+}
+document.getElementById("openGroupsModal").addEventListener("click", openHomeGroupsModal);
+document.getElementById("closeHomeGroupsModal").addEventListener("click", closeHomeGroupsModal);
+homeGroupsModal.addEventListener("click", function(event){
+    if(event.target === homeGroupsModal) closeHomeGroupsModal();
 });
 
 /* START */
