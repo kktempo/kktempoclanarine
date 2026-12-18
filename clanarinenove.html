@@ -1198,6 +1198,26 @@ body.dark-mode .mini-stat-action strong{color:#ff8297}
  .home-lists-grid-modal{grid-template-columns:1fr}
  .home-groups-modal{max-width:560px}
 }
+
+/* UPRAVLJANJE TAKMIČARSKIM GRUPAMA */
+.competition-management{display:grid;gap:9px;margin:12px 0 14px;padding:12px;border:1px solid var(--tempo-border);border-radius:11px;background:var(--tempo-soft)}
+.competition-add-row,.competition-assign-row{display:grid;grid-template-columns:1fr auto;gap:8px}
+.competition-assign-row{grid-template-columns:1fr 1fr auto}
+.competition-management input,.competition-management select{width:100%;min-width:0;height:42px;padding:0 10px;border:1px solid var(--tempo-border);border-radius:8px;background:var(--tempo-card);color:var(--tempo-text);outline:none}
+.competition-management .btn{min-height:42px;padding:8px 11px;font-size:10px;white-space:nowrap}
+.competition-help{font-size:10px;line-height:1.4;color:var(--tempo-muted)}
+.competition-team{border:1px solid var(--tempo-border);border-radius:10px;overflow:hidden;margin-bottom:9px}
+.competition-team-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;background:var(--tempo-soft)}
+.competition-team-heading strong{font-size:12px}
+.competition-team-heading small{font-size:10px;color:var(--tempo-muted)}
+.competition-team-actions{display:flex;gap:5px}
+.competition-team-actions button,.competition-remove-member{border:0;border-radius:6px;padding:5px 7px;font-size:10px;font-weight:800;background:#fee2e2;color:#b91c1c}
+.competition-remove-member{background:transparent;color:#c8102e}
+.competition-member-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 9px;border-top:1px solid var(--tempo-border)}
+.competition-member-row .roster-member{flex:1}
+@media(max-width:650px){.competition-add-row,.competition-assign-row{grid-template-columns:1fr}.competition-management .btn{width:100%}}
+body.dark-mode .competition-management{background:var(--tempo-soft);border-color:var(--tempo-border)}
+body.dark-mode .competition-management input,body.dark-mode .competition-management select{background:#0d1727;color:var(--tempo-text);border-color:var(--tempo-border)}
 </style>
 
 </head>
@@ -1329,6 +1349,34 @@ body.dark-mode .mini-stat-action strong{color:#ff8297}
                     </div>
                     <div class="home-list-card competition-card">
                         <div class="home-section-heading"><div><h3>Takmičenja</h3><p>Takmičarska grupa</p></div><span id="homeCompetitionCount" class="home-count">0 članova</span></div>
+                        <div class="competition-management">
+                            <div class="competition-add-row">
+                                <input id="newCompetitionGroupName" type="text" placeholder="Naziv takmičarske grupe">
+                                <button type="button" id="addCompetitionGroupButton" class="btn btn-save">＋ DODAJ GRUPU</button>
+                            </div>
+                            <div class="competition-assign-row">
+                                <select id="competitionGroupSelect" aria-label="Izaberi takmičarsku grupu">
+                                    <option value="">Izaberi takmičarsku grupu</option>
+                                </select>
+                                <select id="competitionMemberSelect" aria-label="Izaberi člana">
+                                    <option value="">Izaberi člana</option>
+                                </select>
+                                <button type="button" id="assignCompetitionMemberButton" class="btn btn-pay">DODAJ ČLANA</button>
+                            </div>
+                            <p class="competition-help">Prvo dodaj naziv takmičarske grupe, zatim izaberi grupu i člana kojeg želiš da rasporediš.</p>
+                        </div>
+                        <div class="competition-management">
+                            <div class="competition-add-row">
+                                <input id="newCompetitionGroupName" type="text" placeholder="Naziv takmičarske grupe">
+                                <button type="button" id="addCompetitionGroupButton" class="btn btn-save">＋ DODAJ GRUPU</button>
+                            </div>
+                            <div class="competition-assign-row">
+                                <select id="competitionGroupSelect" aria-label="Izaberi takmičarsku grupu"><option value="">Izaberi takmičarsku grupu</option></select>
+                                <select id="competitionMemberSelect" aria-label="Izaberi člana"><option value="">Izaberi člana</option></select>
+                                <button type="button" id="assignCompetitionMemberButton" class="btn btn-pay">DODAJ ČLANA</button>
+                            </div>
+                            <p class="competition-help">Prvo dodaj naziv takmičarske grupe, zatim izaberi grupu i člana kojeg želiš da rasporediš.</p>
+                        </div>
                         <div id="homeCompetitionList" class="home-groups-list"></div>
                     </div>
                 </section>
@@ -1603,6 +1651,8 @@ let detailsMonth = null;
 let editingMemberId = null;
 
 let paymentHistory = [];
+let competitionGroups = [];
+const COMPETITION_GROUPS_KEY = STORAGE_KEY + "_COMPETITION_GROUPS";
 const monthNames = [
     "Januar","Februar","Mart","April","Maj","Jun",
     "Jul","Avgust","Septembar","Oktobar","Novembar","Decembar"
@@ -1670,6 +1720,13 @@ function loadData(){
 
         paymentHistory = [];
 
+    }
+
+    try{
+        const savedCompetitionGroups = JSON.parse(localStorage.getItem(COMPETITION_GROUPS_KEY) || "[]");
+        competitionGroups = Array.isArray(savedCompetitionGroups) ? savedCompetitionGroups : [];
+    }catch(error){
+        competitionGroups = [];
     }
 }
 
@@ -2112,15 +2169,11 @@ function isCompetitionProgram(program){
 
 function renderHomeGroups(){
     const regular = {};
-    const competition = [];
-
     Object.entries(members).forEach(([id, member]) => {
         const program = String(member.program || "Neraspoređeni").trim() || "Neraspoređeni";
-        const item = {id, member};
-        if(isCompetitionProgram(program)) competition.push(item);
-        else {
+        if(!isCompetitionProgram(program)){
             if(!regular[program]) regular[program] = [];
-            regular[program].push(item);
+            regular[program].push({id, member});
         }
     });
 
@@ -2131,28 +2184,117 @@ function renderHomeGroups(){
     const compCount = document.getElementById("homeCompetitionCount");
 
     if(groupCount) groupCount.textContent = groupNames.length + (groupNames.length === 1 ? " grupa" : " grupe");
-    if(compCount) compCount.textContent = competition.length + " članova";
-
     if(groupsContainer){
         groupsContainer.innerHTML = groupNames.length ? groupNames.map(group => {
-            const list = regular[group].sort((a,b) =>
-                String(a.member.name || "").localeCompare(String(b.member.name || ""), "sr")
-            );
-            return `<div class="group-block">
-                <div class="group-block-title"><strong>${escapeHTML(group)}</strong><span>${list.length} članova</span></div>
-                <ol>${list.map(({id,member}, index) => `<li><button type="button" class="roster-member" data-member-id="${escapeHTML(id)}"><span class="roster-number">${index + 1}.</span><span class="roster-name">${escapeHTML(member.name || "-")}</span><small>Šifra: ${escapeHTML(id)}</small></button></li>`).join("")}</ol>
-            </div>`;
+            const list = regular[group].sort((a,b) => String(a.member.name || "").localeCompare(String(b.member.name || ""), "sr"));
+            return `<div class="group-block"><div class="group-block-title"><strong>${escapeHTML(group)}</strong><span>${list.length} članova</span></div>
+                <ol>${list.map(({id,member}, index) => `<li><button type="button" class="roster-member" data-member-id="${escapeHTML(id)}"><span class="roster-number">${index + 1}.</span><span class="roster-name">${escapeHTML(member.name || "-")}</span><small>Šifra: ${escapeHTML(id)}</small></button></li>`).join("")}</ol></div>`;
         }).join("") : `<div class="home-empty">Još nema unetih grupa ili članova.</div>`;
     }
 
-    if(compContainer){
-        const sorted = competition.sort((a,b) =>
-            String(a.member.name || "").localeCompare(String(b.member.name || ""), "sr")
-        );
-        compContainer.innerHTML = sorted.length
-            ? `<ol class="competition-roster">${sorted.map(({id,member}, index) => `<li><button type="button" class="roster-member" data-member-id="${escapeHTML(id)}"><span class="roster-number">${index + 1}.</span><span class="roster-name">${escapeHTML(member.name || "-")}</span><small>Šifra: ${escapeHTML(id)}</small></button></li>`).join("")}</ol>`
-            : `<div class="home-empty">Nema članova označenih kao takmičarska grupa. Unesi „Takmičarska grupa“ u polje grupe kod članova.</div>`;
+    const teamsHtml = competitionGroups.map((groupName, groupIndex) => {
+        const assigned = Object.entries(members)
+            .filter(([id, member]) => String(member.competitionGroup || "") === groupName)
+            .sort((a,b) => String(a[1].name || "").localeCompare(String(b[1].name || ""), "sr"));
+        return `<div class="competition-team">
+            <div class="competition-team-heading">
+                <div><strong>${escapeHTML(groupName)}</strong><br><small>${assigned.length} članova</small></div>
+                <div class="competition-team-actions">
+                    <button type="button" data-rename-competition="${groupIndex}">IZMENI</button>
+                    <button type="button" data-delete-competition="${groupIndex}">OBRIŠI</button>
+                </div>
+            </div>
+            ${assigned.length ? assigned.map(([id,member],index) => `<div class="competition-member-row">
+                <button type="button" class="roster-member" data-member-id="${escapeHTML(id)}"><span class="roster-number">${index + 1}.</span><span class="roster-name">${escapeHTML(member.name || "-")}</span><small>Šifra: ${escapeHTML(id)}</small></button>
+                <button type="button" class="competition-remove-member" data-remove-competition-member="${escapeHTML(id)}">UKLONI</button>
+            </div>`).join("") : `<div class="home-empty">Još nema članova u ovoj grupi.</div>`}
+        </div>`;
+    }).join("");
+
+    const legacy = Object.entries(members)
+        .filter(([id,member]) => isCompetitionProgram(member.program) && !member.competitionGroup)
+        .sort((a,b) => String(a[1].name || "").localeCompare(String(b[1].name || ""), "sr"));
+    const legacyHtml = legacy.length ? `<div class="competition-team">
+        <div class="competition-team-heading"><strong>Neraspoređeni takmičari</strong><small>${legacy.length} članova</small></div>
+        ${legacy.map(([id,member],index) => `<div class="competition-member-row"><button type="button" class="roster-member" data-member-id="${escapeHTML(id)}"><span class="roster-number">${index + 1}.</span><span class="roster-name">${escapeHTML(member.name || "-")}</span><small>Šifra: ${escapeHTML(id)}</small></button></div>`).join("")}
+    </div>` : "";
+    const assignedCount = Object.values(members).filter(member => !!member.competitionGroup).length;
+    if(compCount) compCount.textContent = assignedCount + " članova • " + competitionGroups.length + " grupa";
+    if(compContainer) compContainer.innerHTML = teamsHtml + legacyHtml || `<div class="home-empty">Još nema takmičarskih grupa. Dodaj naziv grupe iznad.</div>`;
+    renderCompetitionControls();
+}
+
+function saveCompetitionGroups(){
+    localStorage.setItem(COMPETITION_GROUPS_KEY, JSON.stringify(competitionGroups));
+}
+
+function renderCompetitionControls(){
+    const groupSelect = document.getElementById("competitionGroupSelect");
+    const memberSelect = document.getElementById("competitionMemberSelect");
+    if(groupSelect){
+        const previous = groupSelect.value;
+        groupSelect.innerHTML = `<option value="">Izaberi takmičarsku grupu</option>` + competitionGroups.map(name => `<option value="${escapeHTML(name)}">${escapeHTML(name)}</option>`).join("");
+        if(competitionGroups.includes(previous)) groupSelect.value = previous;
     }
+    if(memberSelect){
+        const previous = memberSelect.value;
+        const available = Object.entries(members).sort((a,b) => String(a[1].name || "").localeCompare(String(b[1].name || ""), "sr"));
+        memberSelect.innerHTML = `<option value="">Izaberi člana</option>` + available.map(([id,member]) => `<option value="${escapeHTML(id)}">${escapeHTML(member.name || "-")} • ${escapeHTML(id)}${member.competitionGroup ? " • " + escapeHTML(member.competitionGroup) : ""}</option>`).join("");
+        if(members[previous]) memberSelect.value = previous;
+    }
+}
+
+function addCompetitionGroup(){
+    const input = document.getElementById("newCompetitionGroupName");
+    const name = String(input.value || "").trim().toLocaleUpperCase("sr");
+    if(!name){ alert("Unesi naziv takmičarske grupe."); input.focus(); return; }
+    if(competitionGroups.some(group => group.toLocaleLowerCase("sr") === name.toLocaleLowerCase("sr"))){ alert("Takmičarska grupa sa tim nazivom već postoji."); return; }
+    competitionGroups.push(name);
+    competitionGroups.sort((a,b) => a.localeCompare(b,"sr"));
+    saveCompetitionGroups();
+    input.value = "";
+    renderHomeGroups();
+}
+
+function assignCompetitionMember(){
+    const groupName = document.getElementById("competitionGroupSelect").value;
+    const memberId = document.getElementById("competitionMemberSelect").value;
+    if(!groupName){ alert("Prvo izaberi takmičarsku grupu."); return; }
+    if(!memberId || !members[memberId]){ alert("Izaberi člana kojeg želiš da dodaš."); return; }
+    members[memberId].competitionGroup = groupName;
+    saveData();
+    renderTable();
+    renderHomeGroups();
+    document.getElementById("competitionGroupSelect").value = groupName;
+    document.getElementById("competitionMemberSelect").value = "";
+}
+
+function removeCompetitionMember(memberId){
+    if(!members[memberId]) return;
+    delete members[memberId].competitionGroup;
+    saveData(); renderTable(); renderHomeGroups();
+}
+
+function renameCompetitionGroup(index){
+    const oldName = competitionGroups[index];
+    if(!oldName) return;
+    const nextName = prompt("Unesi novi naziv takmičarske grupe:", oldName);
+    if(nextName === null) return;
+    const name = nextName.trim().toLocaleUpperCase("sr");
+    if(!name){ alert("Naziv grupe ne može biti prazan."); return; }
+    if(competitionGroups.some((group,i) => i !== index && group.toLocaleLowerCase("sr") === name.toLocaleLowerCase("sr"))){ alert("Takva takmičarska grupa već postoji."); return; }
+    competitionGroups[index] = name;
+    Object.values(members).forEach(member => { if(member.competitionGroup === oldName) member.competitionGroup = name; });
+    saveCompetitionGroups(); saveData(); renderHomeGroups();
+}
+
+function deleteCompetitionGroup(index){
+    const name = competitionGroups[index];
+    if(!name) return;
+    if(!confirm("Obrisati takmičarsku grupu „" + name + "“? Članovi će ostati u evidenciji, ali će biti uklonjeni iz ove takmičarske grupe.")) return;
+    competitionGroups.splice(index,1);
+    Object.values(members).forEach(member => { if(member.competitionGroup === name) delete member.competitionGroup; });
+    saveCompetitionGroups(); saveData(); renderHomeGroups();
 }
 
 function renderObavestenjaDugovanja(){
@@ -2887,7 +3029,8 @@ function openMemberDetails(id){
 
     document.getElementById("detailsCode").textContent =
         "Šifra: " + id +
-        (member.program ? " • " + member.program : "");
+        (member.program ? " • " + member.program : "") +
+        (member.competitionGroup ? " • Takmičenje: " + member.competitionGroup : "");
 
     document.getElementById("detailsPrice").textContent =
         formatMoney(member.price);
@@ -4008,6 +4151,19 @@ function closeHomeGroupsModal(){
 }
 document.getElementById("openGroupsModal").addEventListener("click", openHomeGroupsModal);
 document.getElementById("closeHomeGroupsModal").addEventListener("click", closeHomeGroupsModal);
+document.getElementById("addCompetitionGroupButton").addEventListener("click", addCompetitionGroup);
+document.getElementById("newCompetitionGroupName").addEventListener("keydown", function(event){
+    if(event.key === "Enter"){ event.preventDefault(); addCompetitionGroup(); }
+});
+document.getElementById("assignCompetitionMemberButton").addEventListener("click", assignCompetitionMember);
+document.getElementById("homeCompetitionList").addEventListener("click", function(event){
+    const remove = event.target.closest("[data-remove-competition-member]");
+    const rename = event.target.closest("[data-rename-competition]");
+    const del = event.target.closest("[data-delete-competition]");
+    if(remove){ removeCompetitionMember(remove.dataset.removeCompetitionMember); return; }
+    if(rename){ renameCompetitionGroup(Number(rename.dataset.renameCompetition)); return; }
+    if(del){ deleteCompetitionGroup(Number(del.dataset.deleteCompetition)); return; }
+});
 homeGroupsModal.addEventListener("click", function(event){
     if(event.target === homeGroupsModal) closeHomeGroupsModal();
 });
