@@ -1430,6 +1430,12 @@ body.dark-mode .competition-management input,body.dark-mode .competition-managem
                     <option value="pause">Pauza</option>
                 </select>
 
+                <select id="sortMembersSelect" class="filter-select" aria-label="Sortiranje članova">
+                    <option value="name">Sortiraj: ime i prezime</option>
+                    <option value="year-asc">Godište: stariji prvo</option>
+                    <option value="year-desc">Godište: mlađi prvo</option>
+                </select>
+
                 <button class="btn-dodaj-clana" id="addMemberButton">
                     ＋ DODAJ NOVOG ČLANA
                 </button>
@@ -1529,6 +1535,11 @@ body.dark-mode .competition-management input,body.dark-mode .competition-managem
                 <div class="field full">
                     <label for="newMemberName">Ime i prezime *</label>
                     <input id="newMemberName" type="text" placeholder="Npr. Marko Marković">
+                </div>
+
+                <div class="field">
+                    <label for="newMemberBirthYear">Godište deteta *</label>
+                    <input id="newMemberBirthYear" type="number" min="1990" max="2026" step="1" inputmode="numeric" placeholder="Npr. 2015">
                 </div>
 
 <div class="field">
@@ -2762,13 +2773,17 @@ function getSortedMembers(){
     const month =
         document.getElementById("monthSelect").value;
 
+    const sortMode =
+        document.getElementById("sortMembersSelect").value;
+
     return Object.entries(members)
         .filter(([id, member]) => {
 
             const text =
                 (member.name || "") + " " +
                 id + " " +
-                (member.program || "");
+                (member.program || "") + " " +
+                (member.birthYear || "");
 
             const matchesSearch =
                 !search ||
@@ -2783,14 +2798,30 @@ function getSortedMembers(){
 
             return matchesSearch && matchesFilter;
         })
-        .sort((a,b) =>
-            String(a[1].name || "")
-                .localeCompare(
-                    String(b[1].name || ""),
-                    "sr",
-                    {sensitivity:"base"}
-                )
-        );
+        .sort((a, b) => {
+            const nameCompare = String(a[1].name || "").localeCompare(
+                String(b[1].name || ""),
+                "sr",
+                {sensitivity:"base"}
+            );
+
+            if(sortMode === "year-asc" || sortMode === "year-desc"){
+                const yearA = Number(a[1].birthYear) || 0;
+                const yearB = Number(b[1].birthYear) || 0;
+
+                // Članovi bez unetog godišta ostaju na kraju liste.
+                if(!yearA && yearB) return 1;
+                if(yearA && !yearB) return -1;
+
+                if(yearA !== yearB){
+                    return sortMode === "year-asc"
+                        ? yearA - yearB
+                        : yearB - yearA;
+                }
+            }
+
+            return nameCompare;
+        });
 }
 
 function renderTable(){
@@ -2855,6 +2886,9 @@ function renderTable(){
 <div class="member-code">
     Šifra: ${escapeHTML(id)}
 </div>
+<div class="member-code">
+    Godište: ${escapeHTML(member.birthYear || "-")}
+</div>
         </div>
     </div>
 </td>
@@ -2897,6 +2931,7 @@ function openNewMemberModal(){
         getNextMemberCode();
 
     document.getElementById("newMemberProgram").value = "";
+    document.getElementById("newMemberBirthYear").value = "";
     document.getElementById("newMemberPrice").value = "";
     document.getElementById("newMemberEmail").value = "";
 
@@ -2933,6 +2968,9 @@ function editMember(){
     document.getElementById("newMemberProgram").value =
         member.program || "";
 
+    document.getElementById("newMemberBirthYear").value =
+        member.birthYear || "";
+
     document.getElementById("newMemberPrice").value =
         member.price || "";
 
@@ -2949,11 +2987,14 @@ function saveNewMember(){
     const name = document.getElementById("newMemberName").value.trim();
     const id = document.getElementById("newMemberCode").value.trim();
     const program = document.getElementById("newMemberProgram").value.trim();
+    const birthYear = Number(document.getElementById("newMemberBirthYear").value);
     const price = Number(document.getElementById("newMemberPrice").value);
     const email = document.getElementById("newMemberEmail").value.trim();
 
-    if(!name || !id || !program || !price || price <= 0){
-        alert("Popuni sva obavezna polja i unesi ispravnu cenu.");
+    const currentYear = new Date().getFullYear();
+
+    if(!name || !id || !program || !birthYear || birthYear < 1990 || birthYear > currentYear || !Number.isInteger(birthYear) || !price || price <= 0){
+        alert("Popuni sva obavezna polja. Godište mora biti ispravno (1990–" + currentYear + "), a cena članarine veća od nule.");
         return;
     }
 
@@ -2977,6 +3018,7 @@ function saveNewMember(){
             ...oldMember,
             name,
             program,
+            birthYear,
             price,
             email
         };
@@ -2992,6 +3034,7 @@ function saveNewMember(){
         members[id] = {
             name,
             program,
+            birthYear,
             price,
             email,
             months:{}
@@ -4001,6 +4044,9 @@ document.getElementById("search")
     .addEventListener("input", renderTable);
 
 document.getElementById("filterSelect")
+    .addEventListener("change", renderTable);
+
+document.getElementById("sortMembersSelect")
     .addEventListener("change", renderTable);
 
 document.getElementById("monthSelect")
