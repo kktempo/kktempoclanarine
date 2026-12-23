@@ -520,6 +520,13 @@ main{
     margin-top:3px;
 }
 
+.payment-datetime{
+    margin-top:5px;
+    font-size:11px;
+    font-weight:600;
+    color:#7b8491;
+}
+body.dark-mode .payment-datetime{color:var(--tempo-muted)}
 .payment-iznos{
     color:#15803d;
     font-weight:900;
@@ -540,9 +547,9 @@ main{
         padding:10px 8px;
     }
 
-    .payment-table th:nth-child(3),
-    .payment-table td:nth-child(3){
-        display:none;
+    .payment-table th,
+    .payment-table td{
+        font-size:12px;
     }
 }
 
@@ -1469,17 +1476,22 @@ body.dark-mode .competition-management input,body.dark-mode .competition-managem
     <section class="portal-sekcija" id="portalPaymentsSection">
         <div class="panel">
             <div class="table-title">
-                <h2>Poslednjih 10 uplata</h2>
-                <p>Najnovije evidentirane uplate članova</p>
+                <h2 id="paymentHistoryTitle">Poslednjih 10 uplata</h2>
+                <p id="paymentHistoryDescription">Najnovije evidentirane uplate članova</p>
+            </div>
+
+            <div style="display:flex;justify-content:flex-end;margin:0 0 14px">
+                <button type="button" class="btn btn-history" id="toggleAllPaymentsButton">
+                    PRIKAŽI SVE UPLATE
+                </button>
             </div>
 
             <div class="table-wrapper">
                 <table class="payment-table">
                     <thead>
                         <tr>
-                            <th>ČLAN</th>
+                            <th>ČLAN / DATUM UPLATE</th>
                             <th>MESEC</th>
-                            <th>DATUM I VREME</th>
                             <th>IZNOS</th>
                         </tr>
                     </thead>
@@ -1698,7 +1710,7 @@ function loadData(){
 
 
     /* =========================
-       UČITAJ POSLEDNJIH 10 UPLATA
+       UČITAJ CELOKUPNU ISTORIJU UPLATA
     ========================= */
 
     const savedPaymentHistory =
@@ -3745,13 +3757,9 @@ function setPaid(id, month){
     });
 
 
-    /* =========================
-       SAMO POSLEDNJIH 10
-    ========================= */
-
-    paymentHistory =
-        paymentHistory.slice(0, 10);
-
+    /* ČUVAJ CELOKUPNU ISTORIJU UPLATA.
+       Prikaz poslednjih 10 reguliše se posebno,
+       bez brisanja starijih uplata iz memorije. */
 
     /* =========================
        SAČUVAJ SVE
@@ -4356,16 +4364,45 @@ document.addEventListener("click", function(event) {
 
 });
 
+let prikaziSveUplate = false;
+
 function renderPaymentHistory(){
 
     const container = document.getElementById("paymentHistoryList");
-
     if(!container) return;
 
-    if(paymentHistory.length === 0){
+    const toggleButton = document.getElementById("toggleAllPaymentsButton");
+    const title = document.getElementById("paymentHistoryTitle");
+    const description = document.getElementById("paymentHistoryDescription");
+
+    const sveUplate = Array.isArray(paymentHistory) ? paymentHistory : [];
+    const prikazaneUplate = prikaziSveUplate
+        ? sveUplate
+        : sveUplate.slice(0, 10);
+
+    if(title){
+        title.textContent = prikaziSveUplate
+            ? "Sve evidentirane uplate"
+            : "Poslednjih 10 uplata";
+    }
+
+    if(description){
+        description.textContent = prikaziSveUplate
+            ? "Kompletna istorija uplata članarina"
+            : "Najnovije evidentirane uplate članova";
+    }
+
+    if(toggleButton){
+        toggleButton.textContent = prikaziSveUplate
+            ? "PRIKAŽI POSLEDNJIH 10"
+            : "PRIKAŽI SVE UPLATE";
+        toggleButton.style.display = sveUplate.length > 10 ? "inline-flex" : "none";
+    }
+
+    if(sveUplate.length === 0){
         container.innerHTML = `
             <tr>
-                <td colspan="4">
+                <td colspan="3">
                     <div class="empty">
                         <div class="empty-icon">💳</div>
                         <div>Nema evidentiranih uplata.</div>
@@ -4376,16 +4413,20 @@ function renderPaymentHistory(){
         return;
     }
 
-    container.innerHTML = paymentHistory.slice(0,10).map(payment => {
+    container.innerHTML = prikazaneUplate.map(payment => {
 
-        const datum = new Date(payment.date);
-
-        const datumTekst = datum.toLocaleDateString("sr-Latn-RS");
-
-        const vremeTekst = datum.toLocaleTimeString("sr-Latn-RS", {
-            hour:"2-digit",
-            minute:"2-digit"
-        });
+        const datum = payment.date ? new Date(payment.date) : null;
+        const validanDatum = datum && !Number.isNaN(datum.getTime());
+        const datumTekst = validanDatum
+            ? datum.toLocaleDateString("sr-Latn-RS")
+            : "Datum nije dostupan";
+        const vremeTekst = validanDatum
+            ? datum.toLocaleTimeString("sr-Latn-RS", {
+                hour:"2-digit",
+                minute:"2-digit",
+                second:"2-digit"
+            })
+            : "";
 
         return `
             <tr>
@@ -4393,16 +4434,15 @@ function renderPaymentHistory(){
                     <div class="payment-ime">
                         ${escapeHTML(payment.name || "-")}
                     </div>
+                    <div class="payment-month payment-datetime">
+                        ${escapeHTML(datumTekst)}${vremeTekst ? " • " + escapeHTML(vremeTekst) : ""}
+                    </div>
                 </td>
 
                 <td>
                     <div class="payment-month">
                         ${escapeHTML(monthLabel(payment.month))}
                     </div>
-                </td>
-
-                <td>
-                    ${datumTekst} ${vremeTekst}
                 </td>
 
                 <td>
@@ -4414,6 +4454,16 @@ function renderPaymentHistory(){
         `;
 
     }).join("");
+}
+
+const toggleAllPaymentsButton =
+    document.getElementById("toggleAllPaymentsButton");
+
+if(toggleAllPaymentsButton){
+    toggleAllPaymentsButton.addEventListener("click", function(){
+        prikaziSveUplate = !prikaziSveUplate;
+        renderPaymentHistory();
+    });
 }
 
 /* =========================
