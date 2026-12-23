@@ -1658,6 +1658,86 @@ body.dark-mode .competition-management input,body.dark-mode .competition-managem
     </div>
 </div>
 
+<!-- SAMOSTALNA NAVIGACIJA I TAMNI REZIM: ne zavise od ostalih funkcija portala -->
+<script>
+(function () {
+  function setTheme(enabled) {
+    document.body.classList.toggle('dark-mode', enabled);
+    var button = document.getElementById('darkModeButton');
+    if (button) {
+      button.textContent = enabled ? '☀️' : '🌙';
+      button.title = enabled ? 'Pređi na svetli režim' : 'Pređi na tamni režim';
+      button.setAttribute('aria-label', button.title);
+    }
+    try { localStorage.setItem('KK_TEMPO_DARK_MODE', enabled ? 'on' : 'off'); } catch (e) {}
+  }
+
+  function showSection(name) {
+    var home = document.getElementById('tempoHomeDashboard');
+    var homeButton = document.getElementById('tempoHomeButton');
+    var ids = {
+      clanovi: ['portalMembersSection', 'portalMembersButton'],
+      uplate: ['portalPaymentsSection', 'portalPaymentsButton'],
+      statistika: ['portalStatsSection', 'portalStatsButton']
+    };
+    if (!ids[name]) return;
+    if (home) home.style.setProperty('display', 'none', 'important');
+    if (homeButton) homeButton.style.setProperty('display', 'inline-flex', 'important');
+    Object.keys(ids).forEach(function (key) {
+      var section = document.getElementById(ids[key][0]);
+      var button = document.getElementById(ids[key][1]);
+      if (section) {
+        section.classList.toggle('aktivna', key === name);
+        section.style.setProperty('display', key === name ? 'block' : 'none', 'important');
+      }
+      if (button) button.classList.toggle('aktivno', key === name);
+    });
+    if (name === 'uplate' && typeof window.renderPaymentHistory === 'function') window.renderPaymentHistory();
+    if (name === 'statistika' && typeof window.renderGrafikone === 'function') setTimeout(window.renderGrafikone, 100);
+    window.scrollTo(0, 0);
+  }
+
+  document.addEventListener('click', function (event) {
+    var target = event.target;
+    var button = target && target.closest ? target.closest('#darkModeButton, #shortcutMembers, #shortcutPayments, #portalMembersButton, #portalPaymentsButton, #portalStatsButton, #tempoHomeButton') : null;
+    if (!button) return;
+
+    if (button.id === 'darkModeButton') {
+      event.preventDefault(); event.stopImmediatePropagation();
+      setTheme(!document.body.classList.contains('dark-mode'));
+      return;
+    }
+    if (button.id === 'tempoHomeButton') {
+      event.preventDefault(); event.stopImmediatePropagation();
+      var home = document.getElementById('tempoHomeDashboard');
+      if (home) home.style.setProperty('display', '', 'important');
+      button.style.setProperty('display', 'none', 'important');
+      ['portalMembersSection','portalPaymentsSection','portalStatsSection'].forEach(function(id){
+        var section = document.getElementById(id);
+        if (section) { section.classList.remove('aktivna'); section.style.setProperty('display','none','important'); }
+      });
+      ['portalMembersButton','portalPaymentsButton','portalStatsButton'].forEach(function(id){
+        var nav = document.getElementById(id); if(nav) nav.classList.remove('aktivno');
+      });
+      window.scrollTo(0,0);
+      return;
+    }
+    event.preventDefault(); event.stopImmediatePropagation();
+    if (button.id === 'shortcutMembers' || button.id === 'portalMembersButton') showSection('clanovi');
+    else if (button.id === 'shortcutPayments' || button.id === 'portalPaymentsButton') showSection('uplate');
+    else if (button.id === 'portalStatsButton') showSection('statistika');
+  }, true);
+
+  function restoreTheme() {
+    var saved = 'off';
+    try { saved = localStorage.getItem('KK_TEMPO_DARK_MODE') || 'off'; } catch (e) {}
+    setTheme(saved === 'on');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', restoreTheme);
+  else restoreTheme();
+})();
+</script>
+
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
