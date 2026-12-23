@@ -1227,6 +1227,10 @@ body.dark-mode .competition-management{background:var(--tempo-soft);border-color
 body.dark-mode .competition-management input,body.dark-mode .competition-management select{background:#0d1727;color:var(--tempo-text);border-color:var(--tempo-border)}
 </style>
 
+
+<style id="kk-tempo-mobile-fix">
+html,body{width:100%;min-height:100%;-webkit-text-size-adjust:100%}button,a,input,select{touch-action:manipulation}button{-webkit-appearance:none}.dark-toggle{z-index:10050!important;pointer-events:auto!important}.glavni-meni{z-index:10040!important}.portal-dugmad{position:relative;z-index:20}.portal-dugme,.quick-action,.tempo-home-button{position:relative;z-index:21;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:rgba(200,16,46,.16)}.portal-sekcija{width:100%;min-width:0}.table-wrapper{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}.members-table,.payment-table{min-width:520px}@media(max-width:650px){header{padding-top:68px!important}.header-inner{padding-right:0!important}.dark-toggle{top:12px!important;right:66px!important;width:42px!important;height:42px!important}.glavni-meni{top:12px!important;right:12px!important}.portal-dugmad{display:grid!important;grid-template-columns:1fr!important;gap:9px!important}.portal-dugme{min-height:52px!important;width:100%!important;font-size:14px!important}.panel{min-width:0}.tempo-home-button{min-height:44px}}
+</style>
 </head>
 
 <body>
@@ -1658,85 +1662,7 @@ body.dark-mode .competition-management input,body.dark-mode .competition-managem
     </div>
 </div>
 
-<!-- SAMOSTALNA NAVIGACIJA I TAMNI REZIM: ne zavise od ostalih funkcija portala -->
-<script>
-(function () {
-  function setTheme(enabled) {
-    document.body.classList.toggle('dark-mode', enabled);
-    var button = document.getElementById('darkModeButton');
-    if (button) {
-      button.textContent = enabled ? '☀️' : '🌙';
-      button.title = enabled ? 'Pređi na svetli režim' : 'Pređi na tamni režim';
-      button.setAttribute('aria-label', button.title);
-    }
-    try { localStorage.setItem('KK_TEMPO_DARK_MODE', enabled ? 'on' : 'off'); } catch (e) {}
-  }
 
-  function showSection(name) {
-    var home = document.getElementById('tempoHomeDashboard');
-    var homeButton = document.getElementById('tempoHomeButton');
-    var ids = {
-      clanovi: ['portalMembersSection', 'portalMembersButton'],
-      uplate: ['portalPaymentsSection', 'portalPaymentsButton'],
-      statistika: ['portalStatsSection', 'portalStatsButton']
-    };
-    if (!ids[name]) return;
-    if (home) home.style.setProperty('display', 'none', 'important');
-    if (homeButton) homeButton.style.setProperty('display', 'inline-flex', 'important');
-    Object.keys(ids).forEach(function (key) {
-      var section = document.getElementById(ids[key][0]);
-      var button = document.getElementById(ids[key][1]);
-      if (section) {
-        section.classList.toggle('aktivna', key === name);
-        section.style.setProperty('display', key === name ? 'block' : 'none', 'important');
-      }
-      if (button) button.classList.toggle('aktivno', key === name);
-    });
-    if (name === 'uplate' && typeof window.renderPaymentHistory === 'function') window.renderPaymentHistory();
-    if (name === 'statistika' && typeof window.renderGrafikone === 'function') setTimeout(window.renderGrafikone, 100);
-    window.scrollTo(0, 0);
-  }
-
-  document.addEventListener('click', function (event) {
-    var target = event.target;
-    var button = target && target.closest ? target.closest('#darkModeButton, #shortcutMembers, #shortcutPayments, #portalMembersButton, #portalPaymentsButton, #portalStatsButton, #tempoHomeButton') : null;
-    if (!button) return;
-
-    if (button.id === 'darkModeButton') {
-      event.preventDefault(); event.stopImmediatePropagation();
-      setTheme(!document.body.classList.contains('dark-mode'));
-      return;
-    }
-    if (button.id === 'tempoHomeButton') {
-      event.preventDefault(); event.stopImmediatePropagation();
-      var home = document.getElementById('tempoHomeDashboard');
-      if (home) home.style.setProperty('display', '', 'important');
-      button.style.setProperty('display', 'none', 'important');
-      ['portalMembersSection','portalPaymentsSection','portalStatsSection'].forEach(function(id){
-        var section = document.getElementById(id);
-        if (section) { section.classList.remove('aktivna'); section.style.setProperty('display','none','important'); }
-      });
-      ['portalMembersButton','portalPaymentsButton','portalStatsButton'].forEach(function(id){
-        var nav = document.getElementById(id); if(nav) nav.classList.remove('aktivno');
-      });
-      window.scrollTo(0,0);
-      return;
-    }
-    event.preventDefault(); event.stopImmediatePropagation();
-    if (button.id === 'shortcutMembers' || button.id === 'portalMembersButton') showSection('clanovi');
-    else if (button.id === 'shortcutPayments' || button.id === 'portalPaymentsButton') showSection('uplate');
-    else if (button.id === 'portalStatsButton') showSection('statistika');
-  }, true);
-
-  function restoreTheme() {
-    var saved = 'off';
-    try { saved = localStorage.getItem('KK_TEMPO_DARK_MODE') || 'off'; } catch (e) {}
-    setTheme(saved === 'on');
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', restoreTheme);
-  else restoreTheme();
-})();
-</script>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
@@ -4546,106 +4472,23 @@ if(toggleAllPaymentsButton){
     });
 }
 
-/* =========================
-   POUZDANA NAVIGACIJA PORTALA
-========================= */
-(function initPortalNavigation(){
-    const homeDashboard = document.getElementById("tempoHomeDashboard");
-    const homeButton = document.getElementById("tempoHomeButton");
-    const membersSection = document.getElementById("portalMembersSection");
-    const paymentsSection = document.getElementById("portalPaymentsSection");
-    const statsSection = document.getElementById("portalStatsSection");
-
-    const membersButton = document.getElementById("portalMembersButton");
-    const paymentsButton = document.getElementById("portalPaymentsButton");
-    const statsButton = document.getElementById("portalStatsButton");
-
-    function openSection(sectionName){
-        const sections = [membersSection, paymentsSection, statsSection];
-        sections.forEach(section => {
-            if(section) section.classList.remove("aktivna");
-        });
-
-        [membersButton, paymentsButton, statsButton].forEach(button => {
-            if(button) button.classList.remove("aktivno");
-        });
-
-        if(homeDashboard) homeDashboard.style.display = "none";
-        if(homeButton) homeButton.style.display = "inline-flex";
-
-        if(sectionName === "clanovi"){
-            if(membersSection) membersSection.classList.add("aktivna");
-            if(membersButton) membersButton.classList.add("aktivno");
-        } else if(sectionName === "uplate"){
-            if(paymentsSection) paymentsSection.classList.add("aktivna");
-            if(paymentsButton) paymentsButton.classList.add("aktivno");
-            if(typeof renderPaymentHistory === "function") renderPaymentHistory();
-        } else if(sectionName === "statistika"){
-            if(statsSection) statsSection.classList.add("aktivna");
-            if(statsButton) statsButton.classList.add("aktivno");
-            if(typeof renderGrafikone === "function") setTimeout(renderGrafikone, 80);
-        }
-
-        window.scrollTo({top:0, behavior:"smooth"});
-    }
-
-    if(membersButton) membersButton.addEventListener("click", () => openSection("clanovi"));
-    if(paymentsButton) paymentsButton.addEventListener("click", () => openSection("uplate"));
-    if(statsButton) statsButton.addEventListener("click", () => openSection("statistika"));
-
-    const shortcutMembers = document.getElementById("shortcutMembers");
-    const shortcutPayments = document.getElementById("shortcutPayments");
-    if(shortcutMembers) shortcutMembers.addEventListener("click", () => openSection("clanovi"));
-    if(shortcutPayments) shortcutPayments.addEventListener("click", () => openSection("uplate"));
-
-    if(homeButton) homeButton.addEventListener("click", function(){
-        [membersSection, paymentsSection, statsSection].forEach(section => {
-            if(section) section.classList.remove("aktivna");
-        });
-        [membersButton, paymentsButton, statsButton].forEach(button => {
-            if(button) button.classList.remove("aktivno");
-        });
-        if(homeDashboard) homeDashboard.style.display = "";
-        this.style.display = "none";
-        window.scrollTo({top:0, behavior:"smooth"});
-    });
-})();
-
-/* =========================
-   TAMNI REŽIM — POUZDANO ČUVANJE IZBORA
-========================= */
-(function initDarkMode(){
-    const button = document.getElementById("darkModeButton");
-    if(!button) return;
-
-    let savedMode = "off";
-    try {
-        savedMode = localStorage.getItem("KK_TEMPO_DARK_MODE") || "off";
-    } catch(error) {
-        console.warn("Podešavanje tamnog režima nije dostupno u memoriji pregledača.", error);
-    }
-
-    function applyDarkMode(enabled){
-        document.body.classList.toggle("dark-mode", enabled);
-        button.textContent = enabled ? "☀️" : "🌙";
-        button.title = enabled ? "Pređi na svetli režim" : "Pređi na tamni režim";
-        button.setAttribute("aria-label", button.title);
-        try {
-            localStorage.setItem("KK_TEMPO_DARK_MODE", enabled ? "on" : "off");
-        } catch(error) {
-            console.warn("Nije moguće sačuvati izbor režima.", error);
-        }
-    }
-
-    applyDarkMode(savedMode === "on");
-    button.addEventListener("click", function(event){
-        event.preventDefault();
-        event.stopPropagation();
-        applyDarkMode(!document.body.classList.contains("dark-mode"));
-    });
-})();
 
 </script>
 
+
+<script id="kk-tempo-mobile-controller">
+(function(){
+'use strict';
+var map={clanovi:['portalMembersSection','portalMembersButton'],uplate:['portalPaymentsSection','portalPaymentsButton'],statistika:['portalStatsSection','portalStatsButton']};
+function el(id){return document.getElementById(id)}
+function home(){var h=el('tempoHomeDashboard'),b=el('tempoHomeButton');if(h)h.style.display='';if(b)b.style.display='none';Object.keys(map).forEach(function(k){var s=el(map[k][0]),n=el(map[k][1]);if(s){s.classList.remove('aktivna');s.style.display='none'}if(n)n.classList.remove('aktivno')});window.scrollTo(0,0)}
+function open(name){if(!map[name])return;var h=el('tempoHomeDashboard'),b=el('tempoHomeButton');if(h)h.style.display='none';if(b)b.style.display='inline-flex';Object.keys(map).forEach(function(k){var s=el(map[k][0]),n=el(map[k][1]);if(s){s.classList.toggle('aktivna',k===name);s.style.display=k===name?'block':'none'}if(n)n.classList.toggle('aktivno',k===name)});if(name==='uplate'&&typeof window.renderPaymentHistory==='function')window.renderPaymentHistory();if(name==='statistika'&&typeof window.renderGrafikone==='function')setTimeout(window.renderGrafikone,120);window.scrollTo(0,0)}
+function theme(on){document.body.classList.toggle('dark-mode',!!on);var b=el('darkModeButton');if(b){b.textContent=on?'☀️':'🌙';b.title=on?'Pređi na svetli režim':'Pređi na tamni režim';b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',on?'true':'false')}try{localStorage.setItem('KK_TEMPO_DARK_MODE',on?'on':'off')}catch(e){}}
+function bind(id,fn){var b=el(id);if(!b||b.dataset.kkBound==='1')return;b.dataset.kkBound='1';b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();fn()},false)}
+function init(){bind('shortcutMembers',function(){open('clanovi')});bind('portalMembersButton',function(){open('clanovi')});bind('shortcutPayments',function(){open('uplate')});bind('portalPaymentsButton',function(){open('uplate')});bind('portalStatsButton',function(){open('statistika')});bind('tempoHomeButton',home);bind('darkModeButton',function(){theme(!document.body.classList.contains('dark-mode'))});var v='off';try{v=localStorage.getItem('KK_TEMPO_DARK_MODE')||'off'}catch(e){}theme(v==='on')}
+window.kkTempoShowSection=open;window.kkTempoShowHome=home;window.kkTempoToggleTheme=function(){theme(!document.body.classList.contains('dark-mode'))};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
 </body>
 </html>
