@@ -967,7 +967,7 @@ main{width:min(1180px,94%);max-width:1180px;margin:22px auto 60px}
 .avatar{background:var(--tempo-red)}
 .member-name{font-size:14px}
 .member-program{font-size:13px}
-.portal-dugmad{display:none}
+.portal-dugmad{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
 .portal-sekcija{margin-top:0}
 .grafikoni-sekcija{margin-top:0;gap:13px}
 .grafikon-box{padding:20px}
@@ -976,7 +976,7 @@ main{width:min(1180px,94%);max-width:1180px;margin:22px auto 60px}
 .glavni-meni-dugme{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.3);box-shadow:none}
 .glavni-meni-dugme span{background:#fff}
 .glavni-meni-lista{top:54px}
-.dark-toggle{top:24px;right:calc(3% + 58px);background:rgba(255,255,255,.13);color:#fff;border:1px solid rgba(255,255,255,.3);box-shadow:none}
+.dark-toggle{top:24px;right:calc(3% + 58px);z-index:1000;position:fixed;display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto;background:rgba(255,255,255,.13);color:#fff;border:1px solid rgba(255,255,255,.3);box-shadow:none}
 .modal{border-radius:16px}
 .modal-header{position:sticky;top:0;background:inherit;z-index:2}
 .btn{border-radius:9px}
@@ -4467,136 +4467,102 @@ if(toggleAllPaymentsButton){
 }
 
 /* =========================
-   PREBACIVANJE SEKCIJA PORTALA
+   POUZDANA NAVIGACIJA PORTALA
 ========================= */
-
-const portalMembersButton =
-    document.getElementById("portalMembersButton");
-
-const portalPaymentsButton =
-    document.getElementById("portalPaymentsButton");
-
-const portalStatsButton =
-    document.getElementById("portalStatsButton");
-
-const portalMembersSection =
-    document.getElementById("portalMembersSection");
-
-const portalPaymentsSection =
-    document.getElementById("portalPaymentsSection");
-
-const portalStatsSection =
-    document.getElementById("portalStatsSection");
-
-function otvoriPortalSekciju(sekcija){
-
+(function initPortalNavigation(){
     const homeDashboard = document.getElementById("tempoHomeDashboard");
     const homeButton = document.getElementById("tempoHomeButton");
-    if(homeDashboard) homeDashboard.style.display = "none";
-    if(homeButton) homeButton.style.display = "inline-flex";
+    const membersSection = document.getElementById("portalMembersSection");
+    const paymentsSection = document.getElementById("portalPaymentsSection");
+    const statsSection = document.getElementById("portalStatsSection");
 
-    [
-        portalMembersSection,
-        portalPaymentsSection,
-        portalStatsSection
-    ].forEach(section => {
-        section.classList.remove("aktivna");
+    const membersButton = document.getElementById("portalMembersButton");
+    const paymentsButton = document.getElementById("portalPaymentsButton");
+    const statsButton = document.getElementById("portalStatsButton");
+
+    function openSection(sectionName){
+        const sections = [membersSection, paymentsSection, statsSection];
+        sections.forEach(section => {
+            if(section) section.classList.remove("aktivna");
+        });
+
+        [membersButton, paymentsButton, statsButton].forEach(button => {
+            if(button) button.classList.remove("aktivno");
+        });
+
+        if(homeDashboard) homeDashboard.style.display = "none";
+        if(homeButton) homeButton.style.display = "inline-flex";
+
+        if(sectionName === "clanovi"){
+            if(membersSection) membersSection.classList.add("aktivna");
+            if(membersButton) membersButton.classList.add("aktivno");
+        } else if(sectionName === "uplate"){
+            if(paymentsSection) paymentsSection.classList.add("aktivna");
+            if(paymentsButton) paymentsButton.classList.add("aktivno");
+            if(typeof renderPaymentHistory === "function") renderPaymentHistory();
+        } else if(sectionName === "statistika"){
+            if(statsSection) statsSection.classList.add("aktivna");
+            if(statsButton) statsButton.classList.add("aktivno");
+            if(typeof renderGrafikone === "function") setTimeout(renderGrafikone, 80);
+        }
+
+        window.scrollTo({top:0, behavior:"smooth"});
+    }
+
+    if(membersButton) membersButton.addEventListener("click", () => openSection("clanovi"));
+    if(paymentsButton) paymentsButton.addEventListener("click", () => openSection("uplate"));
+    if(statsButton) statsButton.addEventListener("click", () => openSection("statistika"));
+
+    const shortcutMembers = document.getElementById("shortcutMembers");
+    const shortcutPayments = document.getElementById("shortcutPayments");
+    if(shortcutMembers) shortcutMembers.addEventListener("click", () => openSection("clanovi"));
+    if(shortcutPayments) shortcutPayments.addEventListener("click", () => openSection("uplate"));
+
+    if(homeButton) homeButton.addEventListener("click", function(){
+        [membersSection, paymentsSection, statsSection].forEach(section => {
+            if(section) section.classList.remove("aktivna");
+        });
+        [membersButton, paymentsButton, statsButton].forEach(button => {
+            if(button) button.classList.remove("aktivno");
+        });
+        if(homeDashboard) homeDashboard.style.display = "";
+        this.style.display = "none";
+        window.scrollTo({top:0, behavior:"smooth"});
     });
-
-    [
-        portalMembersButton,
-        portalPaymentsButton,
-        portalStatsButton
-    ].forEach(button => {
-        button.classList.remove("aktivno");
-    });
-
-    if(sekcija === "clanovi"){
-        portalMembersSection.classList.add("aktivna");
-        portalMembersButton.classList.add("aktivno");
-    }
-
-    if(sekcija === "uplate"){
-        portalPaymentsSection.classList.add("aktivna");
-        portalPaymentsButton.classList.add("aktivno");
-        renderPaymentHistory();
-    }
-
-    if(sekcija === "statistika"){
-        portalStatsSection.classList.add("aktivna");
-        portalStatsButton.classList.add("aktivno");
-
-        setTimeout(function(){
-            renderGrafikone();
-        }, 50);
-    }
-}
-
-portalMembersButton.addEventListener("click", function(){
-    otvoriPortalSekciju("clanovi");
-});
-
-portalPaymentsButton.addEventListener("click", function(){
-    otvoriPortalSekciju("uplate");
-});
-
-portalStatsButton.addEventListener("click", function(){
-    otvoriPortalSekciju("statistika");
-});
-
-
-/* PREČICE POČETNE STRANE */
-document.getElementById("shortcutMembers").addEventListener("click", function(){
-    otvoriPortalSekciju("clanovi");
-    document.getElementById("portalMembersSection").scrollIntoView({behavior:"smooth", block:"start"});
-});
-
-document.getElementById("shortcutPayments").addEventListener("click", function(){
-    otvoriPortalSekciju("uplate");
-    document.getElementById("portalPaymentsSection").scrollIntoView({behavior:"smooth", block:"start"});
-});
-
-document.getElementById("tempoHomeButton").addEventListener("click", function(){
-    document.querySelectorAll(".portal-sekcija").forEach(section => section.classList.remove("aktivna"));
-    document.getElementById("tempoHomeDashboard").style.display = "";
-    this.style.display = "none";
-    window.scrollTo({top:0, behavior:"smooth"});
-});
-
-
+})();
 
 /* =========================
-   TAMNI REŽIM
+   TAMNI REŽIM — POUZDANO ČUVANJE IZBORA
 ========================= */
-
 (function initDarkMode(){
-
     const button = document.getElementById("darkModeButton");
-    const savedMode = localStorage.getItem("KK_TEMPO_DARK_MODE");
+    if(!button) return;
 
-    if(savedMode === "on"){
-        document.body.classList.add("dark-mode");
-        if(button) button.textContent = "☀️";
+    let savedMode = "off";
+    try {
+        savedMode = localStorage.getItem("KK_TEMPO_DARK_MODE") || "off";
+    } catch(error) {
+        console.warn("Podešavanje tamnog režima nije dostupno u memoriji pregledača.", error);
     }
 
-    if(button){
-        button.addEventListener("click", function(){
-
-            document.body.classList.toggle("dark-mode");
-
-            const active =
-                document.body.classList.contains("dark-mode");
-
-            localStorage.setItem(
-                "KK_TEMPO_DARK_MODE",
-                active ? "on" : "off"
-            );
-
-            button.textContent = active ? "☀️" : "🌙";
-            button.title = active ? "Svetli režim" : "Tamni režim";
-        });
+    function applyDarkMode(enabled){
+        document.body.classList.toggle("dark-mode", enabled);
+        button.textContent = enabled ? "☀️" : "🌙";
+        button.title = enabled ? "Pređi na svetli režim" : "Pređi na tamni režim";
+        button.setAttribute("aria-label", button.title);
+        try {
+            localStorage.setItem("KK_TEMPO_DARK_MODE", enabled ? "on" : "off");
+        } catch(error) {
+            console.warn("Nije moguće sačuvati izbor režima.", error);
+        }
     }
 
+    applyDarkMode(savedMode === "on");
+    button.addEventListener("click", function(event){
+        event.preventDefault();
+        event.stopPropagation();
+        applyDarkMode(!document.body.classList.contains("dark-mode"));
+    });
 })();
 
 </script>
