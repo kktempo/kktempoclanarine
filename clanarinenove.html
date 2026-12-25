@@ -1343,26 +1343,7 @@ body.dark-mode .debtors-empty{background:#052e16;color:#86efac;border-color:#166
     <div id="tempoHomeDashboard" class="tempo-home-dashboard">
         <section class="dashboard-intro">
             <div>
-                <h2>Pregled kluba</h2>
-                <p>Brzi pregled članstva, naplate i prisustva — KK Tempo Bratunac</p>
-            </div>
-        </section>
-
-        <section class="mini-dashboard" aria-label="Pokazatelji kluba">
-            <div class="mini-stat"><span class="mini-stat-icon"></span><span class="mini-stat-label">Ukupan broj članova</span><strong id="homeMemberCount">0</strong></div>
-            <div class="mini-stat"><span class="mini-stat-icon"></span><span class="mini-stat-label">Prisustvo ovog meseca</span><strong id="homeAttendance">0%</strong><small id="homeAttendanceMeta">Nema evidentiranih treninga</small></div>
-            <div class="mini-stat"><span class="mini-stat-icon"></span><span class="mini-stat-label">Mesečna potraživanja</span><strong id="homeReceivables">0 KM</strong></div>
-            <div class="mini-stat"><span class="mini-stat-icon"></span><span class="mini-stat-label">Naplaćeno</span><strong id="homeCollected">0 KM</strong></div>
-            <div class="mini-stat"><span class="mini-stat-icon"></span><span class="mini-stat-label">Ukupno dugovanje</span><strong id="homeDebt">0 KM</strong></div>
-            <button class="mini-stat mini-stat-action" id="openGroupsModal" type="button" aria-haspopup="dialog" aria-controls="homeGroupsModal">
-                <span class="mini-stat-icon">🏀</span><span class="mini-stat-label">Grupe i takmičenja</span><strong></strong><small>Pregled članova po grupama</small>
-            </button>
-            <button class="mini-stat mini-stat-action debt-stat-action" id="openDebtorsModal" type="button" aria-haspopup="dialog" aria-controls="debtorsModal">
-                <span class="mini-stat-icon">⚠️</span><span class="mini-stat-label">Dužnici · 2+ meseca</span><strong id="homeDebtorCount">0</strong><small>Otvori spisak dužnika</small>
-            </button>
-            <div class="mini-stat collection-stat">
-                <span class="mini-stat-icon">📈</span><span class="mini-stat-label">Procenat naplate ovog meseca</span><strong id="homeCollectionPercent">0%</strong><small id="homeCollectionMeta">Od ukupnih mesečnih potraživanja</small>
-                <div class="collection-track"><span id="homeCollectionBar"></span></div>
+                <h2>Kontrolna tabla</h2>
             </div>
         </section>
 
@@ -1376,6 +1357,24 @@ body.dark-mode .debtors-empty{background:#052e16;color:#86efac;border-color:#166
             </div>
             <div id="homeSearchResults" class="home-search-results" aria-live="polite"></div>
             <p class="home-search-hint">Izaberi člana iz rezultata da otvoriš njegove podatke, status članarine i dugovanje.</p>
+        </section>
+
+        <section class="mini-dashboard" aria-label="Pokazatelji kluba">
+            <div class="mini-stat"><span class="mini-stat-icon"></span><span class="mini-stat-label">Ukupan broj članova</span><strong id="homeMemberCount">0</strong></div>
+            <div class="mini-stat"><span class="mini-stat-icon"></span><span class="mini-stat-label">Prisustvo ovog meseca</span><strong id="homeAttendance">0%</strong><small id="homeAttendanceMeta">Nema evidentiranih treninga</small></div>
+            <div class="mini-stat"><span class="mini-stat-icon"></span><span class="mini-stat-label">Mesečna potraživanja</span><strong id="homeReceivables">0 KM</strong></div>
+            <div class="mini-stat"><span class="mini-stat-icon"></span><span class="mini-stat-label">Naplaćeno</span><strong id="homeCollected">0 KM</strong></div>
+            <div class="mini-stat"><span class="mini-stat-icon"></span><span class="mini-stat-label">Ukupno dugovanje</span><strong id="homeDebt">0 KM</strong></div>
+            <button class="mini-stat mini-stat-action" id="openGroupsModal" type="button" aria-haspopup="dialog" aria-controls="homeGroupsModal">
+                <span class="mini-stat-icon"></span><span class="mini-stat-label">Grupe i takmičenja</span><strong></strong><small>Pregled članova po grupama</small>
+            </button>
+            <button class="mini-stat mini-stat-action debt-stat-action" id="openDebtorsModal" type="button" aria-haspopup="dialog" aria-controls="debtorsModal">
+                <span class="mini-stat-icon"></span><span class="mini-stat-label">Dužnici · 2+ meseca</span><strong id="homeDebtorCount">0</strong><small>Otvori spisak dužnika</small>
+            </button>
+            <div class="mini-stat collection-stat">
+                <span class="mini-stat-icon"></span><span class="mini-stat-label">Procenat naplate ovog meseca</span><strong id="homeCollectionPercent">0%</strong><small id="homeCollectionMeta">Od ukupnih mesečnih potraživanja</small>
+                <div class="collection-track"><span id="homeCollectionBar"></span></div>
+            </div>
         </section>
 
 
