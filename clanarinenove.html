@@ -1669,9 +1669,22 @@ html,body{width:100%;min-height:100%;-webkit-text-size-adjust:100%}button,a,inpu
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 "use strict";
-emailjs.init({
-    publicKey: "GuRKvmD373uhD7ffX"
-});
+
+// EmailJS: unesite svoje stvarne Service ID i Template ID vrednosti.
+// Public Key je već preuzet iz postojećeg podešavanja portala.
+const EMAILJS_PUBLIC_KEY = "GuRKvmD373uhD7ffX";
+const EMAILJS_SERVICE_ID = "UNESI_SVOJ_SERVICE_ID";
+const EMAILJS_TEMPLATE_ID = "UNESI_SVOJ_TEMPLATE_ID";
+
+if (window.emailjs && typeof window.emailjs.init === "function") {
+    try {
+        window.emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+    } catch (error) {
+        console.error("EmailJS inicijalizacija nije uspela:", error);
+    }
+} else {
+    console.warn("EmailJS biblioteka nije učitana. Ostale funkcije portala nastavljaju da rade.");
+}
 
 const STORAGE_KEY = "KK_TEMPO_CLANARINE_NOVA";
 let members = {};
@@ -1751,6 +1764,16 @@ function loadData(){
 
     }
 
+    paymentHistory = paymentHistory
+        .filter(item => item && typeof item === "object")
+        .map(item => ({
+            ...item,
+            memberId: String(item.memberId ?? ""),
+            month: String(item.month ?? ""),
+            amount: Number(item.amount) || 0
+        }))
+        .sort((a, b) => new Date(b.date || 0).getTime() - new Date(a.date || 0).getTime());
+
     try{
         const savedCompetitionGroups = JSON.parse(localStorage.getItem(COMPETITION_GROUPS_KEY) || "[]");
         competitionGroups = Array.isArray(savedCompetitionGroups) ? savedCompetitionGroups : [];
@@ -1761,33 +1784,13 @@ function loadData(){
 
 
 function saveData(){
-    localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify(members)
-    );
-}
-
-
-function savePaymentHistory(){
-
-    localStorage.setItem(
-        STORAGE_KEY + "_PAYMENT_HISTORY",
-        JSON.stringify(paymentHistory)
-    );
-}
-
-
-function saveData(){
     localStorage.setItem(STORAGE_KEY, JSON.stringify(members));
 }
 
 function savePaymentHistory(){
-
-    localStorage.setItem(
-        STORAGE_KEY + "_PAYMENT_HISTORY",
-        JSON.stringify(paymentHistory)
-    );
+    localStorage.setItem(STORAGE_KEY + "_PAYMENT_HISTORY", JSON.stringify(paymentHistory));
 }
+
 
 function formatMoney(value){
     const number = Number(value) || 0;
@@ -3660,165 +3663,101 @@ function posaljiOpomenu(id) {
     }
 }
 
-function sendPaymentEmail(id, month){
-
+async function sendPaymentEmail(id, month){
     const member = members[id];
-
     if(!member){
-        return;
+        alert("Član nije pronađen.");
+        return false;
     }
-
     if(!member.email){
         alert("Ovaj član nema upisan email.");
-        return;
+        return false;
+    }
+    if(!window.emailjs || typeof window.emailjs.send !== "function"){
+        alert("EmailJS biblioteka nije učitana. Proveri internet vezu i osveži portal.");
+        return false;
+    }
+    if(EMAILJS_SERVICE_ID === "UNESI_SVOJ_SERVICE_ID" || EMAILJS_TEMPLATE_ID === "UNESI_SVOJ_TEMPLATE_ID"){
+        alert("Uplata je evidentirana, ali slanje emaila nije podešeno. U kod unesi EmailJS Service ID i Template ID.");
+        return false;
     }
 
     const monthText = monthLabel(month);
     const price = formatMoney(member.price);
-
-    const subject =
-        "Potvrda uplate članarine — KK TEMPO";
-
-    const body =
-        "Poštovani, " +
-        "evidentirana je uplata članarine za " +
-        monthText + ".\n\n" +
+    const subject = "Potvrda uplate članarine — KK TEMPO";
+    const message =
+        "Poštovani,\n\n" +
+        "evidentirana je uplata članarine za " + monthText + ".\n\n" +
         "Član: " + (member.name || "") + "\n" +
         "Iznos članarine: " + price + "\n" +
         "Status: PLAĆENO\n\n" +
-        "Hvala na poverenju,\n" +
-        "KK Tempo Bratunac";
+        "Hvala na poverenju,\nKK Tempo Bratunac";
 
-    const mailto =
-        "mailto:" +
-        member.email +
-        "?subject=" +
-        encodeURIComponent(subject) +
-        "&body=" +
-        encodeURIComponent(body);
-
-    window.open(mailto, "_blank");
+    try{
+        await window.emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+            to_email: member.email,
+            to_name: member.name || "",
+            subject: subject,
+            message: message,
+            member_name: member.name || "",
+            month: monthText,
+            amount: price,
+            status: "PLAĆENO"
+        });
+        alert("Potvrda uplate je uspešno poslata na: " + member.email);
+        return true;
+    }catch(error){
+        console.error("EmailJS greška:", error);
+        alert("Uplata je sačuvana, ali slanje emaila nije uspelo.\n\n" + (error?.text || error?.message || "Proveri EmailJS podešavanja."));
+        return false;
+    }
 }
 
 function setPaid(id, month){
+    const key = String(id);
+    const member = members[key];
+    if(!member){
+        alert("Član nije pronađen. Osveži stranicu i pokušaj ponovo.");
+        return;
+    }
+    if(!member.months) member.months = {};
 
-    const member = members[id];
+    const datumUplate = new Date().toISOString();
+    member.months[month] = { status: "paid", date: datumUplate };
 
-    if(!member) return;
+    // U istoriji postoji samo jedan važeći zapis po članu i mesecu.
+    paymentHistory = paymentHistory.filter(payment =>
+        !(String(payment.memberId) === key && String(payment.month) === String(month))
+    );
+    paymentHistory.unshift({
+        memberId: key,
+        name: member.name || "",
+        month: String(month),
+        amount: Number(member.price) || 0,
+        date: datumUplate
+    });
+    paymentHistory.sort((a, b) => new Date(b.date || 0).getTime() - new Date(a.date || 0).getTime());
 
-    if(!member.months){
-        member.months = {};
+    try{
+        savePaymentHistory();
+        saveData();
+    }catch(error){
+        console.error("Greška pri čuvanju uplate:", error);
+        alert("Uplata nije mogla da se sačuva u memoriji pregledača.\n\n" + (error?.message || error));
+        return;
     }
 
-    const datumUplate =
-        new Date().toISOString();
-
-
-    /* =========================
-       EVIDENTIRAJ UPLATU
-    ========================= */
-
-    member.months[month] = {
-
-        status: "paid",
-
-        date: datumUplate
-
-    };
-
-
-    /* =========================
-       AKO JE VEĆ POSTOJALA
-       UPLATA ZA OVAJ MESEC,
-       OBRIŠI STARU EVIDENCIJU
-    ========================= */
-
-    paymentHistory =
-        paymentHistory.filter(payment => {
-
-            return !(
-                payment.memberId === id &&
-                payment.month === month
-            );
-
-        });
-
-
-    /* =========================
-       DODAJ NOVU UPLATU NA VRH
-    ========================= */
-
-    paymentHistory.unshift({
-
-        memberId: id,
-
-        name: member.name || "",
-
-        month: month,
-
-        amount: Number(member.price) || 0,
-
-        date: datumUplate
-
-    });
-
-
-    /* ČUVAJ CELOKUPNU ISTORIJU UPLATA.
-       Prikaz poslednjih 10 reguliše se posebno,
-       bez brisanja starijih uplata iz memorije. */
-
-    /* =========================
-       SAČUVAJ SVE
-    ========================= */
-
-    savePaymentHistory();
-
-    saveData();
-
-
-    /* =========================
-       OSVEŽI PRIKAZ
-    ========================= */
-
     renderTable();
-
     updateMemberDetails();
-
     renderPaymentHistory();
-
-
-    /* =========================
-       EMAIL POTVRDA
-    ========================= */
+    renderStats();
 
     if(member.email){
-
-        const sendMail = confirm(
-
-            "Uplata je uspešno evidentirana.\n\n" +
-
-            "Da li želiš da pošalješ potvrdu uplate na:\n" +
-
-            member.email
-
-        );
-
-        if(sendMail){
-
-            sendPaymentEmail(id, month);
-
+        if(confirm("Uplata je uspešno evidentirana i sačuvana.\n\nDa li želiš da pošalješ potvrdu na:\n" + member.email)){
+            sendPaymentEmail(key, month);
         }
-
     }else{
-
-        alert(
-
-            "Uplata je uspešno evidentirana.\n\n" +
-
-            "Član nema upisan email."
-
-        );
-
+        alert("Uplata je uspešno evidentirana, ali član nema upisan email.");
     }
 }
 
@@ -3852,8 +3791,8 @@ function setUnpaid(id, month){
         paymentHistory.filter(payment => {
 
             return !(
-                payment.memberId === id &&
-                payment.month === month
+                String(payment.memberId) === String(id) &&
+                String(payment.month) === String(month)
             );
 
         });
@@ -4381,7 +4320,9 @@ function renderPaymentHistory(){
     const title = document.getElementById("paymentHistoryTitle");
     const description = document.getElementById("paymentHistoryDescription");
 
-    const sveUplate = Array.isArray(paymentHistory) ? paymentHistory : [];
+    const sveUplate = (Array.isArray(paymentHistory) ? paymentHistory : [])
+        .slice()
+        .sort((a, b) => new Date(b.date || 0).getTime() - new Date(a.date || 0).getTime());
     const prikazaneUplate = prikaziSveUplate
         ? sveUplate
         : sveUplate.slice(0, 10);
@@ -4461,6 +4402,10 @@ function renderPaymentHistory(){
 
     }).join("");
 }
+
+// Mobilni kontroler koristi ove javne funkcije pri otvaranju sekcija.
+window.renderPaymentHistory = renderPaymentHistory;
+window.renderGrafikone = renderGrafikone;
 
 const toggleAllPaymentsButton =
     document.getElementById("toggleAllPaymentsButton");
