@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KK Tempo — Portal</title>
 
-<style>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=QanwIAoG73v3Z0EZXiCtDpuuKt5yvrvJbkBFWLm5ayg0dYmriwoxEAmFktcbiTPbK3eMifuMyGQt9ZFpZalgSaCtF6UmKdArPm49voHtp1LuQ--Xw_wrsPxPgMmQFrTisustOORda_5DHwDGh97-bAzijd-165XhE_uaTeELlgIyVoCrQNU32tD-SVM3NOBoSrpoC4BiTFQFzjNtIL8antFfUqT0A7eloy0wgGDTyDSeECmTW8OItuDau2M23p2xczHznzFrwAowAZUZHQEWUR7_zU7q4rCtooaWhgX-3K3RsKiBty5QJdpQjCOasNi5Q1LJORoY1yjf8PFacVXpu_THVhmT47o3Dy6zuNl709AHb7DQ56hRcrxMUDXGJmLdZ_b8wmgzf8nbhBv46UwCqsX8-ViF_XulKWdJ18JHYKuklZi8fjEyIWONLPcy0JYvvLOCUYTHIx46r-UkEs4woLVwFaj_wsCmQ0pMcWzchay5S961VCnRHV8sDy5VgkpoVoqPdgAZDce63CtHcZB-sK11GsXHG7jCXt3_MvvcvB65YXDiVYf0o38WavWD8VJZ_OVuvAGMS3ZrbWN-2d6TxBqDGWuGPv0gnspIBgQTSLWTt1W1miwRkPNzSPlgBvh2VSsUb8th8qXykSgtWdf766hjqRlc7U2auKBD-PQaZnAfZWv7HkzG0uu7oAn9FE4O5ma3hb0V3CK0UeP7CZ6SnZC6VL6vBfsUXuAzsQl2TWR8R67ThrCpWc78WC01XAg4cbYlHWTPjY3zgAXaqvgYh0bIHylOUjPSuE5T_tYoS_9F2LRhGkhSexQyLuAcIkv716zfW6Y3DsPHIIfDvE1sbgLiClYfixRG2Dg96hmNpCmatNszP-MI8Ex5VdhgQBliXS_LJe2Xm8qW6k24_4LITj1NKbzHRQ0OViJbbIdciPBo2Do4-wXgq1luikGbmYbl8Qi3dPBp_GlCKSMWqc5MnaZmumu2_nsKmyeaW2_OZFqMrvx7s9UTVEV7wiDlNHOEgNT1lhQ88hTCV6pGtl3RojyeMHtlhlWhy_Sfa7WfCSh_TmgJmGOhpxHYpU4uRIDZEEb2bARcvf-2-jsa-3qbaV2JSalKiFDVEoBrqVwKiVHoExWrkdFKuz8RaLJaghUp_dKSyR_XQaUcBq_F-CKKAWf7WJCMI3PqJAFto_ble7HcHWuj6jFDAGub_gr9OC1uAjCjziAXtaVqDxGmXH98o6dsPBmRJiQ83PkZCODcwuCdPbd68Qif6U-ZhqfjgSbbBWBghYj_OL3sKu6Ryf_E6viniU72tgS1b3E0ClPQFR6LwU97B_YRUIZwFRNGjnPzvCc_ul8dqQDg9vA4SpG4di3vEagm-fdgM5zjgvGcl8vU9ULFf9bzo-UPn2O1436a-qIb61Br3zfbKqq23oNAGOlXz780jNYXuH3C3XLxKF4CfFSjq4TJdkOlAtiTH46XosJY-ijf-r6wpqp8-biDvnLMsE_RfVCp2MvX7ehmeCfZsqzGfx85GfqITdgx3ra8YGhNqqSB2LbvJLLMLGGnFH-1z0SHw5Os0kZ30jODHdCfXCK17nroRaWdP4xUxSIjDRBBvsVYb9KaorsflF2BaelWAKXs_rdbbeY1GVHGpYqp2sJ_AzefaEV_P0UdFLYkvgKerrIJG6j7katFfAHuxFrxBkWWy0s77XRCrkeeXXnDlc1px9enNqagoDPV0rRvnFnypJuA7cSJDgd5PoYw5_oslXmA6ieMNVOQvr_67v6gdu4a23iId1wmpXHZxEryfJpkl1wXL1WYfy3Z5YKtp1vVys3hrf96QffeVkJl_m0J8QJl8Mae7N4AVCJ0ZQoN" nonce="1fc342552605d7b608b467164219d391" charset="UTF-8"></script><style>
 .status-krug {
     display: inline-block;
     width: 11px;
@@ -1220,6 +1220,58 @@ body.dark-mode .competition-management{background:var(--tempo-soft);border-color
 body.dark-mode .competition-management input,body.dark-mode .competition-management select{background:#0d1727;color:var(--tempo-text);border-color:var(--tempo-border)}
 </style>
 
+
+<style id="tempo-dashboard-effects">
+/* Suptilni moderni efekti kontrolne table */
+.mini-dashboard{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.mini-stat{
+ position:relative;isolation:isolate;overflow:hidden;border-radius:17px;
+ box-shadow:0 7px 22px rgba(15,23,42,.055);
+ transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.mini-stat:before{
+ content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(180deg,#f05270,#a50d26);
+ opacity:.9;z-index:-1
+}
+.mini-stat:after{
+ content:"";position:absolute;width:105px;height:105px;border-radius:50%;
+ right:-43px;top:-47px;background:radial-gradient(circle,rgba(200,16,46,.10),rgba(200,16,46,0) 70%);
+ pointer-events:none;z-index:-1
+}
+.mini-stat:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(15,23,42,.11);border-color:#e5a0ad}
+.mini-stat-icon{font-size:21px}
+.mini-stat strong{font-size:clamp(21px,2.3vw,28px);letter-spacing:-.6px}
+.mini-stat-action{width:100%;font:inherit;text-align:left;cursor:pointer;color:var(--tempo-text)}
+.mini-stat-action strong{color:var(--tempo-red);font-size:clamp(21px,2.3vw,28px)}
+.debt-stat-action:before{background:linear-gradient(180deg,#fb7185,#b91c1c)}
+.debt-stat-action:after{background:radial-gradient(circle,rgba(220,38,38,.14),rgba(220,38,38,0) 70%)}
+.collection-stat:before{background:linear-gradient(180deg,#34d399,#059669)}
+.collection-stat:after{background:radial-gradient(circle,rgba(16,185,129,.13),rgba(16,185,129,0) 70%)}
+.collection-stat strong{color:#059669}
+.collection-track{height:6px;width:100%;border-radius:20px;background:#e8edf2;overflow:hidden;margin-top:4px}
+.collection-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#34d399,#059669);border-radius:20px;transition:width .5s ease}
+.debtors-modal{max-width:680px}
+.debtors-modal-subtitle{font-size:11px;color:var(--tempo-muted);margin-top:3px}
+.debtor-list{display:grid;gap:9px}
+.debtor-item{padding:13px 14px;border:1px solid #fecaca;border-radius:12px;background:#fff7f7}
+.debtor-item-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.debtor-item-name{font-size:13px;font-weight:900;color:#991b1b}
+.debtor-item-group{font-size:10px;color:#7f1d1d;margin-top:3px}
+.debtor-pill{padding:5px 8px;border-radius:20px;background:#fee2e2;color:#b91c1c;font-size:10px;font-weight:900;white-space:nowrap}
+.debtor-item-months{font-size:11px;line-height:1.5;color:#7f1d1d;margin-top:7px}
+.debtors-empty{padding:24px 14px;text-align:center;border:1px solid #bbf7d0;background:#f0fdf4;border-radius:12px;color:#166534;font-size:13px;font-weight:800}
+body.dark-mode .mini-stat{background:var(--tempo-card);border-color:var(--tempo-border)}
+body.dark-mode .collection-track{background:#334155}
+body.dark-mode .collection-stat strong{color:#6ee7b7}
+body.dark-mode .debtor-item{background:#2a1519;border-color:#7f1d1d}
+body.dark-mode .debtor-item-name,body.dark-mode .debtor-item-group,body.dark-mode .debtor-item-months{color:#fecaca}
+body.dark-mode .debtor-pill{background:#451a1a;color:#fca5a5}
+body.dark-mode .debtors-empty{background:#052e16;color:#86efac;border-color:#166534}
+@media(max-width:1050px){.mini-dashboard{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.mini-dashboard{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.mini-stat{min-height:112px;padding:11px}.mini-stat-label{font-size:9px}.mini-stat strong{font-size:21px}}
+@media(max-width:390px){.mini-stat{min-height:106px;padding:9px}.mini-stat small{font-size:8px}}
+</style>
+
 </head>
 
 <body>
@@ -1303,8 +1355,15 @@ body.dark-mode .competition-management input,body.dark-mode .competition-managem
             <div class="mini-stat"><span class="mini-stat-icon"></span><span class="mini-stat-label">Naplaćeno</span><strong id="homeCollected">0 KM</strong></div>
             <div class="mini-stat"><span class="mini-stat-icon"></span><span class="mini-stat-label">Ukupno dugovanje</span><strong id="homeDebt">0 KM</strong></div>
             <button class="mini-stat mini-stat-action" id="openGroupsModal" type="button" aria-haspopup="dialog" aria-controls="homeGroupsModal">
-                <span class="mini-stat-icon"></span><span class="mini-stat-label">Grupe i takmičenja</span><strong></strong><small>Pregled članova po grupama</small>
+                <span class="mini-stat-icon">🏀</span><span class="mini-stat-label">Grupe i takmičenja</span><strong></strong><small>Pregled članova po grupama</small>
             </button>
+            <button class="mini-stat mini-stat-action debt-stat-action" id="openDebtorsModal" type="button" aria-haspopup="dialog" aria-controls="debtorsModal">
+                <span class="mini-stat-icon">⚠️</span><span class="mini-stat-label">Dužnici · 2+ meseca</span><strong id="homeDebtorCount">0</strong><small>Otvori spisak dužnika</small>
+            </button>
+            <div class="mini-stat collection-stat">
+                <span class="mini-stat-icon">📈</span><span class="mini-stat-label">Procenat naplate ovog meseca</span><strong id="homeCollectionPercent">0%</strong><small id="homeCollectionMeta">Od ukupnih mesečnih potraživanja</small>
+                <div class="collection-track"><span id="homeCollectionBar"></span></div>
+            </div>
         </section>
 
         <section class="home-search-panel">
@@ -1332,6 +1391,17 @@ body.dark-mode .competition-management input,body.dark-mode .competition-managem
             <span id="statMembers">0</span><span id="statPaid">0 KM</span><span id="statDebt">0 KM</span>
         </div>
         <div id="dugovanjaObavestenja" class="dugovanja-obavestenja"></div>
+    </div>
+
+    <!-- POPUP: SPISAK DUŽNIKA -->
+    <div class="modal-overlay" id="debtorsModal" role="dialog" aria-modal="true" aria-labelledby="debtorsModalTitle">
+        <div class="modal debtors-modal">
+            <div class="modal-header">
+                <div><h2 id="debtorsModalTitle">Dužnici · 2 ili više meseci</h2><p class="debtors-modal-subtitle">Članovi sa najmanje dva neplaćena meseca</p></div>
+                <button class="close" id="closeDebtorsModal" type="button" aria-label="Zatvori">×</button>
+            </div>
+            <div class="modal-body" id="debtorsList"></div>
+        </div>
     </div>
 
     <!-- POPUP: GRUPE I TAKMIČENJA -->
@@ -2154,9 +2224,60 @@ function renderStats(){
     setText("homeCollected", formatMoney(paid));
     setText("homeDebt", formatMoney(debt));
 
+    const debtors = Object.values(members).map(member => ({
+        member,
+        unpaidMonths: getUnpaidDebtMonths(member)
+    })).filter(item => item.unpaidMonths.length >= 2);
+    setText("homeDebtorCount", debtors.length);
+
+    const collectionPercent = receivables > 0
+        ? Math.min(100, Math.round((paid / receivables) * 100))
+        : 0;
+    setText("homeCollectionPercent", collectionPercent + "%");
+    setText("homeCollectionMeta", formatMoney(paid) + " od " + formatMoney(receivables));
+    const collectionBar = document.getElementById("homeCollectionBar");
+    if(collectionBar) collectionBar.style.width = collectionPercent + "%";
+
     renderHomeAttendance();
     renderHomeGroups();
     renderObavestenjaDugovanja();
+}
+
+function renderDebtorsList(){
+    const container = document.getElementById("debtorsList");
+    if(!container) return;
+    const debtors = Object.values(members).map(member => ({
+        member,
+        unpaidMonths: getUnpaidDebtMonths(member)
+    })).filter(item => item.unpaidMonths.length >= 2)
+      .sort((a,b) => b.unpaidMonths.length - a.unpaidMonths.length ||
+        String(a.member.name || "").localeCompare(String(b.member.name || ""), "sr"));
+
+    if(!debtors.length){
+        container.innerHTML = '<div class="debtors-empty">Trenutno nema članova sa dva ili više meseci duga.</div>';
+        return;
+    }
+    container.innerHTML = '<div class="debtor-list">' + debtors.map(({member, unpaidMonths}) => {
+        const group = member.program || member.group || "Bez grupe";
+        const months = unpaidMonths.map(item => monthLabel(item.month)).join(", ");
+        const total = unpaidMonths.reduce((sum,item) => sum + (Number(item.amount) || 0), 0);
+        return `<div class="debtor-item">
+            <div class="debtor-item-top">
+                <div><div class="debtor-item-name">${escapeHTML(member.name || "Bez imena")}</div>
+                <div class="debtor-item-group">${escapeHTML(group)} · ${escapeHTML(member.code || "")}</div></div>
+                <span class="debtor-pill">${unpaidMonths.length} mes. duga</span>
+            </div>
+            <div class="debtor-item-months">${escapeHTML(months)}<br><strong>Dug: ${formatMoney(total)}</strong></div>
+        </div>`;
+    }).join("") + '</div>';
+}
+
+function otvoriDebtorsModal(){
+    renderDebtorsList();
+    document.getElementById("debtorsModal").classList.add("active");
+}
+function zatvoriDebtorsModal(){
+    document.getElementById("debtorsModal").classList.remove("active");
 }
 
 function renderHomeAttendance(){
@@ -4286,6 +4407,11 @@ function closeHomeGroupsModal(){
 }
 document.getElementById("openGroupsModal").addEventListener("click", openHomeGroupsModal);
 document.getElementById("closeHomeGroupsModal").addEventListener("click", closeHomeGroupsModal);
+document.getElementById("openDebtorsModal").addEventListener("click", otvoriDebtorsModal);
+document.getElementById("closeDebtorsModal").addEventListener("click", zatvoriDebtorsModal);
+document.getElementById("debtorsModal").addEventListener("click", function(event){
+    if(event.target === this) zatvoriDebtorsModal();
+});
 document.getElementById("addCompetitionGroupButton").addEventListener("click", addCompetitionGroup);
 document.getElementById("newCompetitionGroupName").addEventListener("keydown", function(event){
     if(event.key === "Enter"){ event.preventDefault(); addCompetitionGroup(); }
